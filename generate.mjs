@@ -4,14 +4,14 @@ if (!input) throw new Error('Usage: bun run generate.mjs path/to/plex-open-api.y
 const spec = Bun.YAML.parse(await Bun.file(input).text());
 const clients = [
   {
-    project: 'pms', className: 'PlexServerClient', namespace: 'OpenPlexApi.Pms',
+    project: 'pms', output: 'Pms', className: 'PlexServerClient', namespace: 'OpenPlexApi.Pms',
     url: 'http://localhost:32400',
     routes: ['/identity', '/library/sections/all', '/library/sections/{sectionId}/all',
       '/library/metadata/{ids}', '/library/metadata/{id}/children', '/library/sections/{sectionId}/folder'],
     method: ['--include-path', '/**#GET'],
   },
   {
-    project: 'cloud', className: 'PlexCloudClient', namespace: 'OpenPlexApi.Cloud',
+    project: 'cloud', output: 'Cloud', className: 'PlexCloudClient', namespace: 'OpenPlexApi.Cloud',
     url: 'https://plex.tv/api/v2', routes: ['/resources', '/user', '/users/signin'],
     method: [],
   },
@@ -28,7 +28,7 @@ for (const client of clients) {
     'bunx', '--package', '@kiota-community/kiota-gen@1.0.3', 'kiota', 'generate',
     '--language', 'csharp', '--exclude-backward-compatible', '--clean-output',
     '--openapi', description, '--class-name', client.className, '--namespace-name', client.namespace,
-    '--output', `Generated/${client.project}`, ...client.method,
+    '--output', client.output, ...client.method,
   ], {
     stdout: 'inherit', stderr: 'inherit',
     env: { ...process.env, KIOTA_VERSION: 'v1.39.0', KIOTA_OFFLINE_ENABLED: 'true', KIOTA_CLI_TELEMETRY_OPTOUT: 'true' },

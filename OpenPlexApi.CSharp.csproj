@@ -14,6 +14,6 @@
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
-    <Error Condition="!Exists('Generated/pms/PlexServerClient.cs') Or !Exists('Generated/cloud/PlexCloudClient.cs')" Text="Generate both clients before building: bun run generate.mjs path/to/plex-open-api.yaml" />
+    <Error Condition="!Exists('Pms/PlexServerClient.cs') Or !Exists('Cloud/PlexCloudClient.cs')" Text="Generate both clients before building: bun run generate.mjs path/to/plex-open-api.yaml" />
   </Target>
 </Project>
