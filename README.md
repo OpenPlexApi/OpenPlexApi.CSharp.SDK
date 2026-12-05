@@ -1,5 +1,5 @@
-# OpenPlexApi.CSharp
-Experimental C# package for the Plex Media Server and Plex.tv pilot clients. The [canonical OpenAPI spec](https://github.com/OpenPlexApi/OpenPlexApiSpec) is released separately. This repository owns the operation selection and the pinned Kiota generator.
+# OpenPlexApi C# SDK
+`OpenPlexApi` is the experimental NuGet package for the Plex Media Server and Plex.tv pilot clients. The [canonical OpenAPI spec](https://github.com/OpenPlexApi/OpenPlexApiSpec) is released separately. This repository owns the operation selection and the pinned Kiota generator.
 
 ## Build locally
 
@@ -16,4 +16,4 @@ Set the PMS request adapter base URL to the selected server before constructing 
 
 The **Build and publish C# SDK** workflow runs on a `spec-released` dispatch or manually with a published spec tag. It verifies the bundle checksum, generates both clients, and compiles and packs them. From the default branch, it publishes directly to NuGet.org without an update PR. A spec release such as `v1.2.3` produces package version `1.2.3-preview`. A rerun does not replace an already-published version.
 
-Configure the `NUGET_API_KEY` Actions secret in this repository with permission to push the `OpenPlexApi.CSharp` package. The spec repository does not receive this key.
+The publish job uses NuGet.org Trusted Publishing. Configure a policy for `OpenPlexApi/OpenPlexApi.CSharp.SDK`, workflow `regenerate.yml`, and package glob `OpenPlexApi`, with permission to push new packages and versions. Leave the environment blank and set the repository's `NUGET_USER` Actions variable to the NuGet.org profile username authorized by that policy. No stored NuGet API key is required.

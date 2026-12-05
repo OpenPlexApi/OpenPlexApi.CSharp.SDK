@@ -2,10 +2,10 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <PackageId>OpenPlexApi.CSharp</PackageId>
+    <PackageId>OpenPlexApi</PackageId>
     <Version>0.1.0-preview.1</Version>
     <Description>Client for the Plex Media Server and Plex.tv pilot endpoints.</Description>
-    <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp</RepositoryUrl>
+    <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

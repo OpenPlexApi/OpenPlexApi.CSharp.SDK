@@ -68,6 +68,8 @@ jobs:
     needs: build
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     steps:
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
@@ -75,11 +77,19 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: sdk-${{ needs.build.outputs.package_version }}
+      - name: Validate NuGet publishing identity
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER }}
+        run: ': "${NUGET_USER:?Set the NUGET_USER Actions variable to the NuGet.org profile username}"'
+      - name: Sign in with NuGet Trusted Publishing
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        with:
+          user: ${{ vars.NUGET_USER }}
       - name: Publish preview to NuGet.org
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
           PACKAGE_VERSION: ${{ needs.build.outputs.package_version }}
         run: |
-          : "${NUGET_API_KEY:?Configure an Actions secret named NUGET_API_KEY in the SDK repository}"
-          dotnet nuget push "artifacts/OpenPlexApi.CSharp.$PACKAGE_VERSION.nupkg" \
+          dotnet nuget push "artifacts/OpenPlexApi.$PACKAGE_VERSION.nupkg" \
             --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
