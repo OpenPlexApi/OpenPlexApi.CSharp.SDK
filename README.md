@@ -1,5 +1,5 @@
 # OpenPlexApi C# SDK
-`OpenPlexApi` is the C# SDK for the [canonical combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). The checked-in `Sdk/` tree is the previous snapshot, not the output of the configuration below.
+`OpenPlexApi` is the C# SDK for the [canonical combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). The checked-in `Sdk/` snapshot is untouched Kiota output from [spec validation run 47580944628](https://github.com/OpenPlexApi/OpenPlexApi.Specification/actions/runs/47580944628), not a new SDK release.
 
 ## Build locally
 
@@ -22,12 +22,29 @@ dotnet kiota generate --language csharp --exclude-backward-compatible \
   -m 'text/plain;q=0.9' -m 'application/x-www-form-urlencoded;q=0.2' -m 'multipart/form-data;q=0.1'
 ```
 
-Do not use the validation output as a client: Kiota currently uses a shared base URL for all operations, including Plex-hosted operations with their own servers. It also emits sub-namespaces and does not provide Plex WebSocket or XML decoding support with these settings.
+### Configure destinations and credentials
+
+Generate one `OpenPlexClient` type, then create a separate instance and request adapter for each effective base URL you need. Set the adapter's `BaseUrl` before constructing the client; do not use Kiota's generated default or mutate a shared adapter between calls. Every instance exposes every generated operation and will not select the correct server for you.
+
+| Operations | Adapter base URL |
+| --- | --- |
+| Plex Media Server | Your PMS origin |
+| Plex.tv v2 (for example, `/resources`) | `https://plex.tv/api/v2` |
+| Legacy Plex.tv operations under the `/api` base (for example, `/users`) | `https://plex.tv/api` |
+| Plex.tv operations whose paths already include the prefix (for example, `/api/resources` or `/api/v2/user/webhooks`) | `https://plex.tv` |
+| Plex Discover | `https://discover.provider.plex.tv` |
+| Plex Client Identity | `https://clients.plex.tv/api/v2` |
+
+Use the operation's effective `servers` declaration, not its tag, to pick the adapter. Scope authentication to the exact intended origin, use separate PMS and Plex account credentials, and disable automatic redirects on authenticated transports. Do not share a default `X-Plex-Token` header across clients.
+
+Native Kiota sub-namespaces and request builders are expected. The stock SDK does not support XML decoding or WebSocket upgrades, even when it emits methods for those operations. HTTP event streams are separate from WebSockets.
 
 ## Spec updates
 
-**Releases are on hold** until native Kiota preserves operation destinations, the required public API shape, and the documented response transports. Do not patch generated source or change Plex wire definitions to avoid these limitations.
+The workflow remains validation-only. No publication is enabled.
 
 For a source-only validation artifact, run the workflow with the ID of a successful spec `master` validation run. This builds untouched Kiota output without packing or publishing it. A successful build does not verify wire compatibility.
+
+Renovate is configured to propose stable updates to the pinned Kiota tool without automerging. Enable the [Renovate GitHub App](https://github.com/apps/renovate) for this repository if it is not already installed. A pull request that changes the pin runs the same native generation and build against the latest successful full-spec validation artifact from spec `master`. Review the generated output before merging; this check does not verify wire compatibility.
 
 When releases resume, commit the exact generated source, tag that commit, and attach its built package to the GitHub prerelease before publishing the same package to NuGet.

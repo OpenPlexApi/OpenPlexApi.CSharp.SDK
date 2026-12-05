@@ -1,6 +1,10 @@
 name: Validate native Kiota generation
 
 on:
+  pull_request:
+    paths:
+      - '.config/dotnet-tools.json'
+      - '.github/workflows/regenerate.yml'
   workflow_dispatch:
     inputs:
       validation_run:
@@ -12,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sdk-validation-${{ inputs.validation_run }}
+  group: sdk-validation-${{ inputs.validation_run || github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       package_version: ${{ steps.source.outputs.package_version }}
+      validation_run: ${{ steps.source.outputs.validation_run }}
     steps:
       - name: Resolve spec input
         id: source
@@ -28,12 +33,17 @@ jobs:
           VALIDATION_RUN: ${{ inputs.validation_run }}
         run: |
           repo=OpenPlexApi/OpenPlexApi.Specification
+          if [[ -z "$VALIDATION_RUN" ]]; then
+            VALIDATION_RUN=$(gh api -X GET "repos/$repo/actions/workflows/validate.yml/runs" \
+              -f branch=master -f event=push -f status=success -F per_page=1 --jq '.workflow_runs[0].id')
+          fi
           [[ "$VALIDATION_RUN" =~ ^[0-9]+$ ]]
           sha=$(gh api "repos/$repo/actions/runs/$VALIDATION_RUN" --jq '
             select(.event == "push" and .head_branch == "master" and .conclusion == "success")
             | select(.path == ".github/workflows/validate.yml") | .head_sha')
           [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
           printf 'package_version=0.0.0-ci.%s\n' "$sha" >> "$GITHUB_OUTPUT"
+          printf 'validation_run=%s\n' "$VALIDATION_RUN" >> "$GITHUB_OUTPUT"
 
   build:
     needs: resolve
@@ -49,7 +59,7 @@ jobs:
       - name: Fetch and verify the spec bundle
         env:
           GH_TOKEN: ${{ github.token }}
-          VALIDATION_RUN: ${{ inputs.validation_run }}
+          VALIDATION_RUN: ${{ needs.resolve.outputs.validation_run }}
         run: |
           gh run download "$VALIDATION_RUN" --repo OpenPlexApi/OpenPlexApi.Specification \
             --name plex-openapi --dir obj/bundle
