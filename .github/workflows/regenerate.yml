@@ -97,8 +97,7 @@ jobs:
           name: sdk-${{ needs.resolve.outputs.package_version }}
           path: |
             artifacts/*.nupkg
-            Pms/**/*.cs
-            Cloud/**/*.cs
+            Sdk/**/*.cs
           if-no-files-found: error
 
   release:
@@ -125,15 +124,13 @@ jobs:
           tag="v$PACKAGE_VERSION"
           output="$RUNNER_TEMP/sdk-release"
           package="$output/artifacts/OpenPlexApi.$PACKAGE_VERSION.nupkg"
-          test -s "$output/Pms/PlexServerClient.cs"
-          test -s "$output/Cloud/PlexCloudClient.cs"
+          test -s "$output/Sdk/OpenPlexClient.cs"
           test -s "$package"
-          rsync -r --delete "$output/Pms/" Pms/
-          rsync -r --delete "$output/Cloud/" Cloud/
-          git add -A -- Pms Cloud
+          rsync -r --delete "$output/Sdk/" Sdk/
+          git add -A -- Sdk
           if git show-ref --verify --quiet "refs/tags/$tag"; then
             # Never move a previously published tag or replace its package.
-            git diff --cached --exit-code "refs/tags/$tag" -- Pms Cloud
+            git diff --cached --exit-code "refs/tags/$tag" -- Sdk
           else
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit --allow-empty -m "Release OpenPlexApi $PACKAGE_VERSION from spec $SPEC_TAG"

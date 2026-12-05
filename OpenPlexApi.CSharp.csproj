@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <PackageId>OpenPlexApi</PackageId>
     <Version>0.1.0-preview.1</Version>
-    <Description>Client for the Plex Media Server and Plex.tv pilot endpoints.</Description>
+    <Description>Client for the Plex Media Server and Plex APIs.</Description>
     <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -14,6 +14,6 @@
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
-    <Error Condition="!Exists('Pms/PlexServerClient.cs') Or !Exists('Cloud/PlexCloudClient.cs')" Text="Generate both clients before building: bun run generate.mjs path/to/plex-open-api.yaml" />
+    <Error Condition="!Exists('Sdk/OpenPlexClient.cs')" Text="Generate the SDK before building: bun run generate.mjs path/to/plex-open-api.yaml" />
   </Target>
 </Project>
