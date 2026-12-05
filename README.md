@@ -14,6 +14,8 @@ Set the PMS request adapter base URL to the selected server before constructing 
 
 ## Spec updates
 
-The **Build and publish C# SDK** workflow runs on a `spec-released` dispatch or manually with a published spec tag. It verifies the bundle checksum, generates both clients, and compiles and packs them. From the default branch, it publishes directly to NuGet.org without an update PR. A spec release such as `v1.2.3` produces package version `1.2.3-preview`. A rerun does not replace an already-published version.
+The **Build and publish C# SDK** workflow checks for a completed spec release every 30 minutes. It verifies the release bundle checksum, generates and compiles both clients, and uploads the source and `.nupkg` to the workflow run. A spec release such as `v1.2.3` produces package version `1.2.3-preview`.
+
+For an artifact-only build before a spec release, run the workflow with the ID of a successful spec `master` validation run. NuGet publishing is off by default: enable it for scheduled runs with `PUBLISH_TO_NUGET=true`, or opt in on a manual run with a published spec tag.
 
 The publish job uses NuGet.org Trusted Publishing. Configure a policy for `OpenPlexApi/OpenPlexApi.CSharp.SDK`, workflow `regenerate.yml`, and package glob `OpenPlexApi`, with permission to push new packages and versions. Leave the environment blank and set the repository's `NUGET_USER` Actions variable to the NuGet.org profile username authorized by that policy. No stored NuGet API key is required.
