@@ -1,5 +1,5 @@
 # OpenPlexApi C# SDK
-`OpenPlexApi` is the C# SDK for the [canonical combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). The checked-in `Sdk/` snapshot is untouched Kiota output from [spec validation run 47580944628](https://github.com/OpenPlexApi/OpenPlexApi.Specification/actions/runs/47580944628), not a new SDK release.
+`OpenPlexApi` is the C# SDK for the [canonical combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). The checked-in `src/` snapshot is untouched Kiota output from [spec validation run 47580944628](https://github.com/OpenPlexApi/OpenPlexApi.Specification/actions/runs/47580944628), not a new SDK release.
 
 ## Build locally
 

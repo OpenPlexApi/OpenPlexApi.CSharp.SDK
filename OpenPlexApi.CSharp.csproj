@@ -14,6 +14,6 @@
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
-    <Error Condition="!Exists('Sdk/OpenPlexClient.cs')" Text="Generate the SDK with the pinned Kiota tool; see README.md." />
+    <Error Condition="!Exists('src/OpenPlexClient.cs')" Text="Generate the SDK with the pinned Kiota tool; see README.md." />
   </Target>
 </Project>

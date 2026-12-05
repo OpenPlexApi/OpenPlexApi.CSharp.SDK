@@ -70,12 +70,12 @@ jobs:
           KIOTA_CLI_TELEMETRY_OPTOUT: 'true'
         run: >-
           dotnet kiota generate --language csharp --exclude-backward-compatible --clean-output
-          --openapi obj/bundle/plex-open-api.yaml --class-name OpenPlexClient --namespace-name OpenPlexApi --output Sdk
+          --openapi obj/bundle/plex-open-api.yaml --class-name OpenPlexClient --namespace-name OpenPlexApi --output src
           -m application/json -m application/xml -m text/xml -m text/event-stream
           -m 'text/plain;q=0.9' -m 'application/x-www-form-urlencoded;q=0.2' -m 'multipart/form-data;q=0.1'
       - run: dotnet build OpenPlexApi.CSharp.csproj -c Release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kiota-validation-${{ needs.resolve.outputs.package_version }}
-          path: Sdk/
+          path: src/
           if-no-files-found: error
