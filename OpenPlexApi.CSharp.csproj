@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <PackageId>OpenPlexApi.CSharp</PackageId>
+    <Version>0.1.0-preview.1</Version>
+    <Description>Client for the Plex Media Server and Plex.tv pilot endpoints.</Description>
+    <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
+    <Error Condition="!Exists('Generated/pms/PlexServerClient.cs') Or !Exists('Generated/cloud/PlexCloudClient.cs')" Text="Generate both clients before building: bun run generate.mjs path/to/plex-open-api.yaml" />
+  </Target>
+</Project>
