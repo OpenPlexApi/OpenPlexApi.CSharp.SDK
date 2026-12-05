@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -51,9 +51,9 @@ namespace OpenPlexApi
         /// <summary>The total size of objects available. Also provided in the `X-Plex-Container-Total-Size` header.</summary>
         public int? TotalSize { get; set; }
         /// <summary>The type property</summary>
-        public global::OpenPlexApi.MarkerType? Type { get; set; }
+        public global::OpenPlexApi.Models.MarkerType? Type { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MarkerResponse_MediaContainer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MarkerResponse_MediaContainer"/> and sets the default values.
         /// </summary>
         public MarkerResponse_MediaContainer()
         {
@@ -62,12 +62,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MarkerResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MarkerResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MarkerResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MarkerResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MarkerResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.MarkerResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -86,7 +86,7 @@ namespace OpenPlexApi
                 { "startTimeOffset", n => { StartTimeOffset = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "totalSize", n => { TotalSize = n.GetIntValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.MarkerType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.Models.MarkerType>(); } },
             };
         }
         /// <summary>
@@ -105,7 +105,7 @@ namespace OpenPlexApi
             writer.WriteIntValue("startTimeOffset", StartTimeOffset);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("totalSize", TotalSize);
-            writer.WriteEnumValue<global::OpenPlexApi.MarkerType>("type", Type);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.MarkerType>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

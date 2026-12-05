@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A media grab operation represents a scheduled or active recording of media
@@ -56,10 +56,10 @@ namespace OpenPlexApi
         /// <summary>Metadata projection for operations using full media and tag objects.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.Metadata? Metadata { get; set; }
+        public global::OpenPlexApi.Models.Metadata? Metadata { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.Metadata Metadata { get; set; }
+        public global::OpenPlexApi.Models.Metadata Metadata { get; set; }
 #endif
         /// <summary>The percent property</summary>
         public double? Percent { get; set; }
@@ -72,9 +72,9 @@ namespace OpenPlexApi
         public string Provider { get; set; }
 #endif
         /// <summary>The status property</summary>
-        public global::OpenPlexApi.MediaGrabOperationStatus? Status { get; set; }
+        public global::OpenPlexApi.Models.MediaGrabOperationStatus? Status { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MediaGrabOperation"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MediaGrabOperation"/> and sets the default values.
         /// </summary>
         public MediaGrabOperation()
         {
@@ -83,12 +83,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaGrabOperation"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaGrabOperation"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MediaGrabOperation CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MediaGrabOperation CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaGrabOperation();
+            return new global::OpenPlexApi.Models.MediaGrabOperation();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -105,10 +105,10 @@ namespace OpenPlexApi
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "mediaIndex", n => { MediaIndex = n.GetIntValue(); } },
                 { "mediaSubscriptionID", n => { MediaSubscriptionID = n.GetIntValue(); } },
-                { "Metadata", n => { Metadata = n.GetObjectValue<global::OpenPlexApi.Metadata>(global::OpenPlexApi.Metadata.CreateFromDiscriminatorValue); } },
+                { "Metadata", n => { Metadata = n.GetObjectValue<global::OpenPlexApi.Models.Metadata>(global::OpenPlexApi.Models.Metadata.CreateFromDiscriminatorValue); } },
                 { "percent", n => { Percent = n.GetDoubleValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.MediaGrabOperationStatus>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.Models.MediaGrabOperationStatus>(); } },
             };
         }
         /// <summary>
@@ -125,10 +125,10 @@ namespace OpenPlexApi
             writer.WriteStringValue("key", Key);
             writer.WriteIntValue("mediaIndex", MediaIndex);
             writer.WriteIntValue("mediaSubscriptionID", MediaSubscriptionID);
-            writer.WriteObjectValue<global::OpenPlexApi.Metadata>("Metadata", Metadata);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.Metadata>("Metadata", Metadata);
             writer.WriteDoubleValue("percent", Percent);
             writer.WriteStringValue("provider", Provider);
-            writer.WriteEnumValue<global::OpenPlexApi.MediaGrabOperationStatus>("status", Status);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.MediaGrabOperationStatus>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

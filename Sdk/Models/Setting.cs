@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A configuration setting or preference
@@ -20,10 +20,10 @@ namespace OpenPlexApi
         /// <summary>The default value of this setting</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.SettingDefault? Default { get; set; }
+        public global::OpenPlexApi.Models.SettingDefault? Default { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.SettingDefault Default { get; set; }
+        public global::OpenPlexApi.Models.SettingDefault Default { get; set; }
 #endif
         /// <summary>The possible values for this setting if restricted. The list is `|` separated with `value:name` entries.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -68,17 +68,17 @@ namespace OpenPlexApi
         public string Summary { get; set; }
 #endif
         /// <summary>The type of the value of this setting</summary>
-        public global::OpenPlexApi.SettingType? Type { get; set; }
+        public global::OpenPlexApi.Models.SettingType? Type { get; set; }
         /// <summary>The current value of this setting</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.SettingValue? Value { get; set; }
+        public global::OpenPlexApi.Models.SettingValue? Value { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.SettingValue Value { get; set; }
+        public global::OpenPlexApi.Models.SettingValue Value { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Setting"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Setting"/> and sets the default values.
         /// </summary>
         public Setting()
         {
@@ -87,12 +87,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Setting"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Setting"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Setting CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Setting CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Setting();
+            return new global::OpenPlexApi.Models.Setting();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -103,15 +103,15 @@ namespace OpenPlexApi
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "advanced", n => { Advanced = n.GetBoolValue(); } },
-                { "default", n => { Default = n.GetObjectValue<global::OpenPlexApi.SettingDefault>(global::OpenPlexApi.SettingDefault.CreateFromDiscriminatorValue); } },
+                { "default", n => { Default = n.GetObjectValue<global::OpenPlexApi.Models.SettingDefault>(global::OpenPlexApi.Models.SettingDefault.CreateFromDiscriminatorValue); } },
                 { "enumValues", n => { EnumValues = n.GetStringValue(); } },
                 { "group", n => { Group = n.GetStringValue(); } },
                 { "hidden", n => { Hidden = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "label", n => { Label = n.GetStringValue(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.SettingType>(); } },
-                { "value", n => { Value = n.GetObjectValue<global::OpenPlexApi.SettingValue>(global::OpenPlexApi.SettingValue.CreateFromDiscriminatorValue); } },
+                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.Models.SettingType>(); } },
+                { "value", n => { Value = n.GetObjectValue<global::OpenPlexApi.Models.SettingValue>(global::OpenPlexApi.Models.SettingValue.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -122,15 +122,15 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("advanced", Advanced);
-            writer.WriteObjectValue<global::OpenPlexApi.SettingDefault>("default", Default);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.SettingDefault>("default", Default);
             writer.WriteStringValue("enumValues", EnumValues);
             writer.WriteStringValue("group", Group);
             writer.WriteBoolValue("hidden", Hidden);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("label", Label);
             writer.WriteStringValue("summary", Summary);
-            writer.WriteEnumValue<global::OpenPlexApi.SettingType>("type", Type);
-            writer.WriteObjectValue<global::OpenPlexApi.SettingValue>("value", Value);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.SettingType>("type", Type);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.SettingValue>("value", Value);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -25,10 +25,10 @@ namespace OpenPlexApi
         /// <summary>The allowSync property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.AllowSync? AllowSync { get; set; }
+        public global::OpenPlexApi.Models.AllowSync? AllowSync { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.AllowSync AllowSync { get; set; }
+        public global::OpenPlexApi.Models.AllowSync AllowSync { get; set; }
 #endif
         /// <summary>The art property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -59,10 +59,10 @@ namespace OpenPlexApi
         /// <summary>A boolean encoded as 0 or 1, either as a JSON integer or as its string equivalent. Zero means false; one means true.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.BoolIntOrString? Hidden { get; set; }
+        public global::OpenPlexApi.Models.BoolIntOrString? Hidden { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.BoolIntOrString Hidden { get; set; }
+        public global::OpenPlexApi.Models.BoolIntOrString Hidden { get; set; }
 #endif
         /// <summary>The key property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -83,10 +83,10 @@ namespace OpenPlexApi
         /// <summary>The Location property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.SectionLocation>? Location { get; set; }
+        public List<global::OpenPlexApi.Models.SectionLocation>? Location { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.SectionLocation> Location { get; set; }
+        public List<global::OpenPlexApi.Models.SectionLocation> Location { get; set; }
 #endif
         /// <summary>Indicates whether this section is currently scanning</summary>
         public bool? Refreshing { get; set; }
@@ -117,7 +117,7 @@ namespace OpenPlexApi
         public string Title { get; set; }
 #endif
         /// <summary>The Plex media type name, corresponding to the numeric MediaType schema.</summary>
-        public global::OpenPlexApi.MediaTypeString? Type { get; set; }
+        public global::OpenPlexApi.Models.MediaTypeString? Type { get; set; }
         /// <summary>Unix epoch datetime in seconds</summary>
         public long? UpdatedAt { get; set; }
         /// <summary>UUID identifying the library section.</summary>
@@ -129,7 +129,7 @@ namespace OpenPlexApi
         public string Uuid { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.LibrarySection"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.LibrarySection"/> and sets the default values.
         /// </summary>
         public LibrarySection()
         {
@@ -138,12 +138,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.LibrarySection"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.LibrarySection"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.LibrarySection CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.LibrarySection CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.LibrarySection();
+            return new global::OpenPlexApi.Models.LibrarySection();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -154,7 +154,7 @@ namespace OpenPlexApi
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "agent", n => { Agent = n.GetStringValue(); } },
-                { "allowSync", n => { AllowSync = n.GetObjectValue<global::OpenPlexApi.AllowSync>(global::OpenPlexApi.AllowSync.CreateFromDiscriminatorValue); } },
+                { "allowSync", n => { AllowSync = n.GetObjectValue<global::OpenPlexApi.Models.AllowSync>(global::OpenPlexApi.Models.AllowSync.CreateFromDiscriminatorValue); } },
                 { "art", n => { Art = n.GetStringValue(); } },
                 { "composite", n => { Composite = n.GetStringValue(); } },
                 { "content", n => { Content = n.GetBoolValue(); } },
@@ -162,16 +162,16 @@ namespace OpenPlexApi
                 { "createdAt", n => { CreatedAt = n.GetLongValue(); } },
                 { "directory", n => { Directory = n.GetBoolValue(); } },
                 { "filters", n => { Filters = n.GetBoolValue(); } },
-                { "hidden", n => { Hidden = n.GetObjectValue<global::OpenPlexApi.BoolIntOrString>(global::OpenPlexApi.BoolIntOrString.CreateFromDiscriminatorValue); } },
+                { "hidden", n => { Hidden = n.GetObjectValue<global::OpenPlexApi.Models.BoolIntOrString>(global::OpenPlexApi.Models.BoolIntOrString.CreateFromDiscriminatorValue); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "language", n => { Language = n.GetStringValue(); } },
-                { "Location", n => { Location = n.GetCollectionOfObjectValues<global::OpenPlexApi.SectionLocation>(global::OpenPlexApi.SectionLocation.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Location", n => { Location = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.SectionLocation>(global::OpenPlexApi.Models.SectionLocation.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "refreshing", n => { Refreshing = n.GetBoolValue(); } },
                 { "scannedAt", n => { ScannedAt = n.GetLongValue(); } },
                 { "scanner", n => { Scanner = n.GetStringValue(); } },
                 { "thumb", n => { Thumb = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.MediaTypeString>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.Models.MediaTypeString>(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetLongValue(); } },
                 { "uuid", n => { Uuid = n.GetStringValue(); } },
             };
@@ -184,7 +184,7 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("agent", Agent);
-            writer.WriteObjectValue<global::OpenPlexApi.AllowSync>("allowSync", AllowSync);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.AllowSync>("allowSync", AllowSync);
             writer.WriteStringValue("art", Art);
             writer.WriteStringValue("composite", Composite);
             writer.WriteBoolValue("content", Content);
@@ -192,16 +192,16 @@ namespace OpenPlexApi
             writer.WriteLongValue("createdAt", CreatedAt);
             writer.WriteBoolValue("directory", Directory);
             writer.WriteBoolValue("filters", Filters);
-            writer.WriteObjectValue<global::OpenPlexApi.BoolIntOrString>("hidden", Hidden);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.BoolIntOrString>("hidden", Hidden);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("language", Language);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.SectionLocation>("Location", Location);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.SectionLocation>("Location", Location);
             writer.WriteBoolValue("refreshing", Refreshing);
             writer.WriteLongValue("scannedAt", ScannedAt);
             writer.WriteStringValue("scanner", Scanner);
             writer.WriteStringValue("thumb", Thumb);
             writer.WriteStringValue("title", Title);
-            writer.WriteEnumValue<global::OpenPlexApi.MediaTypeString>("type", Type);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.MediaTypeString>("type", Type);
             writer.WriteLongValue("updatedAt", UpdatedAt);
             writer.WriteStringValue("uuid", Uuid);
             writer.WriteAdditionalData(AdditionalData);

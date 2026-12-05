@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -15,7 +15,7 @@ namespace OpenPlexApi
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.WebhookMetadata"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.WebhookMetadata"/> and sets the default values.
         /// </summary>
         public WebhookMetadata()
         {
@@ -24,12 +24,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.WebhookMetadata"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.WebhookMetadata"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.WebhookMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.WebhookMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.WebhookMetadata();
+            return new global::OpenPlexApi.Models.WebhookMetadata();
         }
         /// <summary>
         /// The deserialization information for the current model

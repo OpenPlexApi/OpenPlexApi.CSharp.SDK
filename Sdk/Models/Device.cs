@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,10 +17,10 @@ namespace OpenPlexApi
         /// <summary>The ChannelMapping property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ChannelMapping>? ChannelMapping { get; set; }
+        public List<global::OpenPlexApi.Models.ChannelMapping>? ChannelMapping { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ChannelMapping> ChannelMapping { get; set; }
+        public List<global::OpenPlexApi.Models.ChannelMapping> ChannelMapping { get; set; }
 #endif
         /// <summary>Distinct hardware identifier for the device.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -167,7 +167,7 @@ namespace OpenPlexApi
         public string Uuid { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Device"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Device"/> and sets the default values.
         /// </summary>
         public Device()
         {
@@ -176,12 +176,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Device"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Device"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Device CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Device CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Device();
+            return new global::OpenPlexApi.Models.Device();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -191,7 +191,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "ChannelMapping", n => { ChannelMapping = n.GetCollectionOfObjectValues<global::OpenPlexApi.ChannelMapping>(global::OpenPlexApi.ChannelMapping.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "ChannelMapping", n => { ChannelMapping = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ChannelMapping>(global::OpenPlexApi.Models.ChannelMapping.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "deviceIdentifier", n => { DeviceIdentifier = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
@@ -222,7 +222,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ChannelMapping>("ChannelMapping", ChannelMapping);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ChannelMapping>("ChannelMapping", ChannelMapping);
             writer.WriteStringValue("deviceIdentifier", DeviceIdentifier);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteIntValue("id", Id);

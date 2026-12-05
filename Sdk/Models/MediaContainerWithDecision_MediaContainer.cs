@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -57,10 +57,10 @@ namespace OpenPlexApi
         /// <summary>The Metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.DecisionMetadata>? Metadata { get; set; }
+        public List<global::OpenPlexApi.Models.DecisionMetadata>? Metadata { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.DecisionMetadata> Metadata { get; set; }
+        public List<global::OpenPlexApi.Models.DecisionMetadata> Metadata { get; set; }
 #endif
         /// <summary>The offset of where this container page starts among the total objects available. Also provided in the `X-Plex-Container-Start` header.</summary>
         public int? Offset { get; set; }
@@ -79,7 +79,7 @@ namespace OpenPlexApi
         public string TranscodeDecisionText { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MediaContainerWithDecision_MediaContainer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MediaContainerWithDecision_MediaContainer"/> and sets the default values.
         /// </summary>
         public MediaContainerWithDecision_MediaContainer()
         {
@@ -88,12 +88,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaContainerWithDecision_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaContainerWithDecision_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MediaContainerWithDecision_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MediaContainerWithDecision_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaContainerWithDecision_MediaContainer();
+            return new global::OpenPlexApi.Models.MediaContainerWithDecision_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -111,7 +111,7 @@ namespace OpenPlexApi
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "mdeDecisionCode", n => { MdeDecisionCode = n.GetIntValue(); } },
                 { "mdeDecisionText", n => { MdeDecisionText = n.GetStringValue(); } },
-                { "Metadata", n => { Metadata = n.GetCollectionOfObjectValues<global::OpenPlexApi.DecisionMetadata>(global::OpenPlexApi.DecisionMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Metadata", n => { Metadata = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.DecisionMetadata>(global::OpenPlexApi.Models.DecisionMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "offset", n => { Offset = n.GetIntValue(); } },
                 { "size", n => { Size = n.GetIntValue(); } },
                 { "totalSize", n => { TotalSize = n.GetIntValue(); } },
@@ -134,7 +134,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteIntValue("mdeDecisionCode", MdeDecisionCode);
             writer.WriteStringValue("mdeDecisionText", MdeDecisionText);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.DecisionMetadata>("Metadata", Metadata);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.DecisionMetadata>("Metadata", Metadata);
             writer.WriteIntValue("offset", Offset);
             writer.WriteIntValue("size", Size);
             writer.WriteIntValue("totalSize", TotalSize);

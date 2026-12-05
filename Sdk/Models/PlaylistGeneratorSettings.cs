@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -15,7 +15,7 @@ namespace OpenPlexApi
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The advancedSubtitles property</summary>
-        public global::OpenPlexApi.GeneratorSettingAdvancedSubtitles? AdvancedSubtitles { get; set; }
+        public global::OpenPlexApi.Models.GeneratorSettingAdvancedSubtitles? AdvancedSubtitles { get; set; }
         /// <summary>The audioBoost property</summary>
         public int? AudioBoost { get; set; }
         /// <summary>The audioChannelCount property</summary>
@@ -51,7 +51,7 @@ namespace OpenPlexApi
         /// <summary>The secondsPerSegment property</summary>
         public int? SecondsPerSegment { get; set; }
         /// <summary>The subtitles property</summary>
-        public global::OpenPlexApi.GeneratorSettingSubtitlesEnabled? Subtitles { get; set; }
+        public global::OpenPlexApi.Models.GeneratorSettingSubtitlesEnabled? Subtitles { get; set; }
         /// <summary>The subtitleSize property</summary>
         public int? SubtitleSize { get; set; }
         /// <summary>The videoBitrate property</summary>
@@ -67,7 +67,7 @@ namespace OpenPlexApi
         public string VideoResolution { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.PlaylistGeneratorSettings"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.PlaylistGeneratorSettings"/> and sets the default values.
         /// </summary>
         public PlaylistGeneratorSettings()
         {
@@ -76,12 +76,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlaylistGeneratorSettings"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlaylistGeneratorSettings"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.PlaylistGeneratorSettings CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.PlaylistGeneratorSettings CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlaylistGeneratorSettings();
+            return new global::OpenPlexApi.Models.PlaylistGeneratorSettings();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -91,7 +91,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "advancedSubtitles", n => { AdvancedSubtitles = n.GetEnumValue<global::OpenPlexApi.GeneratorSettingAdvancedSubtitles>(); } },
+                { "advancedSubtitles", n => { AdvancedSubtitles = n.GetEnumValue<global::OpenPlexApi.Models.GeneratorSettingAdvancedSubtitles>(); } },
                 { "audioBoost", n => { AudioBoost = n.GetIntValue(); } },
                 { "audioChannelCount", n => { AudioChannelCount = n.GetIntValue(); } },
                 { "autoAdjustQuality", n => { AutoAdjustQuality = n.GetBoolValue(); } },
@@ -107,7 +107,7 @@ namespace OpenPlexApi
                 { "photoResolution", n => { PhotoResolution = n.GetStringValue(); } },
                 { "secondsPerSegment", n => { SecondsPerSegment = n.GetIntValue(); } },
                 { "subtitleSize", n => { SubtitleSize = n.GetIntValue(); } },
-                { "subtitles", n => { Subtitles = n.GetEnumValue<global::OpenPlexApi.GeneratorSettingSubtitlesEnabled>(); } },
+                { "subtitles", n => { Subtitles = n.GetEnumValue<global::OpenPlexApi.Models.GeneratorSettingSubtitlesEnabled>(); } },
                 { "videoBitrate", n => { VideoBitrate = n.GetIntValue(); } },
                 { "videoQuality", n => { VideoQuality = n.GetIntValue(); } },
                 { "videoResolution", n => { VideoResolution = n.GetStringValue(); } },
@@ -120,7 +120,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::OpenPlexApi.GeneratorSettingAdvancedSubtitles>("advancedSubtitles", AdvancedSubtitles);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.GeneratorSettingAdvancedSubtitles>("advancedSubtitles", AdvancedSubtitles);
             writer.WriteIntValue("audioBoost", AudioBoost);
             writer.WriteIntValue("audioChannelCount", AudioChannelCount);
             writer.WriteBoolValue("autoAdjustQuality", AutoAdjustQuality);
@@ -135,7 +135,7 @@ namespace OpenPlexApi
             writer.WriteIntValue("photoQuality", PhotoQuality);
             writer.WriteStringValue("photoResolution", PhotoResolution);
             writer.WriteIntValue("secondsPerSegment", SecondsPerSegment);
-            writer.WriteEnumValue<global::OpenPlexApi.GeneratorSettingSubtitlesEnabled>("subtitles", Subtitles);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.GeneratorSettingSubtitlesEnabled>("subtitles", Subtitles);
             writer.WriteIntValue("subtitleSize", SubtitleSize);
             writer.WriteIntValue("videoBitrate", VideoBitrate);
             writer.WriteIntValue("videoQuality", VideoQuality);

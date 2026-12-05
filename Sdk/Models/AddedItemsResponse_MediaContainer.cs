@@ -5,30 +5,30 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class AddedItemsResponse_MediaContainer : global::OpenPlexApi.MediaContainer, IParsable
+    public partial class AddedItemsResponse_MediaContainer : global::OpenPlexApi.Models.MediaContainer, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The AddedQueueItems property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.AddedQueueItem>? AddedQueueItems { get; set; }
+        public List<global::OpenPlexApi.Models.AddedQueueItem>? AddedQueueItems { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.AddedQueueItem> AddedQueueItems { get; set; }
+        public List<global::OpenPlexApi.Models.AddedQueueItem> AddedQueueItems { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.AddedItemsResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.AddedItemsResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.AddedItemsResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.AddedItemsResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.AddedItemsResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.AddedItemsResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -38,7 +38,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "AddedQueueItems", n => { AddedQueueItems = n.GetCollectionOfObjectValues<global::OpenPlexApi.AddedQueueItem>(global::OpenPlexApi.AddedQueueItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "AddedQueueItems", n => { AddedQueueItems = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.AddedQueueItem>(global::OpenPlexApi.Models.AddedQueueItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.AddedQueueItem>("AddedQueueItems", AddedQueueItems);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.AddedQueueItem>("AddedQueueItems", AddedQueueItems);
         }
     }
 }

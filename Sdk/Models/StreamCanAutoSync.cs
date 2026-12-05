@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Composed type wrapper for classes <see cref="bool"/>, <see cref="string"/>
@@ -26,13 +26,13 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.StreamCanAutoSync"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.StreamCanAutoSync"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.StreamCanAutoSync CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.StreamCanAutoSync CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::OpenPlexApi.StreamCanAutoSync();
+            var result = new global::OpenPlexApi.Models.StreamCanAutoSync();
             if(parseNode.GetBoolValue() is bool booleanValue)
             {
                 result.Boolean = booleanValue;

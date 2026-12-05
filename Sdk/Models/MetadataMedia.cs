@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// `Media` represents an one or more media files (parts) and is a child of a metadata item. There aren&apos;t necessarily any guaranteed attributes on media elements since the attributes will vary based on the type. The possible attributes are not documented here, but they typically have self-evident names. High-level media information that can be used for badging and flagging, such as `videoResolution` and codecs, is included on the media element.
@@ -52,10 +52,10 @@ namespace OpenPlexApi
         /// <summary>Voice activity detection availability flag returned by PMS.PMS may return this as a boolean or as string values (`&quot;0&quot;` or `&quot;1&quot;`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MediaHasVoiceActivity? HasVoiceActivity { get; set; }
+        public global::OpenPlexApi.Models.MediaHasVoiceActivity? HasVoiceActivity { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MediaHasVoiceActivity HasVoiceActivity { get; set; }
+        public global::OpenPlexApi.Models.MediaHasVoiceActivity HasVoiceActivity { get; set; }
 #endif
         /// <summary>The height property</summary>
         public int? Height { get; set; }
@@ -66,10 +66,10 @@ namespace OpenPlexApi
         /// <summary>The Part property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataPart>? Part { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataPart>? Part { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataPart> Part { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataPart> Part { get; set; }
 #endif
         /// <summary>Whether this media version is selected for playback.</summary>
         public bool? Selected { get; set; }
@@ -116,7 +116,7 @@ namespace OpenPlexApi
         /// <summary>The width property</summary>
         public int? Width { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MetadataMedia"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MetadataMedia"/> and sets the default values.
         /// </summary>
         public MetadataMedia()
         {
@@ -125,12 +125,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MetadataMedia"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MetadataMedia"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MetadataMedia CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MetadataMedia CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MetadataMedia();
+            return new global::OpenPlexApi.Models.MetadataMedia();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -148,11 +148,11 @@ namespace OpenPlexApi
                 { "container", n => { Container = n.GetStringValue(); } },
                 { "duration", n => { Duration = n.GetIntValue(); } },
                 { "has64bitOffsets", n => { Has64bitOffsets = n.GetBoolValue(); } },
-                { "hasVoiceActivity", n => { HasVoiceActivity = n.GetObjectValue<global::OpenPlexApi.MediaHasVoiceActivity>(global::OpenPlexApi.MediaHasVoiceActivity.CreateFromDiscriminatorValue); } },
+                { "hasVoiceActivity", n => { HasVoiceActivity = n.GetObjectValue<global::OpenPlexApi.Models.MediaHasVoiceActivity>(global::OpenPlexApi.Models.MediaHasVoiceActivity.CreateFromDiscriminatorValue); } },
                 { "height", n => { Height = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetLongValue(); } },
                 { "optimizedForStreaming", n => { OptimizedForStreaming = n.GetIntValue(); } },
-                { "Part", n => { Part = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataPart>(global::OpenPlexApi.MetadataPart.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Part", n => { Part = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataPart>(global::OpenPlexApi.Models.MetadataPart.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "selected", n => { Selected = n.GetBoolValue(); } },
                 { "uuid", n => { Uuid = n.GetStringValue(); } },
                 { "videoCodec", n => { VideoCodec = n.GetStringValue(); } },
@@ -177,11 +177,11 @@ namespace OpenPlexApi
             writer.WriteStringValue("container", Container);
             writer.WriteIntValue("duration", Duration);
             writer.WriteBoolValue("has64bitOffsets", Has64bitOffsets);
-            writer.WriteObjectValue<global::OpenPlexApi.MediaHasVoiceActivity>("hasVoiceActivity", HasVoiceActivity);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MediaHasVoiceActivity>("hasVoiceActivity", HasVoiceActivity);
             writer.WriteIntValue("height", Height);
             writer.WriteLongValue("id", Id);
             writer.WriteIntValue("optimizedForStreaming", OptimizedForStreaming);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataPart>("Part", Part);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataPart>("Part", Part);
             writer.WriteBoolValue("selected", Selected);
             writer.WriteStringValue("uuid", Uuid);
             writer.WriteStringValue("videoCodec", VideoCodec);

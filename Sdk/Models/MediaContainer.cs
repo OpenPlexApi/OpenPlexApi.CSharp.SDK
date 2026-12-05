@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// `MediaContainer` is the root element of most Plex API responses. It serves as a generic container for various types of content (Metadata, Hubs, Directories, etc.) and includes pagination information (offset, size, totalSize) when applicable.Common attributes: - identifier: Unique identifier for this container - size: Number of items in this response page - totalSize: Total number of items available (for pagination) - offset: Starting index of this page (for pagination)The container often &quot;hoists&quot; common attributes from its children. For example, if all tracks in a container share the same album title, the `parentTitle` attribute may appear on the MediaContainer rather than being repeated on each track.
@@ -30,7 +30,7 @@ namespace OpenPlexApi
         /// <summary>The total size of objects available. Also provided in the `X-Plex-Container-Total-Size` header.</summary>
         public int? TotalSize { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MediaContainer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MediaContainer"/> and sets the default values.
         /// </summary>
         public MediaContainer()
         {
@@ -39,12 +39,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaContainer();
+            return new global::OpenPlexApi.Models.MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -33,7 +33,7 @@ namespace OpenPlexApi
         /// <summary>The statusCode property</summary>
         public int? StatusCode { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.DiscoverError"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.DiscoverError"/> and sets the default values.
         /// </summary>
         public DiscoverError()
         {
@@ -42,12 +42,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DiscoverError"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DiscoverError"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.DiscoverError CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.DiscoverError CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DiscoverError();
+            return new global::OpenPlexApi.Models.DiscoverError();
         }
         /// <summary>
         /// The deserialization information for the current model

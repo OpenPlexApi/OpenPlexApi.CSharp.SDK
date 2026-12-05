@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -49,10 +49,10 @@ namespace OpenPlexApi
         /// <summary>The Metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Metadata>? Metadata { get; set; }
+        public List<global::OpenPlexApi.Models.Metadata>? Metadata { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Metadata> Metadata { get; set; }
+        public List<global::OpenPlexApi.Models.Metadata> Metadata { get; set; }
 #endif
         /// <summary>&quot;A boolean indicating that the hub contains more than what&apos;s included in the current response.&quot;</summary>
         public bool? More { get; set; }
@@ -115,7 +115,7 @@ namespace OpenPlexApi
         public string Type { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Hub"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Hub"/> and sets the default values.
         /// </summary>
         public Hub()
         {
@@ -124,12 +124,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Hub"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Hub"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Hub CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Hub CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Hub();
+            return new global::OpenPlexApi.Models.Hub();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -143,7 +143,7 @@ namespace OpenPlexApi
                 { "hubIdentifier", n => { HubIdentifier = n.GetStringValue(); } },
                 { "hubKey", n => { HubKey = n.GetStringValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
-                { "Metadata", n => { Metadata = n.GetCollectionOfObjectValues<global::OpenPlexApi.Metadata>(global::OpenPlexApi.Metadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Metadata", n => { Metadata = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Metadata>(global::OpenPlexApi.Models.Metadata.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "more", n => { More = n.GetBoolValue(); } },
                 { "promoted", n => { Promoted = n.GetBoolValue(); } },
                 { "random", n => { Random = n.GetBoolValue(); } },
@@ -169,7 +169,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("hubIdentifier", HubIdentifier);
             writer.WriteStringValue("hubKey", HubKey);
             writer.WriteStringValue("key", Key);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Metadata>("Metadata", Metadata);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Metadata>("Metadata", Metadata);
             writer.WriteBoolValue("more", More);
             writer.WriteBoolValue("promoted", Promoted);
             writer.WriteBoolValue("random", Random);

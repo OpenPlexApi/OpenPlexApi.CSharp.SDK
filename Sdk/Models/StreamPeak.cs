@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Composed type wrapper for classes <see cref="double"/>, <see cref="string"/>
@@ -26,13 +26,13 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.StreamPeak"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.StreamPeak"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.StreamPeak CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.StreamPeak CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
-            var result = new global::OpenPlexApi.StreamPeak();
+            var result = new global::OpenPlexApi.Models.StreamPeak();
             if(parseNode.GetDoubleValue() is double doubleValue)
             {
                 result.Double = doubleValue;

@@ -5,38 +5,38 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class SigninAccountResponse : global::OpenPlexApi.UserPlexAccount, IParsable
+    public partial class SigninAccountResponse : global::OpenPlexApi.Models.UserPlexAccount, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The pastSubscriptions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.SigninAccountResponsePastSubscription>? PastSubscriptions { get; set; }
+        public List<global::OpenPlexApi.Models.SigninAccountResponsePastSubscription>? PastSubscriptions { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.SigninAccountResponsePastSubscription> PastSubscriptions { get; set; }
+        public List<global::OpenPlexApi.Models.SigninAccountResponsePastSubscription> PastSubscriptions { get; set; }
 #endif
         /// <summary>The trials property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Signin>? Trials { get; set; }
+        public List<global::OpenPlexApi.Models.Account>? Trials { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Signin> Trials { get; set; }
+        public List<global::OpenPlexApi.Models.Account> Trials { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.SigninAccountResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.SigninAccountResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.SigninAccountResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.SigninAccountResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.SigninAccountResponse();
+            return new global::OpenPlexApi.Models.SigninAccountResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -46,8 +46,8 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "pastSubscriptions", n => { PastSubscriptions = n.GetCollectionOfObjectValues<global::OpenPlexApi.SigninAccountResponsePastSubscription>(global::OpenPlexApi.SigninAccountResponsePastSubscription.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "trials", n => { Trials = n.GetCollectionOfObjectValues<global::OpenPlexApi.Signin>(global::OpenPlexApi.Signin.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "pastSubscriptions", n => { PastSubscriptions = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.SigninAccountResponsePastSubscription>(global::OpenPlexApi.Models.SigninAccountResponsePastSubscription.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "trials", n => { Trials = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Account>(global::OpenPlexApi.Models.Account.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -58,8 +58,8 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.SigninAccountResponsePastSubscription>("pastSubscriptions", PastSubscriptions);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Signin>("trials", Trials);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.SigninAccountResponsePastSubscription>("pastSubscriptions", PastSubscriptions);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Account>("trials", Trials);
         }
     }
 }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// MediaContainer response containing a single metadata marker.
@@ -18,13 +18,13 @@ namespace OpenPlexApi
         /// <summary>The MediaContainer property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MarkerResponse_MediaContainer? MediaContainer { get; set; }
+        public global::OpenPlexApi.Models.MarkerResponse_MediaContainer? MediaContainer { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MarkerResponse_MediaContainer MediaContainer { get; set; }
+        public global::OpenPlexApi.Models.MarkerResponse_MediaContainer MediaContainer { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MarkerResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MarkerResponse"/> and sets the default values.
         /// </summary>
         public MarkerResponse()
         {
@@ -33,12 +33,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MarkerResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MarkerResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MarkerResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MarkerResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MarkerResponse();
+            return new global::OpenPlexApi.Models.MarkerResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "MediaContainer", n => { MediaContainer = n.GetObjectValue<global::OpenPlexApi.MarkerResponse_MediaContainer>(global::OpenPlexApi.MarkerResponse_MediaContainer.CreateFromDiscriminatorValue); } },
+                { "MediaContainer", n => { MediaContainer = n.GetObjectValue<global::OpenPlexApi.Models.MarkerResponse_MediaContainer>(global::OpenPlexApi.Models.MarkerResponse_MediaContainer.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::OpenPlexApi.MarkerResponse_MediaContainer>("MediaContainer", MediaContainer);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MarkerResponse_MediaContainer>("MediaContainer", MediaContainer);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

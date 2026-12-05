@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -15,15 +15,15 @@ namespace OpenPlexApi
         /// <summary>The Activity property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Activity>? Activity { get; set; }
+        public List<global::OpenPlexApi.Models.Activity>? Activity { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Activity> Activity { get; set; }
+        public List<global::OpenPlexApi.Models.Activity> Activity { get; set; }
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.ActivityListResponse_MediaContainer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.ActivityListResponse_MediaContainer"/> and sets the default values.
         /// </summary>
         public ActivityListResponse_MediaContainer()
         {
@@ -32,12 +32,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.ActivityListResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.ActivityListResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.ActivityListResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.ActivityListResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.ActivityListResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.ActivityListResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -47,7 +47,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "Activity", n => { Activity = n.GetCollectionOfObjectValues<global::OpenPlexApi.Activity>(global::OpenPlexApi.Activity.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Activity", n => { Activity = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Activity>(global::OpenPlexApi.Models.Activity.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Activity>("Activity", Activity);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Activity>("Activity", Activity);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

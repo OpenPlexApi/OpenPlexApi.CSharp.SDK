@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -39,7 +39,7 @@ namespace OpenPlexApi
         public string Secret { get; set; }
 #endif
         /// <summary>The status property</summary>
-        public global::OpenPlexApi.UserPlexAccountServicesStatus? Status { get; set; }
+        public global::OpenPlexApi.Models.UserPlexAccountServicesStatus? Status { get; set; }
         /// <summary>The token property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,7 +49,7 @@ namespace OpenPlexApi
         public string Token { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.AccountService"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.AccountService"/> and sets the default values.
         /// </summary>
         public AccountService()
         {
@@ -58,12 +58,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.AccountService"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.AccountService"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.AccountService CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.AccountService CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.AccountService();
+            return new global::OpenPlexApi.Models.AccountService();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -76,7 +76,7 @@ namespace OpenPlexApi
                 { "endpoint", n => { Endpoint = n.GetStringValue(); } },
                 { "identifier", n => { Identifier = n.GetStringValue(); } },
                 { "secret", n => { Secret = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.UserPlexAccountServicesStatus>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.Models.UserPlexAccountServicesStatus>(); } },
                 { "token", n => { Token = n.GetStringValue(); } },
             };
         }
@@ -90,7 +90,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("endpoint", Endpoint);
             writer.WriteStringValue("identifier", Identifier);
             writer.WriteStringValue("secret", Secret);
-            writer.WriteEnumValue<global::OpenPlexApi.UserPlexAccountServicesStatus>("status", Status);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.UserPlexAccountServicesStatus>("status", Status);
             writer.WriteStringValue("token", Token);
             writer.WriteAdditionalData(AdditionalData);
         }

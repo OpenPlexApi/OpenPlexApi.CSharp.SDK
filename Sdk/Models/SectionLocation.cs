@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Represents a top-level location on disk where media in this library section is stored.
@@ -26,7 +26,7 @@ namespace OpenPlexApi
         public string Path { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.SectionLocation"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.SectionLocation"/> and sets the default values.
         /// </summary>
         public SectionLocation()
         {
@@ -35,12 +35,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.SectionLocation"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.SectionLocation"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.SectionLocation CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.SectionLocation CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.SectionLocation();
+            return new global::OpenPlexApi.Models.SectionLocation();
         }
         /// <summary>
         /// The deserialization information for the current model

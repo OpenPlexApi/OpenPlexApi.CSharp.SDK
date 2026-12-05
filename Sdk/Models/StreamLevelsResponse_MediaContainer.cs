@@ -5,20 +5,20 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class StreamLevelsResponse_MediaContainer : global::OpenPlexApi.MediaContainer, IParsable
+    public partial class StreamLevelsResponse_MediaContainer : global::OpenPlexApi.Models.MediaContainer, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The Level property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Level>? Level { get; set; }
+        public List<global::OpenPlexApi.Models.Level>? Level { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Level> Level { get; set; }
+        public List<global::OpenPlexApi.Models.Level> Level { get; set; }
 #endif
         /// <summary>The total number of samples (as a string)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -31,12 +31,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.StreamLevelsResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.StreamLevelsResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.StreamLevelsResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.StreamLevelsResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.StreamLevelsResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.StreamLevelsResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -46,7 +46,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "Level", n => { Level = n.GetCollectionOfObjectValues<global::OpenPlexApi.Level>(global::OpenPlexApi.Level.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Level", n => { Level = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Level>(global::OpenPlexApi.Models.Level.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "totalSamples", n => { TotalSamples = n.GetStringValue(); } },
             };
         }
@@ -58,7 +58,7 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Level>("Level", Level);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Level>("Level", Level);
             writer.WriteStringValue("totalSamples", TotalSamples);
         }
     }

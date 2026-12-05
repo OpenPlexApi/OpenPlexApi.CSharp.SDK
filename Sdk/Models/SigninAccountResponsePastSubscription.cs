@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,10 +17,10 @@ namespace OpenPlexApi
         /// <summary>The billing property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.SigninAccountResponsePastSubscriptionBilling? Billing { get; set; }
+        public global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionBilling? Billing { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.SigninAccountResponsePastSubscriptionBilling Billing { get; set; }
+        public global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionBilling Billing { get; set; }
 #endif
         /// <summary>The canceled property</summary>
         public bool? Canceled { get; set; }
@@ -57,7 +57,7 @@ namespace OpenPlexApi
         /// <summary>Subscription renewal time in Unix seconds, or null.</summary>
         public long? RenewsAt { get; set; }
         /// <summary>The state property</summary>
-        public global::OpenPlexApi.SigninAccountResponsePastSubscriptionState? State { get; set; }
+        public global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionState? State { get; set; }
         /// <summary>The transfer property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -75,7 +75,7 @@ namespace OpenPlexApi
         public string Type { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.SigninAccountResponsePastSubscription"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.SigninAccountResponsePastSubscription"/> and sets the default values.
         /// </summary>
         public SigninAccountResponsePastSubscription()
         {
@@ -91,12 +91,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.SigninAccountResponsePastSubscription"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.SigninAccountResponsePastSubscription"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.SigninAccountResponsePastSubscription CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.SigninAccountResponsePastSubscription CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.SigninAccountResponsePastSubscription();
+            return new global::OpenPlexApi.Models.SigninAccountResponsePastSubscription();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -106,7 +106,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "billing", n => { Billing = n.GetObjectValue<global::OpenPlexApi.SigninAccountResponsePastSubscriptionBilling>(global::OpenPlexApi.SigninAccountResponsePastSubscriptionBilling.CreateFromDiscriminatorValue); } },
+                { "billing", n => { Billing = n.GetObjectValue<global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionBilling>(global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionBilling.CreateFromDiscriminatorValue); } },
                 { "canConvert", n => { CanConvert = n.GetBoolValue(); } },
                 { "canDowngrade", n => { CanDowngrade = n.GetBoolValue(); } },
                 { "canReactivate", n => { CanReactivate = n.GetBoolValue(); } },
@@ -118,7 +118,7 @@ namespace OpenPlexApi
                 { "mode", n => { Mode = n.GetStringValue(); } },
                 { "onHold", n => { OnHold = n.GetBoolValue(); } },
                 { "renewsAt", n => { RenewsAt = n.GetLongValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::OpenPlexApi.SigninAccountResponsePastSubscriptionState>(); } },
+                { "state", n => { State = n.GetEnumValue<global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionState>(); } },
                 { "transfer", n => { Transfer = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -130,7 +130,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::OpenPlexApi.SigninAccountResponsePastSubscriptionBilling>("billing", Billing);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionBilling>("billing", Billing);
             writer.WriteBoolValue("canceled", Canceled);
             writer.WriteBoolValue("canConvert", CanConvert);
             writer.WriteBoolValue("canDowngrade", CanDowngrade);
@@ -142,7 +142,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("mode", Mode);
             writer.WriteBoolValue("onHold", OnHold);
             writer.WriteLongValue("renewsAt", RenewsAt);
-            writer.WriteEnumValue<global::OpenPlexApi.SigninAccountResponsePastSubscriptionState>("state", State);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.SigninAccountResponsePastSubscriptionState>("state", State);
             writer.WriteStringValue("transfer", Transfer);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);

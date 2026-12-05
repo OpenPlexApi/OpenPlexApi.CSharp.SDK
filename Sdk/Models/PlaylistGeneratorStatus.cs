@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -21,11 +21,11 @@ namespace OpenPlexApi
         /// <summary>The itemsSuccessfulCount property</summary>
         public int? ItemsSuccessfulCount { get; set; }
         /// <summary>The state property</summary>
-        public global::OpenPlexApi.GeneratorStatusState? State { get; set; }
+        public global::OpenPlexApi.Models.GeneratorStatusState? State { get; set; }
         /// <summary>The totalSize property</summary>
         public int? TotalSize { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.PlaylistGeneratorStatus"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.PlaylistGeneratorStatus"/> and sets the default values.
         /// </summary>
         public PlaylistGeneratorStatus()
         {
@@ -34,12 +34,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlaylistGeneratorStatus"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlaylistGeneratorStatus"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.PlaylistGeneratorStatus CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.PlaylistGeneratorStatus CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlaylistGeneratorStatus();
+            return new global::OpenPlexApi.Models.PlaylistGeneratorStatus();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -52,7 +52,7 @@ namespace OpenPlexApi
                 { "itemsCompleteCount", n => { ItemsCompleteCount = n.GetIntValue(); } },
                 { "itemsCount", n => { ItemsCount = n.GetIntValue(); } },
                 { "itemsSuccessfulCount", n => { ItemsSuccessfulCount = n.GetIntValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::OpenPlexApi.GeneratorStatusState>(); } },
+                { "state", n => { State = n.GetEnumValue<global::OpenPlexApi.Models.GeneratorStatusState>(); } },
                 { "totalSize", n => { TotalSize = n.GetIntValue(); } },
             };
         }
@@ -66,7 +66,7 @@ namespace OpenPlexApi
             writer.WriteIntValue("itemsCompleteCount", ItemsCompleteCount);
             writer.WriteIntValue("itemsCount", ItemsCount);
             writer.WriteIntValue("itemsSuccessfulCount", ItemsSuccessfulCount);
-            writer.WriteEnumValue<global::OpenPlexApi.GeneratorStatusState>("state", State);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.GeneratorStatusState>("state", State);
             writer.WriteIntValue("totalSize", TotalSize);
             writer.WriteAdditionalData(AdditionalData);
         }

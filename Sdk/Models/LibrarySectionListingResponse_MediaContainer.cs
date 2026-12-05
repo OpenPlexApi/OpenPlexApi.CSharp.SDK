@@ -5,52 +5,52 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class LibrarySectionListingResponse_MediaContainer : global::OpenPlexApi.LibraryMetadataContext, IParsable
+    public partial class LibrarySectionListingResponse_MediaContainer : global::OpenPlexApi.Models.LibraryMetadataContext, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The Directory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ListedMetadata>? Directory { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata>? Directory { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ListedMetadata> Directory { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata> Directory { get; set; }
 #endif
         /// <summary>Additional information describing the result, when supplied by the provider. Distinct from the Metadata array of library items.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.ResultMeta? Meta { get; set; }
+        public global::OpenPlexApi.Models.ResultMeta? Meta { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.ResultMeta Meta { get; set; }
+        public global::OpenPlexApi.Models.ResultMeta Meta { get; set; }
 #endif
         /// <summary>The Metadata property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ListedMetadata>? Metadata { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata>? Metadata { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ListedMetadata> Metadata { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata> Metadata { get; set; }
 #endif
         /// <summary>The Photo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ListedMetadata>? Photo { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata>? Photo { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ListedMetadata> Photo { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata> Photo { get; set; }
 #endif
         /// <summary>The Video property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ListedMetadata>? Video { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata>? Video { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ListedMetadata> Video { get; set; }
+        public List<global::OpenPlexApi.Models.ListedMetadata> Video { get; set; }
 #endif
         /// <summary>The view group for this listing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -63,12 +63,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.LibrarySectionListingResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.LibrarySectionListingResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.LibrarySectionListingResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.LibrarySectionListingResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.LibrarySectionListingResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.LibrarySectionListingResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -78,11 +78,11 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>(global::OpenPlexApi.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Meta", n => { Meta = n.GetObjectValue<global::OpenPlexApi.ResultMeta>(global::OpenPlexApi.ResultMeta.CreateFromDiscriminatorValue); } },
-                { "Metadata", n => { Metadata = n.GetCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>(global::OpenPlexApi.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Photo", n => { Photo = n.GetCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>(global::OpenPlexApi.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Video", n => { Video = n.GetCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>(global::OpenPlexApi.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>(global::OpenPlexApi.Models.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Meta", n => { Meta = n.GetObjectValue<global::OpenPlexApi.Models.ResultMeta>(global::OpenPlexApi.Models.ResultMeta.CreateFromDiscriminatorValue); } },
+                { "Metadata", n => { Metadata = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>(global::OpenPlexApi.Models.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Photo", n => { Photo = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>(global::OpenPlexApi.Models.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Video", n => { Video = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>(global::OpenPlexApi.Models.ListedMetadata.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "viewGroup", n => { ViewGroup = n.GetStringValue(); } },
             };
         }
@@ -94,11 +94,11 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>("Directory", Directory);
-            writer.WriteObjectValue<global::OpenPlexApi.ResultMeta>("Meta", Meta);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>("Metadata", Metadata);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>("Photo", Photo);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ListedMetadata>("Video", Video);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>("Directory", Directory);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.ResultMeta>("Meta", Meta);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>("Metadata", Metadata);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>("Photo", Photo);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ListedMetadata>("Video", Video);
             writer.WriteStringValue("viewGroup", ViewGroup);
         }
     }

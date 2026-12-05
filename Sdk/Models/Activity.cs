@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -19,20 +19,20 @@ namespace OpenPlexApi
         /// <summary>An object with additional values</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.ActivityContext? Context { get; set; }
+        public global::OpenPlexApi.Models.ActivityContext? Context { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.ActivityContext Context { get; set; }
+        public global::OpenPlexApi.Models.ActivityContext Context { get; set; }
 #endif
         /// <summary>A progress percentage.  A value of -1 means the progress is indeterminate</summary>
         public double? Progress { get; set; }
         /// <summary>An object with the response to the async opperation</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.ActivityResponse? Response { get; set; }
+        public global::OpenPlexApi.Models.ActivityResponse? Response { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.ActivityResponse Response { get; set; }
+        public global::OpenPlexApi.Models.ActivityResponse Response { get; set; }
 #endif
         /// <summary>A user-friendly sub-title for this activity</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -69,7 +69,7 @@ namespace OpenPlexApi
         public string Uuid { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Activity"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Activity"/> and sets the default values.
         /// </summary>
         public Activity()
         {
@@ -78,12 +78,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Activity"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Activity"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Activity CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Activity CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Activity();
+            return new global::OpenPlexApi.Models.Activity();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -94,9 +94,9 @@ namespace OpenPlexApi
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "cancellable", n => { Cancellable = n.GetBoolValue(); } },
-                { "Context", n => { Context = n.GetObjectValue<global::OpenPlexApi.ActivityContext>(global::OpenPlexApi.ActivityContext.CreateFromDiscriminatorValue); } },
+                { "Context", n => { Context = n.GetObjectValue<global::OpenPlexApi.Models.ActivityContext>(global::OpenPlexApi.Models.ActivityContext.CreateFromDiscriminatorValue); } },
                 { "progress", n => { Progress = n.GetDoubleValue(); } },
-                { "Response", n => { Response = n.GetObjectValue<global::OpenPlexApi.ActivityResponse>(global::OpenPlexApi.ActivityResponse.CreateFromDiscriminatorValue); } },
+                { "Response", n => { Response = n.GetObjectValue<global::OpenPlexApi.Models.ActivityResponse>(global::OpenPlexApi.Models.ActivityResponse.CreateFromDiscriminatorValue); } },
                 { "subtitle", n => { Subtitle = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
@@ -112,9 +112,9 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("cancellable", Cancellable);
-            writer.WriteObjectValue<global::OpenPlexApi.ActivityContext>("Context", Context);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.ActivityContext>("Context", Context);
             writer.WriteDoubleValue("progress", Progress);
-            writer.WriteObjectValue<global::OpenPlexApi.ActivityResponse>("Response", Response);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.ActivityResponse>("Response", Response);
             writer.WriteStringValue("subtitle", Subtitle);
             writer.WriteStringValue("title", Title);
             writer.WriteStringValue("type", Type);

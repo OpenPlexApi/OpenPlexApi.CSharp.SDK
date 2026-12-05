@@ -5,28 +5,28 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class LibrarySectionsResponse_MediaContainer : global::OpenPlexApi.MediaContainer, IParsable
+    public partial class LibrarySectionsResponse_MediaContainer : global::OpenPlexApi.Models.MediaContainer, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The allowSync property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.AllowSync? AllowSync { get; set; }
+        public global::OpenPlexApi.Models.AllowSync? AllowSync { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.AllowSync AllowSync { get; set; }
+        public global::OpenPlexApi.Models.AllowSync AllowSync { get; set; }
 #endif
         /// <summary>The Directory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.LibrarySection>? Directory { get; set; }
+        public List<global::OpenPlexApi.Models.LibrarySection>? Directory { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.LibrarySection> Directory { get; set; }
+        public List<global::OpenPlexApi.Models.LibrarySection> Directory { get; set; }
 #endif
         /// <summary>Typically just &quot;Plex Library&quot;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -39,12 +39,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.LibrarySectionsResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.LibrarySectionsResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.LibrarySectionsResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.LibrarySectionsResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.LibrarySectionsResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.LibrarySectionsResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -54,8 +54,8 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "allowSync", n => { AllowSync = n.GetObjectValue<global::OpenPlexApi.AllowSync>(global::OpenPlexApi.AllowSync.CreateFromDiscriminatorValue); } },
-                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.LibrarySection>(global::OpenPlexApi.LibrarySection.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "allowSync", n => { AllowSync = n.GetObjectValue<global::OpenPlexApi.Models.AllowSync>(global::OpenPlexApi.Models.AllowSync.CreateFromDiscriminatorValue); } },
+                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.LibrarySection>(global::OpenPlexApi.Models.LibrarySection.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "title1", n => { Title1 = n.GetStringValue(); } },
             };
         }
@@ -67,8 +67,8 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::OpenPlexApi.AllowSync>("allowSync", AllowSync);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.LibrarySection>("Directory", Directory);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.AllowSync>("allowSync", AllowSync);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.LibrarySection>("Directory", Directory);
             writer.WriteStringValue("title1", Title1);
         }
     }

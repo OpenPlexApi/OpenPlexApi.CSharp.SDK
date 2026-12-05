@@ -5,20 +5,20 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class TimelineReportResponse_MediaContainer : global::OpenPlexApi.ServerConfiguration, IParsable
+    public partial class TimelineReportResponse_MediaContainer : global::OpenPlexApi.Models.ServerConfiguration, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>A list of media times and bandwidths when trascoding is using with auto adjustment of bandwidth</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.TimelineBandwidths? Bandwidths { get; set; }
+        public global::OpenPlexApi.Models.TimelineBandwidths? Bandwidths { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.TimelineBandwidths Bandwidths { get; set; }
+        public global::OpenPlexApi.Models.TimelineBandwidths Bandwidths { get; set; }
 #endif
         /// <summary>The play queue ID when playback originates from a queue.</summary>
         public int? PlayQueueID { get; set; }
@@ -35,12 +35,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.TimelineReportResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.TimelineReportResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.TimelineReportResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.TimelineReportResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.TimelineReportResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.TimelineReportResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -50,7 +50,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "Bandwidths", n => { Bandwidths = n.GetObjectValue<global::OpenPlexApi.TimelineBandwidths>(global::OpenPlexApi.TimelineBandwidths.CreateFromDiscriminatorValue); } },
+                { "Bandwidths", n => { Bandwidths = n.GetObjectValue<global::OpenPlexApi.Models.TimelineBandwidths>(global::OpenPlexApi.Models.TimelineBandwidths.CreateFromDiscriminatorValue); } },
                 { "playQueueID", n => { PlayQueueID = n.GetIntValue(); } },
                 { "terminationCode", n => { TerminationCode = n.GetIntValue(); } },
                 { "terminationText", n => { TerminationText = n.GetStringValue(); } },
@@ -64,7 +64,7 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::OpenPlexApi.TimelineBandwidths>("Bandwidths", Bandwidths);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.TimelineBandwidths>("Bandwidths", Bandwidths);
             writer.WriteIntValue("playQueueID", PlayQueueID);
             writer.WriteIntValue("terminationCode", TerminationCode);
             writer.WriteStringValue("terminationText", TerminationText);

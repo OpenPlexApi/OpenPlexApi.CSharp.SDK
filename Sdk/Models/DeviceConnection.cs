@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -29,7 +29,7 @@ namespace OpenPlexApi
         /// <summary>The port used for the connection.</summary>
         public int? Port { get; set; }
         /// <summary>The protocol used for the connection (http, https, etc)</summary>
-        public global::OpenPlexApi.PlexDeviceConnectionProtocol? Protocol { get; set; }
+        public global::OpenPlexApi.Models.PlexDeviceConnectionProtocol? Protocol { get; set; }
         /// <summary>The relay property</summary>
         public bool? Relay { get; set; }
         /// <summary>The uri property</summary>
@@ -41,7 +41,7 @@ namespace OpenPlexApi
         public string Uri { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.DeviceConnection"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.DeviceConnection"/> and sets the default values.
         /// </summary>
         public DeviceConnection()
         {
@@ -50,12 +50,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DeviceConnection"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DeviceConnection"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.DeviceConnection CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.DeviceConnection CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DeviceConnection();
+            return new global::OpenPlexApi.Models.DeviceConnection();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -69,7 +69,7 @@ namespace OpenPlexApi
                 { "IPv6", n => { IPv6 = n.GetBoolValue(); } },
                 { "local", n => { Local = n.GetBoolValue(); } },
                 { "port", n => { Port = n.GetIntValue(); } },
-                { "protocol", n => { Protocol = n.GetEnumValue<global::OpenPlexApi.PlexDeviceConnectionProtocol>(); } },
+                { "protocol", n => { Protocol = n.GetEnumValue<global::OpenPlexApi.Models.PlexDeviceConnectionProtocol>(); } },
                 { "relay", n => { Relay = n.GetBoolValue(); } },
                 { "uri", n => { Uri = n.GetStringValue(); } },
             };
@@ -85,7 +85,7 @@ namespace OpenPlexApi
             writer.WriteBoolValue("IPv6", IPv6);
             writer.WriteBoolValue("local", Local);
             writer.WriteIntValue("port", Port);
-            writer.WriteEnumValue<global::OpenPlexApi.PlexDeviceConnectionProtocol>("protocol", Protocol);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.PlexDeviceConnectionProtocol>("protocol", Protocol);
             writer.WriteBoolValue("relay", Relay);
             writer.WriteStringValue("uri", Uri);
             writer.WriteAdditionalData(AdditionalData);

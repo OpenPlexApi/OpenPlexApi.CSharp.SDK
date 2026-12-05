@@ -5,22 +5,22 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DecisionMetadata : global::OpenPlexApi.Metadata, IParsable
+    public partial class DecisionMetadata : global::OpenPlexApi.Models.Metadata, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DecisionMetadata"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DecisionMetadata"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.DecisionMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.DecisionMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DecisionMetadata();
+            return new global::OpenPlexApi.Models.DecisionMetadata();
         }
         /// <summary>
         /// The deserialization information for the current model

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// If the account&apos;s Plex Pass subscription is active
@@ -42,7 +42,7 @@ namespace OpenPlexApi
         public string Plan { get; set; }
 #endif
         /// <summary>String representation of subscriptionActive</summary>
-        public global::OpenPlexApi.UserPlexAccountSubscriptionStatus? Status { get; set; }
+        public global::OpenPlexApi.Models.UserPlexAccountSubscriptionStatus? Status { get; set; }
         /// <summary>Date the account subscribed to Plex Pass</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -52,7 +52,7 @@ namespace OpenPlexApi
         public string SubscribedAt { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.UserPlexAccountSubscription"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.UserPlexAccountSubscription"/> and sets the default values.
         /// </summary>
         public UserPlexAccountSubscription()
         {
@@ -61,12 +61,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.UserPlexAccountSubscription"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.UserPlexAccountSubscription"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.UserPlexAccountSubscription CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.UserPlexAccountSubscription CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.UserPlexAccountSubscription();
+            return new global::OpenPlexApi.Models.UserPlexAccountSubscription();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -80,7 +80,7 @@ namespace OpenPlexApi
                 { "features", n => { Features = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "paymentService", n => { PaymentService = n.GetStringValue(); } },
                 { "plan", n => { Plan = n.GetStringValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.UserPlexAccountSubscriptionStatus>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.Models.UserPlexAccountSubscriptionStatus>(); } },
                 { "subscribedAt", n => { SubscribedAt = n.GetStringValue(); } },
             };
         }
@@ -95,7 +95,7 @@ namespace OpenPlexApi
             writer.WriteCollectionOfPrimitiveValues<string>("features", Features);
             writer.WriteStringValue("paymentService", PaymentService);
             writer.WriteStringValue("plan", Plan);
-            writer.WriteEnumValue<global::OpenPlexApi.UserPlexAccountSubscriptionStatus>("status", Status);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.UserPlexAccountSubscriptionStatus>("status", Status);
             writer.WriteStringValue("subscribedAt", SubscribedAt);
             writer.WriteAdditionalData(AdditionalData);
         }

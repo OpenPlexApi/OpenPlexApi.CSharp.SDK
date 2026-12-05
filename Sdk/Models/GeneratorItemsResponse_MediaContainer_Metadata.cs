@@ -5,26 +5,26 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class GeneratorItemsResponse_MediaContainer_Metadata : global::OpenPlexApi.Metadata, IParsable
+    public partial class GeneratorItemsResponse_MediaContainer_Metadata : global::OpenPlexApi.Models.Metadata, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The state of processing if this generator is part of an optimizer playlist.</summary>
-        public global::OpenPlexApi.GeneratorProcessingState? ProcessingState { get; set; }
+        public global::OpenPlexApi.Models.GeneratorProcessingState? ProcessingState { get; set; }
         /// <summary>The error which could have occurred (or `good`).</summary>
-        public global::OpenPlexApi.GeneratorProcessingStateContext? ProcessingStateContext { get; set; }
+        public global::OpenPlexApi.Models.GeneratorProcessingStateContext? ProcessingStateContext { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.GeneratorItemsResponse_MediaContainer_Metadata"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.GeneratorItemsResponse_MediaContainer_Metadata"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.GeneratorItemsResponse_MediaContainer_Metadata CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.GeneratorItemsResponse_MediaContainer_Metadata CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.GeneratorItemsResponse_MediaContainer_Metadata();
+            return new global::OpenPlexApi.Models.GeneratorItemsResponse_MediaContainer_Metadata();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -34,8 +34,8 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "processingState", n => { ProcessingState = n.GetEnumValue<global::OpenPlexApi.GeneratorProcessingState>(); } },
-                { "processingStateContext", n => { ProcessingStateContext = n.GetEnumValue<global::OpenPlexApi.GeneratorProcessingStateContext>(); } },
+                { "processingState", n => { ProcessingState = n.GetEnumValue<global::OpenPlexApi.Models.GeneratorProcessingState>(); } },
+                { "processingStateContext", n => { ProcessingStateContext = n.GetEnumValue<global::OpenPlexApi.Models.GeneratorProcessingStateContext>(); } },
             };
         }
         /// <summary>
@@ -46,8 +46,8 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteEnumValue<global::OpenPlexApi.GeneratorProcessingState>("processingState", ProcessingState);
-            writer.WriteEnumValue<global::OpenPlexApi.GeneratorProcessingStateContext>("processingStateContext", ProcessingStateContext);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.GeneratorProcessingState>("processingState", ProcessingState);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.GeneratorProcessingStateContext>("processingStateContext", ProcessingStateContext);
         }
     }
 }

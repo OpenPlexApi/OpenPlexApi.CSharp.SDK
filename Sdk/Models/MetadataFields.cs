@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Items in a library are referred to as &quot;metadata items.&quot; These metadata items are distinct from &quot;media items&quot; which represent actual instances of media that can be consumed. Consider a TV library that has a single video file in it for a particular episode of a show. The library has a single media item, but it has three metadata items: one for the show, one for the season, and one for the episode. Consider a movie library that has two video files in it: the same movie, but two different resolutions. The library has a single metadata item for the movie, but that metadata item has two media items, one for each resolution. Additionally a &quot;media item&quot; will have one or more &quot;media parts&quot; where the the parts are intended to be watched together, such as a CD1 and CD2 parts of the same movie.Note that when a metadata item has multiple media items, those media items should be isomorphic. That is, a 4K version and 1080p version of a movie are different versions of the same movie. They have the same duration, same summary, same rating, etc. and they can generally be considered interchangeable. A theatrical release vs. director&apos;s cut vs. unrated version on the other hand would be separate metadata items.Metadata items can often live in a hierarchy with relationships between them.  For example, the metadata item for an episodes is associated with a season metadata item which is associated with a show metadata item.  A similar hierarchy exists with track, album, and artist and photos and photo album.  The relationships may be expressed via relative terms and absolute terms.  For example, &quot;leaves&quot; refer to metadata items which has associated media (there is no media for a season nor show).  A show will have &quot;children&quot; in the form of seasons and a season will have &quot;children&quot; in the form of episodes and episodes have &quot;parent&quot; in the form of a season which has a &quot;parent&quot; in the form of a show.  Similarly, a show has &quot;grandchildren&quot; in the form of episodse and an episode has a &quot;grandparent&quot; in the form of a show.
@@ -96,10 +96,10 @@ namespace OpenPlexApi
         /// <summary>Typically only seen in metadata at a library&apos;s top level</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Filter>? Filter { get; set; }
+        public List<global::OpenPlexApi.Models.Filter>? Filter { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Filter> Filter { get; set; }
+        public List<global::OpenPlexApi.Models.Filter> Filter { get; set; }
 #endif
         /// <summary>The `art` of the grandparent</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -184,10 +184,10 @@ namespace OpenPlexApi
         /// <summary>The Image property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Image>? Image { get; set; }
+        public List<global::OpenPlexApi.Models.Image>? Image { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Image> Image { get; set; }
+        public List<global::OpenPlexApi.Models.Image> Image { get; set; }
 #endif
         /// <summary>When present, this represents the episode number for episodes, season number for seasons, or track number for audio tracks.</summary>
         public int? Index { get; set; }
@@ -218,10 +218,10 @@ namespace OpenPlexApi
         /// <summary>The Guid property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ExternalGuid>? MetadataFieldsGuid { get; set; }
+        public List<global::OpenPlexApi.Models.ExternalGuid>? MetadataFieldsGuid { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ExternalGuid> MetadataFieldsGuid { get; set; }
+        public List<global::OpenPlexApi.Models.ExternalGuid> MetadataFieldsGuid { get; set; }
 #endif
         /// <summary>Analysis version for music items.</summary>
         public int? MusicAnalysisVersion { get; set; }
@@ -334,20 +334,20 @@ namespace OpenPlexApi
         /// <summary>When found on a show item, indicates that the children (seasons) should be skipped in favor of the grandchildren (episodes). Useful for mini-series, etc.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MetaItemSkipChildren? SkipChildren { get; set; }
+        public global::OpenPlexApi.Models.MetaItemSkipChildren? SkipChildren { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MetaItemSkipChildren SkipChildren { get; set; }
+        public global::OpenPlexApi.Models.MetaItemSkipChildren SkipChildren { get; set; }
 #endif
         /// <summary>Number of times this track has been skipped.</summary>
         public int? SkipCount { get; set; }
         /// <summary>When present on an episode or track item, indicates parent should be skipped in favor of grandparent (show).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MetaItemSkipParent? SkipParent { get; set; }
+        public global::OpenPlexApi.Models.MetaItemSkipParent? SkipParent { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MetaItemSkipParent SkipParent { get; set; }
+        public global::OpenPlexApi.Models.MetaItemSkipParent SkipParent { get; set; }
 #endif
         /// <summary>URL-friendly slug for the item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -360,10 +360,10 @@ namespace OpenPlexApi
         /// <summary>Typically only seen in metadata at a library&apos;s top level</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Sort>? Sort { get; set; }
+        public List<global::OpenPlexApi.Models.Sort>? Sort { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Sort> Sort { get; set; }
+        public List<global::OpenPlexApi.Models.Sort> Sort { get; set; }
 #endif
         /// <summary>Remote or shared server item URI.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -458,10 +458,10 @@ namespace OpenPlexApi
         /// <summary>Whether to display the original title. Plex may return a boolean or the string &apos;0&apos; (false) or &apos;1&apos; (true).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MetaItemUseOriginalTitle? UseOriginalTitle { get; set; }
+        public global::OpenPlexApi.Models.MetaItemUseOriginalTitle? UseOriginalTitle { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MetaItemUseOriginalTitle UseOriginalTitle { get; set; }
+        public global::OpenPlexApi.Models.MetaItemUseOriginalTitle UseOriginalTitle { get; set; }
 #endif
         /// <summary>When the user has rated an item, this contains the user rating</summary>
         public float? UserRating { get; set; }
@@ -474,7 +474,7 @@ namespace OpenPlexApi
         /// <summary>When present, the year associated with the item&apos;s release (e.g. release year for a movie).</summary>
         public int? Year { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MetadataFields"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MetadataFields"/> and sets the default values.
         /// </summary>
         public MetadataFields()
         {
@@ -483,12 +483,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MetadataFields"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MetadataFields"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MetadataFields CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MetadataFields CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MetadataFields();
+            return new global::OpenPlexApi.Models.MetadataFields();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -513,7 +513,7 @@ namespace OpenPlexApi
                 { "duration", n => { Duration = n.GetIntValue(); } },
                 { "editionTitle", n => { EditionTitle = n.GetStringValue(); } },
                 { "enableCreditsMarkerGeneration", n => { EnableCreditsMarkerGeneration = n.GetBoolValue(); } },
-                { "Filter", n => { Filter = n.GetCollectionOfObjectValues<global::OpenPlexApi.Filter>(global::OpenPlexApi.Filter.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Filter", n => { Filter = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Filter>(global::OpenPlexApi.Models.Filter.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "grandparentArt", n => { GrandparentArt = n.GetStringValue(); } },
                 { "grandparentGuid", n => { GrandparentGuid = n.GetStringValue(); } },
                 { "grandparentHero", n => { GrandparentHero = n.GetStringValue(); } },
@@ -524,7 +524,7 @@ namespace OpenPlexApi
                 { "grandparentTitle", n => { GrandparentTitle = n.GetStringValue(); } },
                 { "guid", n => { Guid = n.GetStringValue(); } },
                 { "hero", n => { Hero = n.GetStringValue(); } },
-                { "Image", n => { Image = n.GetCollectionOfObjectValues<global::OpenPlexApi.Image>(global::OpenPlexApi.Image.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Image", n => { Image = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Image>(global::OpenPlexApi.Models.Image.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "index", n => { Index = n.GetIntValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "languageOverride", n => { LanguageOverride = n.GetStringValue(); } },
@@ -532,7 +532,7 @@ namespace OpenPlexApi
                 { "lastViewedAt", n => { LastViewedAt = n.GetLongValue(); } },
                 { "leafCount", n => { LeafCount = n.GetIntValue(); } },
                 { "librarySectionID", n => { LibrarySectionID = n.GetLongValue(); } },
-                { "Guid", n => { MetadataFieldsGuid = n.GetCollectionOfObjectValues<global::OpenPlexApi.ExternalGuid>(global::OpenPlexApi.ExternalGuid.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Guid", n => { MetadataFieldsGuid = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ExternalGuid>(global::OpenPlexApi.Models.ExternalGuid.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "musicAnalysisVersion", n => { MusicAnalysisVersion = n.GetIntValue(); } },
                 { "originalTitle", n => { OriginalTitle = n.GetStringValue(); } },
                 { "originallyAvailableAt", n => { OriginallyAvailableAt = n.GetStringValue(); } },
@@ -551,11 +551,11 @@ namespace OpenPlexApi
                 { "ratingKey", n => { RatingKey = n.GetStringValue(); } },
                 { "search", n => { Search = n.GetBoolValue(); } },
                 { "secondary", n => { Secondary = n.GetBoolValue(); } },
-                { "skipChildren", n => { SkipChildren = n.GetObjectValue<global::OpenPlexApi.MetaItemSkipChildren>(global::OpenPlexApi.MetaItemSkipChildren.CreateFromDiscriminatorValue); } },
+                { "skipChildren", n => { SkipChildren = n.GetObjectValue<global::OpenPlexApi.Models.MetaItemSkipChildren>(global::OpenPlexApi.Models.MetaItemSkipChildren.CreateFromDiscriminatorValue); } },
                 { "skipCount", n => { SkipCount = n.GetIntValue(); } },
-                { "skipParent", n => { SkipParent = n.GetObjectValue<global::OpenPlexApi.MetaItemSkipParent>(global::OpenPlexApi.MetaItemSkipParent.CreateFromDiscriminatorValue); } },
+                { "skipParent", n => { SkipParent = n.GetObjectValue<global::OpenPlexApi.Models.MetaItemSkipParent>(global::OpenPlexApi.Models.MetaItemSkipParent.CreateFromDiscriminatorValue); } },
                 { "slug", n => { Slug = n.GetStringValue(); } },
-                { "Sort", n => { Sort = n.GetCollectionOfObjectValues<global::OpenPlexApi.Sort>(global::OpenPlexApi.Sort.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Sort", n => { Sort = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Sort>(global::OpenPlexApi.Models.Sort.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sourceURI", n => { SourceURI = n.GetStringValue(); } },
                 { "studio", n => { Studio = n.GetStringValue(); } },
                 { "subtype", n => { Subtype = n.GetStringValue(); } },
@@ -568,7 +568,7 @@ namespace OpenPlexApi
                 { "titleSort", n => { TitleSort = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "updatedAt", n => { UpdatedAt = n.GetLongValue(); } },
-                { "useOriginalTitle", n => { UseOriginalTitle = n.GetObjectValue<global::OpenPlexApi.MetaItemUseOriginalTitle>(global::OpenPlexApi.MetaItemUseOriginalTitle.CreateFromDiscriminatorValue); } },
+                { "useOriginalTitle", n => { UseOriginalTitle = n.GetObjectValue<global::OpenPlexApi.Models.MetaItemUseOriginalTitle>(global::OpenPlexApi.Models.MetaItemUseOriginalTitle.CreateFromDiscriminatorValue); } },
                 { "userRating", n => { UserRating = n.GetFloatValue(); } },
                 { "viewCount", n => { ViewCount = n.GetIntValue(); } },
                 { "viewOffset", n => { ViewOffset = n.GetIntValue(); } },
@@ -598,7 +598,7 @@ namespace OpenPlexApi
             writer.WriteIntValue("duration", Duration);
             writer.WriteStringValue("editionTitle", EditionTitle);
             writer.WriteBoolValue("enableCreditsMarkerGeneration", EnableCreditsMarkerGeneration);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Filter>("Filter", Filter);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Filter>("Filter", Filter);
             writer.WriteStringValue("grandparentArt", GrandparentArt);
             writer.WriteStringValue("grandparentGuid", GrandparentGuid);
             writer.WriteStringValue("grandparentHero", GrandparentHero);
@@ -609,7 +609,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("grandparentTitle", GrandparentTitle);
             writer.WriteStringValue("guid", Guid);
             writer.WriteStringValue("hero", Hero);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Image>("Image", Image);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Image>("Image", Image);
             writer.WriteIntValue("index", Index);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("languageOverride", LanguageOverride);
@@ -617,7 +617,7 @@ namespace OpenPlexApi
             writer.WriteLongValue("lastViewedAt", LastViewedAt);
             writer.WriteIntValue("leafCount", LeafCount);
             writer.WriteLongValue("librarySectionID", LibrarySectionID);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ExternalGuid>("Guid", MetadataFieldsGuid);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ExternalGuid>("Guid", MetadataFieldsGuid);
             writer.WriteIntValue("musicAnalysisVersion", MusicAnalysisVersion);
             writer.WriteStringValue("originallyAvailableAt", OriginallyAvailableAt);
             writer.WriteStringValue("originalTitle", OriginalTitle);
@@ -636,11 +636,11 @@ namespace OpenPlexApi
             writer.WriteStringValue("ratingKey", RatingKey);
             writer.WriteBoolValue("search", Search);
             writer.WriteBoolValue("secondary", Secondary);
-            writer.WriteObjectValue<global::OpenPlexApi.MetaItemSkipChildren>("skipChildren", SkipChildren);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MetaItemSkipChildren>("skipChildren", SkipChildren);
             writer.WriteIntValue("skipCount", SkipCount);
-            writer.WriteObjectValue<global::OpenPlexApi.MetaItemSkipParent>("skipParent", SkipParent);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MetaItemSkipParent>("skipParent", SkipParent);
             writer.WriteStringValue("slug", Slug);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Sort>("Sort", Sort);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Sort>("Sort", Sort);
             writer.WriteStringValue("sourceURI", SourceURI);
             writer.WriteStringValue("studio", Studio);
             writer.WriteStringValue("subtype", Subtype);
@@ -653,7 +653,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("titleSort", TitleSort);
             writer.WriteStringValue("type", Type);
             writer.WriteLongValue("updatedAt", UpdatedAt);
-            writer.WriteObjectValue<global::OpenPlexApi.MetaItemUseOriginalTitle>("useOriginalTitle", UseOriginalTitle);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MetaItemUseOriginalTitle>("useOriginalTitle", UseOriginalTitle);
             writer.WriteFloatValue("userRating", UserRating);
             writer.WriteIntValue("viewCount", ViewCount);
             writer.WriteIntValue("viewedLeafCount", ViewedLeafCount);

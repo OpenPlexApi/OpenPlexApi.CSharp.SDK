@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,10 +17,10 @@ namespace OpenPlexApi
         /// <summary>The DecisionResult property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.DecisionResult? DecisionResult { get; set; }
+        public global::OpenPlexApi.Models.DecisionResult? DecisionResult { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.DecisionResult DecisionResult { get; set; }
+        public global::OpenPlexApi.Models.DecisionResult DecisionResult { get; set; }
 #endif
         /// <summary>The error encountered in transcoding or decision</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -43,25 +43,25 @@ namespace OpenPlexApi
         /// <summary>The queueId property</summary>
         public int? QueueId { get; set; }
         /// <summary>The state of the item:  - deciding: The item decision is pending  - waiting: The item is waiting for transcode  - processing: The item is being transcoded  - available: The item is available for download  - error: The item encountered an error in the decision or transcode  - expired: The transcoded item has timed out and is no longer available</summary>
-        public global::OpenPlexApi.ItemStatus? Status { get; set; }
+        public global::OpenPlexApi.Models.ItemStatus? Status { get; set; }
         /// <summary>The transcode session object which is not yet documented otherwise it&apos;d be a $ref here.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.Transcode? Transcode { get; set; }
+        public global::OpenPlexApi.Models.Transcode? Transcode { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.Transcode Transcode { get; set; }
+        public global::OpenPlexApi.Models.Transcode Transcode { get; set; }
 #endif
         /// <summary>The transcode session if item is currently being transcoded</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.TranscodeSession? TranscodeSession { get; set; }
+        public global::OpenPlexApi.Models.TranscodeSession? TranscodeSession { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.TranscodeSession TranscodeSession { get; set; }
+        public global::OpenPlexApi.Models.TranscodeSession TranscodeSession { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.DownloadQueueItem"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.DownloadQueueItem"/> and sets the default values.
         /// </summary>
         public DownloadQueueItem()
         {
@@ -70,12 +70,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DownloadQueueItem"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DownloadQueueItem"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.DownloadQueueItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.DownloadQueueItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DownloadQueueItem();
+            return new global::OpenPlexApi.Models.DownloadQueueItem();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -85,14 +85,14 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "DecisionResult", n => { DecisionResult = n.GetObjectValue<global::OpenPlexApi.DecisionResult>(global::OpenPlexApi.DecisionResult.CreateFromDiscriminatorValue); } },
+                { "DecisionResult", n => { DecisionResult = n.GetObjectValue<global::OpenPlexApi.Models.DecisionResult>(global::OpenPlexApi.Models.DecisionResult.CreateFromDiscriminatorValue); } },
                 { "error", n => { Error = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "queueId", n => { QueueId = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.ItemStatus>(); } },
-                { "transcode", n => { Transcode = n.GetObjectValue<global::OpenPlexApi.Transcode>(global::OpenPlexApi.Transcode.CreateFromDiscriminatorValue); } },
-                { "TranscodeSession", n => { TranscodeSession = n.GetObjectValue<global::OpenPlexApi.TranscodeSession>(global::OpenPlexApi.TranscodeSession.CreateFromDiscriminatorValue); } },
+                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.Models.ItemStatus>(); } },
+                { "transcode", n => { Transcode = n.GetObjectValue<global::OpenPlexApi.Models.Transcode>(global::OpenPlexApi.Models.Transcode.CreateFromDiscriminatorValue); } },
+                { "TranscodeSession", n => { TranscodeSession = n.GetObjectValue<global::OpenPlexApi.Models.TranscodeSession>(global::OpenPlexApi.Models.TranscodeSession.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -102,14 +102,14 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::OpenPlexApi.DecisionResult>("DecisionResult", DecisionResult);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.DecisionResult>("DecisionResult", DecisionResult);
             writer.WriteStringValue("error", Error);
             writer.WriteIntValue("id", Id);
             writer.WriteStringValue("key", Key);
             writer.WriteIntValue("queueId", QueueId);
-            writer.WriteEnumValue<global::OpenPlexApi.ItemStatus>("status", Status);
-            writer.WriteObjectValue<global::OpenPlexApi.Transcode>("transcode", Transcode);
-            writer.WriteObjectValue<global::OpenPlexApi.TranscodeSession>("TranscodeSession", TranscodeSession);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.ItemStatus>("status", Status);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.Transcode>("transcode", Transcode);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.TranscodeSession>("TranscodeSession", TranscodeSession);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

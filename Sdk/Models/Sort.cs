@@ -5,18 +5,18 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Each `Sort` object contains a description of the sort field.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class Sort : global::OpenPlexApi.DirectoryObject, IParsable
+    public partial class Sort : global::OpenPlexApi.Models.DirectoryObject, IParsable
     {
         /// <summary>If present, this sort is the default and in this direction</summary>
-        public global::OpenPlexApi.SortDefault? Default { get; set; }
+        public global::OpenPlexApi.Models.SortDefault? Default { get; set; }
         /// <summary>This default diction of this sort</summary>
-        public global::OpenPlexApi.SortDefaultDirection? DefaultDirection { get; set; }
+        public global::OpenPlexApi.Models.SortDefaultDirection? DefaultDirection { get; set; }
         /// <summary>The key for sorting this field in reverse order</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -36,12 +36,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Sort"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Sort"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.Sort CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.Sort CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Sort();
+            return new global::OpenPlexApi.Models.Sort();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -51,8 +51,8 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "default", n => { Default = n.GetEnumValue<global::OpenPlexApi.SortDefault>(); } },
-                { "defaultDirection", n => { DefaultDirection = n.GetEnumValue<global::OpenPlexApi.SortDefaultDirection>(); } },
+                { "default", n => { Default = n.GetEnumValue<global::OpenPlexApi.Models.SortDefault>(); } },
+                { "defaultDirection", n => { DefaultDirection = n.GetEnumValue<global::OpenPlexApi.Models.SortDefaultDirection>(); } },
                 { "descKey", n => { DescKey = n.GetStringValue(); } },
                 { "firstCharacterKey", n => { FirstCharacterKey = n.GetStringValue(); } },
             };
@@ -65,8 +65,8 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteEnumValue<global::OpenPlexApi.SortDefault>("default", Default);
-            writer.WriteEnumValue<global::OpenPlexApi.SortDefaultDirection>("defaultDirection", DefaultDirection);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.SortDefault>("default", Default);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.SortDefaultDirection>("defaultDirection", DefaultDirection);
             writer.WriteStringValue("descKey", DescKey);
             writer.WriteStringValue("firstCharacterKey", FirstCharacterKey);
         }

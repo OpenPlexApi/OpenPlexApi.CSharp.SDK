@@ -5,13 +5,13 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A media container representing a play queue.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class MediaContainerWithPlayQueue : global::OpenPlexApi.MediaContainer, IParsable
+    public partial class MediaContainerWithPlayQueue : global::OpenPlexApi.Models.MediaContainer, IParsable
     {
         /// <summary>The ID of the play queue, which is used in subsequent requests.</summary>
         public int? PlayQueueID { get; set; }
@@ -40,12 +40,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaContainerWithPlayQueue"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaContainerWithPlayQueue"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.MediaContainerWithPlayQueue CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.MediaContainerWithPlayQueue CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaContainerWithPlayQueue();
+            return new global::OpenPlexApi.Models.MediaContainerWithPlayQueue();
         }
         /// <summary>
         /// The deserialization information for the current model

@@ -5,26 +5,26 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DecisionStream : global::OpenPlexApi.StreamObject, IParsable
+    public partial class DecisionStream : global::OpenPlexApi.Models.StreamObject, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Playback decision for an individual stream within a part.</summary>
-        public global::OpenPlexApi.StreamDecision? Decision { get; set; }
+        public global::OpenPlexApi.Models.StreamDecision? Decision { get; set; }
         /// <summary>The location property</summary>
-        public global::OpenPlexApi.StreamLocation? Location { get; set; }
+        public global::OpenPlexApi.Models.StreamLocation? Location { get; set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DecisionStream"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DecisionStream"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.DecisionStream CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.DecisionStream CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DecisionStream();
+            return new global::OpenPlexApi.Models.DecisionStream();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -34,8 +34,8 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "decision", n => { Decision = n.GetEnumValue<global::OpenPlexApi.StreamDecision>(); } },
-                { "location", n => { Location = n.GetEnumValue<global::OpenPlexApi.StreamLocation>(); } },
+                { "decision", n => { Decision = n.GetEnumValue<global::OpenPlexApi.Models.StreamDecision>(); } },
+                { "location", n => { Location = n.GetEnumValue<global::OpenPlexApi.Models.StreamLocation>(); } },
             };
         }
         /// <summary>
@@ -46,8 +46,8 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteEnumValue<global::OpenPlexApi.StreamDecision>("decision", Decision);
-            writer.WriteEnumValue<global::OpenPlexApi.StreamLocation>("location", Location);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.StreamDecision>("decision", Decision);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.StreamLocation>("location", Location);
         }
     }
 }

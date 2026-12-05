@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -18,15 +18,15 @@ namespace OpenPlexApi
         /// <summary>The errors property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ApiErrorItem>? Errors { get; set; }
+        public List<global::OpenPlexApi.Models.ApiErrorItem>? Errors { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ApiErrorItem> Errors { get; set; }
+        public List<global::OpenPlexApi.Models.ApiErrorItem> Errors { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.UnauthorizedErrorResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.UnauthorizedErrorResponse"/> and sets the default values.
         /// </summary>
         public UnauthorizedErrorResponse()
         {
@@ -35,12 +35,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.UnauthorizedErrorResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.UnauthorizedErrorResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.UnauthorizedErrorResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.UnauthorizedErrorResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.UnauthorizedErrorResponse();
+            return new global::OpenPlexApi.Models.UnauthorizedErrorResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -50,7 +50,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::OpenPlexApi.ApiErrorItem>(global::OpenPlexApi.ApiErrorItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ApiErrorItem>(global::OpenPlexApi.Models.ApiErrorItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -60,7 +60,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ApiErrorItem>("errors", Errors);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ApiErrorItem>("errors", Errors);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

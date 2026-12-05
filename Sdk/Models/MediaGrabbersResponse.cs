@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,13 +17,13 @@ namespace OpenPlexApi
         /// <summary>The MediaContainer property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MediaGrabbersResponse_MediaContainer? MediaContainer { get; set; }
+        public global::OpenPlexApi.Models.MediaGrabbersResponse_MediaContainer? MediaContainer { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MediaGrabbersResponse_MediaContainer MediaContainer { get; set; }
+        public global::OpenPlexApi.Models.MediaGrabbersResponse_MediaContainer MediaContainer { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MediaGrabbersResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MediaGrabbersResponse"/> and sets the default values.
         /// </summary>
         public MediaGrabbersResponse()
         {
@@ -32,12 +32,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaGrabbersResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaGrabbersResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MediaGrabbersResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MediaGrabbersResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaGrabbersResponse();
+            return new global::OpenPlexApi.Models.MediaGrabbersResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -47,7 +47,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "MediaContainer", n => { MediaContainer = n.GetObjectValue<global::OpenPlexApi.MediaGrabbersResponse_MediaContainer>(global::OpenPlexApi.MediaGrabbersResponse_MediaContainer.CreateFromDiscriminatorValue); } },
+                { "MediaContainer", n => { MediaContainer = n.GetObjectValue<global::OpenPlexApi.Models.MediaGrabbersResponse_MediaContainer>(global::OpenPlexApi.Models.MediaGrabbersResponse_MediaContainer.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::OpenPlexApi.MediaGrabbersResponse_MediaContainer>("MediaContainer", MediaContainer);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MediaGrabbersResponse_MediaContainer>("MediaContainer", MediaContainer);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

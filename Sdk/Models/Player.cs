@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Information about the player being used for playback
@@ -112,7 +112,7 @@ namespace OpenPlexApi
         public string Version { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Player"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Player"/> and sets the default values.
         /// </summary>
         public Player()
         {
@@ -121,12 +121,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Player"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Player"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Player CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Player CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Player();
+            return new global::OpenPlexApi.Models.Player();
         }
         /// <summary>
         /// The deserialization information for the current model

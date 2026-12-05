@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A variety of extra information about a metadata item is included as tags. These tags use their own element names such as `Genre`, `Writer`, `Directory`, and `Role`. Individual tag types may introduce their own extra attributes.
@@ -78,7 +78,7 @@ namespace OpenPlexApi
         public string Thumb { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MetadataTag"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MetadataTag"/> and sets the default values.
         /// </summary>
         public MetadataTag()
         {
@@ -87,12 +87,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MetadataTag"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MetadataTag"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MetadataTag CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MetadataTag CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MetadataTag();
+            return new global::OpenPlexApi.Models.MetadataTag();
         }
         /// <summary>
         /// The deserialization information for the current model

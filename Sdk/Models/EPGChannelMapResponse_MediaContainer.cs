@@ -5,30 +5,30 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class EPGChannelMapResponse_MediaContainer : global::OpenPlexApi.MediaContainer, IParsable
+    public partial class EPGChannelMapResponse_MediaContainer : global::OpenPlexApi.Models.MediaContainer, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The ChannelMapping property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.EPGChannelMapResponse_MediaContainer_ChannelMapping>? ChannelMapping { get; set; }
+        public List<global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer_ChannelMapping>? ChannelMapping { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.EPGChannelMapResponse_MediaContainer_ChannelMapping> ChannelMapping { get; set; }
+        public List<global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer_ChannelMapping> ChannelMapping { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.EPGChannelMapResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.EPGChannelMapResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.EPGChannelMapResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -38,7 +38,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "ChannelMapping", n => { ChannelMapping = n.GetCollectionOfObjectValues<global::OpenPlexApi.EPGChannelMapResponse_MediaContainer_ChannelMapping>(global::OpenPlexApi.EPGChannelMapResponse_MediaContainer_ChannelMapping.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "ChannelMapping", n => { ChannelMapping = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer_ChannelMapping>(global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer_ChannelMapping.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -49,7 +49,7 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.EPGChannelMapResponse_MediaContainer_ChannelMapping>("ChannelMapping", ChannelMapping);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.EPGChannelMapResponse_MediaContainer_ChannelMapping>("ChannelMapping", ChannelMapping);
         }
     }
 }

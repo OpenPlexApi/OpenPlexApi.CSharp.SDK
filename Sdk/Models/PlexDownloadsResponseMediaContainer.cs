@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,15 +17,15 @@ namespace OpenPlexApi
         /// <summary>The Directory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.DirectoryObject>? Directory { get; set; }
+        public List<global::OpenPlexApi.Models.DirectoryObject>? Directory { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.DirectoryObject> Directory { get; set; }
+        public List<global::OpenPlexApi.Models.DirectoryObject> Directory { get; set; }
 #endif
         /// <summary>The size property</summary>
         public int? Size { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.PlexDownloadsResponseMediaContainer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.PlexDownloadsResponseMediaContainer"/> and sets the default values.
         /// </summary>
         public PlexDownloadsResponseMediaContainer()
         {
@@ -34,12 +34,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlexDownloadsResponseMediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlexDownloadsResponseMediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.PlexDownloadsResponseMediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.PlexDownloadsResponseMediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlexDownloadsResponseMediaContainer();
+            return new global::OpenPlexApi.Models.PlexDownloadsResponseMediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -49,7 +49,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.DirectoryObject>(global::OpenPlexApi.DirectoryObject.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.DirectoryObject>(global::OpenPlexApi.Models.DirectoryObject.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "size", n => { Size = n.GetIntValue(); } },
             };
         }
@@ -60,7 +60,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.DirectoryObject>("Directory", Directory);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.DirectoryObject>("Directory", Directory);
             writer.WriteIntValue("size", Size);
             writer.WriteAdditionalData(AdditionalData);
         }

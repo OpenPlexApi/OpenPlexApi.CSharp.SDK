@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Map from an online service or preference key to its opt-out state.
@@ -16,7 +16,7 @@ namespace OpenPlexApi
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.UserOptOutsResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.UserOptOutsResponse"/> and sets the default values.
         /// </summary>
         public UserOptOutsResponse()
         {
@@ -25,12 +25,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.UserOptOutsResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.UserOptOutsResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.UserOptOutsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.UserOptOutsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.UserOptOutsResponse();
+            return new global::OpenPlexApi.Models.UserOptOutsResponse();
         }
         /// <summary>
         /// The deserialization information for the current model

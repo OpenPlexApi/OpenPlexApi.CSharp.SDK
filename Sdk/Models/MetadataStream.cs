@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// `Stream` represents a particular stream from a media item, such as the video stream, audio stream, or subtitle stream. The stream may either be part of the file represented by the parent `Part` or, especially for subtitles, an external file. The stream contains more detailed information about the specific stream. For example, a video may include the `aspectRatio` at the `Media` level, but detailed information about the video stream like the color space will be included on the `Stream` for the video stream.  Note that photos do not have streams (mostly as an optimization).
@@ -34,14 +34,14 @@ namespace OpenPlexApi
         /// <summary>Bitrate of the stream.</summary>
         public int? Bitrate { get; set; }
         /// <summary>Audio bitrate mode (cbr or vbr).</summary>
-        public global::OpenPlexApi.StreamBitrateMode? BitrateMode { get; set; }
+        public global::OpenPlexApi.Models.StreamBitrateMode? BitrateMode { get; set; }
         /// <summary>Indicates if the stream can auto-sync.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.StreamCanAutoSync? CanAutoSync { get; set; }
+        public global::OpenPlexApi.Models.StreamCanAutoSync? CanAutoSync { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.StreamCanAutoSync CanAutoSync { get; set; }
+        public global::OpenPlexApi.Models.StreamCanAutoSync CanAutoSync { get; set; }
 #endif
         /// <summary>Number of audio channels (for audio streams).</summary>
         public int? Channels { get; set; }
@@ -228,10 +228,10 @@ namespace OpenPlexApi
         /// <summary>Integrated loudness in LUFS. Plex may return a numeric value as a number or numeric string, or the sentinel string &quot;-inf&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.StreamLoudness? Loudness { get; set; }
+        public global::OpenPlexApi.Models.StreamLoudness? Loudness { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.StreamLoudness Loudness { get; set; }
+        public global::OpenPlexApi.Models.StreamLoudness Loudness { get; set; }
 #endif
         /// <summary>Loudness range in LU.</summary>
         public double? Lra { get; set; }
@@ -242,18 +242,18 @@ namespace OpenPlexApi
         /// <summary>Track peak amplitude. Plex may return a numeric value as a number or numeric string, or the sentinel string &quot;-inf&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.StreamPeak? Peak { get; set; }
+        public global::OpenPlexApi.Models.StreamPeak? Peak { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.StreamPeak Peak { get; set; }
+        public global::OpenPlexApi.Models.StreamPeak Peak { get; set; }
 #endif
         /// <summary>Whether the subtitle is an exact match.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.StreamPerfectMatch? PerfectMatch { get; set; }
+        public global::OpenPlexApi.Models.StreamPerfectMatch? PerfectMatch { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.StreamPerfectMatch PerfectMatch { get; set; }
+        public global::OpenPlexApi.Models.StreamPerfectMatch PerfectMatch { get; set; }
 #endif
         /// <summary>Video profile.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -318,10 +318,10 @@ namespace OpenPlexApi
         /// <summary>Whether lyrics are timestamped.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.StreamTimed? Timed { get; set; }
+        public global::OpenPlexApi.Models.StreamTimed? Timed { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.StreamTimed Timed { get; set; }
+        public global::OpenPlexApi.Models.StreamTimed Timed { get; set; }
 #endif
         /// <summary>Optional title for the stream (e.g., language variant).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -334,10 +334,10 @@ namespace OpenPlexApi
         /// <summary>Whether the subtitle is temporary or downloaded.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.StreamTransient? Transient { get; set; }
+        public global::OpenPlexApi.Models.StreamTransient? Transient { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.StreamTransient Transient { get; set; }
+        public global::OpenPlexApi.Models.StreamTransient Transient { get; set; }
 #endif
         /// <summary>ID of the user who added the subtitle.</summary>
         public int? UserID { get; set; }
@@ -346,7 +346,7 @@ namespace OpenPlexApi
         /// <summary>Width of the video stream.</summary>
         public int? Width { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MetadataStream"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MetadataStream"/> and sets the default values.
         /// </summary>
         public MetadataStream()
         {
@@ -355,12 +355,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MetadataStream"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MetadataStream"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MetadataStream CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MetadataStream CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MetadataStream();
+            return new global::OpenPlexApi.Models.MetadataStream();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -376,8 +376,8 @@ namespace OpenPlexApi
                 { "audioChannelLayout", n => { AudioChannelLayout = n.GetStringValue(); } },
                 { "bitDepth", n => { BitDepth = n.GetIntValue(); } },
                 { "bitrate", n => { Bitrate = n.GetIntValue(); } },
-                { "bitrateMode", n => { BitrateMode = n.GetEnumValue<global::OpenPlexApi.StreamBitrateMode>(); } },
-                { "canAutoSync", n => { CanAutoSync = n.GetObjectValue<global::OpenPlexApi.StreamCanAutoSync>(global::OpenPlexApi.StreamCanAutoSync.CreateFromDiscriminatorValue); } },
+                { "bitrateMode", n => { BitrateMode = n.GetEnumValue<global::OpenPlexApi.Models.StreamBitrateMode>(); } },
+                { "canAutoSync", n => { CanAutoSync = n.GetObjectValue<global::OpenPlexApi.Models.StreamCanAutoSync>(global::OpenPlexApi.Models.StreamCanAutoSync.CreateFromDiscriminatorValue); } },
                 { "channels", n => { Channels = n.GetIntValue(); } },
                 { "chromaLocation", n => { ChromaLocation = n.GetStringValue(); } },
                 { "chromaSubsampling", n => { ChromaSubsampling = n.GetStringValue(); } },
@@ -418,12 +418,12 @@ namespace OpenPlexApi
                 { "languageCode", n => { LanguageCode = n.GetStringValue(); } },
                 { "languageTag", n => { LanguageTag = n.GetStringValue(); } },
                 { "level", n => { Level = n.GetIntValue(); } },
-                { "loudness", n => { Loudness = n.GetObjectValue<global::OpenPlexApi.StreamLoudness>(global::OpenPlexApi.StreamLoudness.CreateFromDiscriminatorValue); } },
+                { "loudness", n => { Loudness = n.GetObjectValue<global::OpenPlexApi.Models.StreamLoudness>(global::OpenPlexApi.Models.StreamLoudness.CreateFromDiscriminatorValue); } },
                 { "lra", n => { Lra = n.GetDoubleValue(); } },
                 { "minLines", n => { MinLines = n.GetIntValue(); } },
                 { "original", n => { Original = n.GetBoolValue(); } },
-                { "peak", n => { Peak = n.GetObjectValue<global::OpenPlexApi.StreamPeak>(global::OpenPlexApi.StreamPeak.CreateFromDiscriminatorValue); } },
-                { "perfectMatch", n => { PerfectMatch = n.GetObjectValue<global::OpenPlexApi.StreamPerfectMatch>(global::OpenPlexApi.StreamPerfectMatch.CreateFromDiscriminatorValue); } },
+                { "peak", n => { Peak = n.GetObjectValue<global::OpenPlexApi.Models.StreamPeak>(global::OpenPlexApi.Models.StreamPeak.CreateFromDiscriminatorValue); } },
+                { "perfectMatch", n => { PerfectMatch = n.GetObjectValue<global::OpenPlexApi.Models.StreamPerfectMatch>(global::OpenPlexApi.Models.StreamPerfectMatch.CreateFromDiscriminatorValue); } },
                 { "profile", n => { Profile = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "providerTitle", n => { ProviderTitle = n.GetStringValue(); } },
@@ -436,9 +436,9 @@ namespace OpenPlexApi
                 { "startRamp", n => { StartRamp = n.GetStringValue(); } },
                 { "streamIdentifier", n => { StreamIdentifier = n.GetIntValue(); } },
                 { "streamType", n => { StreamType = n.GetIntValue(); } },
-                { "timed", n => { Timed = n.GetObjectValue<global::OpenPlexApi.StreamTimed>(global::OpenPlexApi.StreamTimed.CreateFromDiscriminatorValue); } },
+                { "timed", n => { Timed = n.GetObjectValue<global::OpenPlexApi.Models.StreamTimed>(global::OpenPlexApi.Models.StreamTimed.CreateFromDiscriminatorValue); } },
                 { "title", n => { Title = n.GetStringValue(); } },
-                { "transient", n => { Transient = n.GetObjectValue<global::OpenPlexApi.StreamTransient>(global::OpenPlexApi.StreamTransient.CreateFromDiscriminatorValue); } },
+                { "transient", n => { Transient = n.GetObjectValue<global::OpenPlexApi.Models.StreamTransient>(global::OpenPlexApi.Models.StreamTransient.CreateFromDiscriminatorValue); } },
                 { "userID", n => { UserID = n.GetIntValue(); } },
                 { "visualImpaired", n => { VisualImpaired = n.GetBoolValue(); } },
                 { "width", n => { Width = n.GetIntValue(); } },
@@ -457,8 +457,8 @@ namespace OpenPlexApi
             writer.WriteStringValue("audioChannelLayout", AudioChannelLayout);
             writer.WriteIntValue("bitDepth", BitDepth);
             writer.WriteIntValue("bitrate", Bitrate);
-            writer.WriteEnumValue<global::OpenPlexApi.StreamBitrateMode>("bitrateMode", BitrateMode);
-            writer.WriteObjectValue<global::OpenPlexApi.StreamCanAutoSync>("canAutoSync", CanAutoSync);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.StreamBitrateMode>("bitrateMode", BitrateMode);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.StreamCanAutoSync>("canAutoSync", CanAutoSync);
             writer.WriteIntValue("channels", Channels);
             writer.WriteStringValue("chromaLocation", ChromaLocation);
             writer.WriteStringValue("chromaSubsampling", ChromaSubsampling);
@@ -499,12 +499,12 @@ namespace OpenPlexApi
             writer.WriteStringValue("languageCode", LanguageCode);
             writer.WriteStringValue("languageTag", LanguageTag);
             writer.WriteIntValue("level", Level);
-            writer.WriteObjectValue<global::OpenPlexApi.StreamLoudness>("loudness", Loudness);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.StreamLoudness>("loudness", Loudness);
             writer.WriteDoubleValue("lra", Lra);
             writer.WriteIntValue("minLines", MinLines);
             writer.WriteBoolValue("original", Original);
-            writer.WriteObjectValue<global::OpenPlexApi.StreamPeak>("peak", Peak);
-            writer.WriteObjectValue<global::OpenPlexApi.StreamPerfectMatch>("perfectMatch", PerfectMatch);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.StreamPeak>("peak", Peak);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.StreamPerfectMatch>("perfectMatch", PerfectMatch);
             writer.WriteStringValue("profile", Profile);
             writer.WriteStringValue("provider", Provider);
             writer.WriteStringValue("providerTitle", ProviderTitle);
@@ -517,9 +517,9 @@ namespace OpenPlexApi
             writer.WriteStringValue("startRamp", StartRamp);
             writer.WriteIntValue("streamIdentifier", StreamIdentifier);
             writer.WriteIntValue("streamType", StreamType);
-            writer.WriteObjectValue<global::OpenPlexApi.StreamTimed>("timed", Timed);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.StreamTimed>("timed", Timed);
             writer.WriteStringValue("title", Title);
-            writer.WriteObjectValue<global::OpenPlexApi.StreamTransient>("transient", Transient);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.StreamTransient>("transient", Transient);
             writer.WriteIntValue("userID", UserID);
             writer.WriteBoolValue("visualImpaired", VisualImpaired);
             writer.WriteIntValue("width", Width);

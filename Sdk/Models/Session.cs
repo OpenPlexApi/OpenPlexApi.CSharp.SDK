@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Information about the playback session
@@ -26,7 +26,7 @@ namespace OpenPlexApi
         public string Id { get; set; }
 #endif
         /// <summary>The location of the client</summary>
-        public global::OpenPlexApi.PlaybackSessionLocation? Location { get; set; }
+        public global::OpenPlexApi.Models.PlaybackSessionLocation? Location { get; set; }
         /// <summary>Unique session key for this playback session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,7 +54,7 @@ namespace OpenPlexApi
         public string Uuid { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Session"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Session"/> and sets the default values.
         /// </summary>
         public Session()
         {
@@ -63,12 +63,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Session"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Session"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Session CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Session CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Session();
+            return new global::OpenPlexApi.Models.Session();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -80,7 +80,7 @@ namespace OpenPlexApi
             {
                 { "bandwidth", n => { Bandwidth = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "location", n => { Location = n.GetEnumValue<global::OpenPlexApi.PlaybackSessionLocation>(); } },
+                { "location", n => { Location = n.GetEnumValue<global::OpenPlexApi.Models.PlaybackSessionLocation>(); } },
                 { "sessionKey", n => { SessionKey = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "userID", n => { UserID = n.GetIntValue(); } },
@@ -96,7 +96,7 @@ namespace OpenPlexApi
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("bandwidth", Bandwidth);
             writer.WriteStringValue("id", Id);
-            writer.WriteEnumValue<global::OpenPlexApi.PlaybackSessionLocation>("location", Location);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.PlaybackSessionLocation>("location", Location);
             writer.WriteStringValue("sessionKey", SessionKey);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("userID", UserID);

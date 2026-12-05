@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -91,10 +91,10 @@ namespace OpenPlexApi
         /// <summary>List of servers owned by the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.LegacyUsersResponseUserServerItem>? Server { get; set; }
+        public List<global::OpenPlexApi.Models.LegacyUsersResponseUserServerItem>? Server { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.LegacyUsersResponseUserServerItem> Server { get; set; }
+        public List<global::OpenPlexApi.Models.LegacyUsersResponseUserServerItem> Server { get; set; }
 #endif
         /// <summary>URL to the user&apos;s avatar image.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -121,7 +121,7 @@ namespace OpenPlexApi
         public string Username { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.LegacyUsersResponseUser"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.LegacyUsersResponseUser"/> and sets the default values.
         /// </summary>
         public LegacyUsersResponseUser()
         {
@@ -130,12 +130,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.LegacyUsersResponseUser"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.LegacyUsersResponseUser"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.LegacyUsersResponseUser CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.LegacyUsersResponseUser CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.LegacyUsersResponseUser();
+            return new global::OpenPlexApi.Models.LegacyUsersResponseUser();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -161,7 +161,7 @@ namespace OpenPlexApi
                 { "protected", n => { Protected = n.GetIntValue(); } },
                 { "recommendationsPlaylistId", n => { RecommendationsPlaylistId = n.GetStringValue(); } },
                 { "restricted", n => { Restricted = n.GetIntValue(); } },
-                { "Server", n => { Server = n.GetCollectionOfObjectValues<global::OpenPlexApi.LegacyUsersResponseUserServerItem>(global::OpenPlexApi.LegacyUsersResponseUserServerItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Server", n => { Server = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.LegacyUsersResponseUserServerItem>(global::OpenPlexApi.Models.LegacyUsersResponseUserServerItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "thumb", n => { Thumb = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
@@ -190,7 +190,7 @@ namespace OpenPlexApi
             writer.WriteIntValue("protected", Protected);
             writer.WriteStringValue("recommendationsPlaylistId", RecommendationsPlaylistId);
             writer.WriteIntValue("restricted", Restricted);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.LegacyUsersResponseUserServerItem>("Server", Server);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.LegacyUsersResponseUserServerItem>("Server", Server);
             writer.WriteStringValue("thumb", Thumb);
             writer.WriteStringValue("title", Title);
             writer.WriteStringValue("username", Username);

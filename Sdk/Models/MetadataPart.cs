@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// `Part` represents a particular file or &quot;part&quot; of a media item. The part is the playable unit of the media hierarchy. Suppose that a movie library contains a movie that is broken up into files, reminiscent of a movie split across two BDs. The metadata item represents information about the movie, the media item represents this instance of the movie at this resolution and quality, and the part items represent the two playable files.  If another media were added which contained the joining of these two parts transcoded down to a lower resolution, then this metadata would contain 2 medias, one with 2 parts and one with 1 part.
@@ -92,10 +92,10 @@ namespace OpenPlexApi
         /// <summary>The Stream property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataStream>? Stream { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataStream>? Stream { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataStream> Stream { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataStream> Stream { get; set; }
 #endif
         /// <summary>Mobile sync item association ID.</summary>
         public int? SyncItemId { get; set; }
@@ -116,7 +116,7 @@ namespace OpenPlexApi
         public string VideoProfile { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MetadataPart"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MetadataPart"/> and sets the default values.
         /// </summary>
         public MetadataPart()
         {
@@ -125,12 +125,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MetadataPart"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MetadataPart"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MetadataPart CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MetadataPart CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MetadataPart();
+            return new global::OpenPlexApi.Models.MetadataPart();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -156,7 +156,7 @@ namespace OpenPlexApi
                 { "protocol", n => { Protocol = n.GetStringValue(); } },
                 { "requiredBandwidths", n => { RequiredBandwidths = n.GetStringValue(); } },
                 { "size", n => { Size = n.GetLongValue(); } },
-                { "Stream", n => { Stream = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataStream>(global::OpenPlexApi.MetadataStream.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Stream", n => { Stream = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataStream>(global::OpenPlexApi.Models.MetadataStream.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "syncItemId", n => { SyncItemId = n.GetIntValue(); } },
                 { "syncState", n => { SyncState = n.GetStringValue(); } },
                 { "videoProfile", n => { VideoProfile = n.GetStringValue(); } },
@@ -185,7 +185,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("protocol", Protocol);
             writer.WriteStringValue("requiredBandwidths", RequiredBandwidths);
             writer.WriteLongValue("size", Size);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataStream>("Stream", Stream);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataStream>("Stream", Stream);
             writer.WriteIntValue("syncItemId", SyncItemId);
             writer.WriteStringValue("syncState", SyncState);
             writer.WriteStringValue("videoProfile", VideoProfile);

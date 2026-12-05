@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -25,44 +25,44 @@ namespace OpenPlexApi
         /// <summary>The Device property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Device? Device { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Device? Device { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Device Device { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Device Device { get; set; }
 #endif
         /// <summary>The id property</summary>
         public int? Id { get; set; }
         /// <summary>The Location property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Location? Location { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Location? Location { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Location Location { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Location Location { get; set; }
 #endif
         /// <summary>The MediaSettings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.PlaylistGeneratorSettings? MediaSettings { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorSettings? MediaSettings { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.PlaylistGeneratorSettings MediaSettings { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorSettings MediaSettings { get; set; }
 #endif
         /// <summary>The Policy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.PlaylistGeneratorPolicy? Policy { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorPolicy? Policy { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.PlaylistGeneratorPolicy Policy { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorPolicy Policy { get; set; }
 #endif
         /// <summary>The Status property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.PlaylistGeneratorStatus? Status { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorStatus? Status { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.PlaylistGeneratorStatus Status { get; set; }
+        public global::OpenPlexApi.Models.PlaylistGeneratorStatus Status { get; set; }
 #endif
         /// <summary>The target property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -85,7 +85,7 @@ namespace OpenPlexApi
         /// <summary>The type of playlist generator.</summary>
         public int? Type { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item"/> and sets the default values.
         /// </summary>
         public PlaylistGeneratorResponse_MediaContainer_Item()
         {
@@ -94,12 +94,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item();
+            return new global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -110,12 +110,12 @@ namespace OpenPlexApi
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "composite", n => { Composite = n.GetStringValue(); } },
-                { "Device", n => { Device = n.GetObjectValue<global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Device>(global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Device.CreateFromDiscriminatorValue); } },
+                { "Device", n => { Device = n.GetObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Device>(global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Device.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetIntValue(); } },
-                { "Location", n => { Location = n.GetObjectValue<global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Location>(global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Location.CreateFromDiscriminatorValue); } },
-                { "MediaSettings", n => { MediaSettings = n.GetObjectValue<global::OpenPlexApi.PlaylistGeneratorSettings>(global::OpenPlexApi.PlaylistGeneratorSettings.CreateFromDiscriminatorValue); } },
-                { "Policy", n => { Policy = n.GetObjectValue<global::OpenPlexApi.PlaylistGeneratorPolicy>(global::OpenPlexApi.PlaylistGeneratorPolicy.CreateFromDiscriminatorValue); } },
-                { "Status", n => { Status = n.GetObjectValue<global::OpenPlexApi.PlaylistGeneratorStatus>(global::OpenPlexApi.PlaylistGeneratorStatus.CreateFromDiscriminatorValue); } },
+                { "Location", n => { Location = n.GetObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Location>(global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Location.CreateFromDiscriminatorValue); } },
+                { "MediaSettings", n => { MediaSettings = n.GetObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorSettings>(global::OpenPlexApi.Models.PlaylistGeneratorSettings.CreateFromDiscriminatorValue); } },
+                { "Policy", n => { Policy = n.GetObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorPolicy>(global::OpenPlexApi.Models.PlaylistGeneratorPolicy.CreateFromDiscriminatorValue); } },
+                { "Status", n => { Status = n.GetObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorStatus>(global::OpenPlexApi.Models.PlaylistGeneratorStatus.CreateFromDiscriminatorValue); } },
                 { "target", n => { Target = n.GetStringValue(); } },
                 { "targetTagID", n => { TargetTagID = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
@@ -130,12 +130,12 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("composite", Composite);
-            writer.WriteObjectValue<global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Device>("Device", Device);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Device>("Device", Device);
             writer.WriteIntValue("id", Id);
-            writer.WriteObjectValue<global::OpenPlexApi.PlaylistGeneratorResponse_MediaContainer_Item_Location>("Location", Location);
-            writer.WriteObjectValue<global::OpenPlexApi.PlaylistGeneratorSettings>("MediaSettings", MediaSettings);
-            writer.WriteObjectValue<global::OpenPlexApi.PlaylistGeneratorPolicy>("Policy", Policy);
-            writer.WriteObjectValue<global::OpenPlexApi.PlaylistGeneratorStatus>("Status", Status);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorResponse_MediaContainer_Item_Location>("Location", Location);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorSettings>("MediaSettings", MediaSettings);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorPolicy>("Policy", Policy);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.PlaylistGeneratorStatus>("Status", Status);
             writer.WriteStringValue("target", Target);
             writer.WriteIntValue("targetTagID", TargetTagID);
             writer.WriteStringValue("title", Title);

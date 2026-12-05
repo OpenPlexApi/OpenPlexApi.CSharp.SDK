@@ -6,7 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -18,15 +18,15 @@ namespace OpenPlexApi
         /// <summary>The Error property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.DiscoverError? Error { get; set; }
+        public global::OpenPlexApi.Models.DiscoverError? Error { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.DiscoverError Error { get; set; }
+        public global::OpenPlexApi.Models.DiscoverError Error { get; set; }
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.DiscoverErrorResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.DiscoverErrorResponse"/> and sets the default values.
         /// </summary>
         public DiscoverErrorResponse()
         {
@@ -35,12 +35,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DiscoverErrorResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DiscoverErrorResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.DiscoverErrorResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.DiscoverErrorResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DiscoverErrorResponse();
+            return new global::OpenPlexApi.Models.DiscoverErrorResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -50,7 +50,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "Error", n => { Error = n.GetObjectValue<global::OpenPlexApi.DiscoverError>(global::OpenPlexApi.DiscoverError.CreateFromDiscriminatorValue); } },
+                { "Error", n => { Error = n.GetObjectValue<global::OpenPlexApi.Models.DiscoverError>(global::OpenPlexApi.Models.DiscoverError.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -60,7 +60,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::OpenPlexApi.DiscoverError>("Error", Error);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.DiscoverError>("Error", Error);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

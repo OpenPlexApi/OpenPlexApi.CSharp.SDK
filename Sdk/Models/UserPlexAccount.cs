@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -103,7 +103,7 @@ namespace OpenPlexApi
         /// <summary>If you are subscribed to the Plex newsletter</summary>
         public bool? MailingListActive { get; set; }
         /// <summary>Your current mailing list status</summary>
-        public global::OpenPlexApi.UserPlexAccountMailingListStatus? MailingListStatus { get; set; }
+        public global::OpenPlexApi.Models.UserPlexAccountMailingListStatus? MailingListStatus { get; set; }
         /// <summary>The maximum number of accounts allowed in the Plex Home</summary>
         public int? MaxHomeSize { get; set; }
         /// <summary>[Might be removed] The hashed Plex Home PIN</summary>
@@ -118,10 +118,10 @@ namespace OpenPlexApi
         /// <summary>The profile property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.UserProfile? Profile { get; set; }
+        public global::OpenPlexApi.Models.UserProfile? Profile { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.UserProfile Profile { get; set; }
+        public global::OpenPlexApi.Models.UserProfile Profile { get; set; }
 #endif
         /// <summary>If the account has a Plex Home PIN enabled</summary>
         public bool? Protected { get; set; }
@@ -148,18 +148,18 @@ namespace OpenPlexApi
         /// <summary>The services property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.AccountService>? Services { get; set; }
+        public List<global::OpenPlexApi.Models.AccountService>? Services { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.AccountService> Services { get; set; }
+        public List<global::OpenPlexApi.Models.AccountService> Services { get; set; }
 #endif
         /// <summary>If the account&apos;s Plex Pass subscription is active</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.UserPlexAccountSubscription? Subscription { get; set; }
+        public global::OpenPlexApi.Models.UserPlexAccountSubscription? Subscription { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.UserPlexAccountSubscription Subscription { get; set; }
+        public global::OpenPlexApi.Models.UserPlexAccountSubscription Subscription { get; set; }
 #endif
         /// <summary>Description of the Plex Pass subscription</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -172,10 +172,10 @@ namespace OpenPlexApi
         /// <summary>The subscriptions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.UserPlexAccountSubscriptionListItem>? Subscriptions { get; set; }
+        public List<global::OpenPlexApi.Models.UserPlexAccountSubscriptionListItem>? Subscriptions { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.UserPlexAccountSubscriptionListItem> Subscriptions { get; set; }
+        public List<global::OpenPlexApi.Models.UserPlexAccountSubscriptionListItem> Subscriptions { get; set; }
 #endif
         /// <summary>URL of the account thumbnail</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -212,7 +212,7 @@ namespace OpenPlexApi
         public string Uuid { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.UserPlexAccount"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.UserPlexAccount"/> and sets the default values.
         /// </summary>
         public UserPlexAccount()
         {
@@ -234,12 +234,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.UserPlexAccount"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.UserPlexAccount"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.UserPlexAccount CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.UserPlexAccount CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.UserPlexAccount();
+            return new global::OpenPlexApi.Models.UserPlexAccount();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -272,19 +272,19 @@ namespace OpenPlexApi
                 { "joinedAt", n => { JoinedAt = n.GetLongValue(); } },
                 { "locale", n => { Locale = n.GetStringValue(); } },
                 { "mailingListActive", n => { MailingListActive = n.GetBoolValue(); } },
-                { "mailingListStatus", n => { MailingListStatus = n.GetEnumValue<global::OpenPlexApi.UserPlexAccountMailingListStatus>(); } },
+                { "mailingListStatus", n => { MailingListStatus = n.GetEnumValue<global::OpenPlexApi.Models.UserPlexAccountMailingListStatus>(); } },
                 { "maxHomeSize", n => { MaxHomeSize = n.GetIntValue(); } },
                 { "pin", n => { Pin = n.GetStringValue(); } },
-                { "profile", n => { Profile = n.GetObjectValue<global::OpenPlexApi.UserProfile>(global::OpenPlexApi.UserProfile.CreateFromDiscriminatorValue); } },
+                { "profile", n => { Profile = n.GetObjectValue<global::OpenPlexApi.Models.UserProfile>(global::OpenPlexApi.Models.UserProfile.CreateFromDiscriminatorValue); } },
                 { "protected", n => { Protected = n.GetBoolValue(); } },
                 { "rememberExpiresAt", n => { RememberExpiresAt = n.GetLongValue(); } },
                 { "restricted", n => { Restricted = n.GetBoolValue(); } },
                 { "roles", n => { Roles = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "scrobbleTypes", n => { ScrobbleTypes = n.GetStringValue(); } },
-                { "services", n => { Services = n.GetCollectionOfObjectValues<global::OpenPlexApi.AccountService>(global::OpenPlexApi.AccountService.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "subscription", n => { Subscription = n.GetObjectValue<global::OpenPlexApi.UserPlexAccountSubscription>(global::OpenPlexApi.UserPlexAccountSubscription.CreateFromDiscriminatorValue); } },
+                { "services", n => { Services = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.AccountService>(global::OpenPlexApi.Models.AccountService.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "subscription", n => { Subscription = n.GetObjectValue<global::OpenPlexApi.Models.UserPlexAccountSubscription>(global::OpenPlexApi.Models.UserPlexAccountSubscription.CreateFromDiscriminatorValue); } },
                 { "subscriptionDescription", n => { SubscriptionDescription = n.GetStringValue(); } },
-                { "subscriptions", n => { Subscriptions = n.GetCollectionOfObjectValues<global::OpenPlexApi.UserPlexAccountSubscriptionListItem>(global::OpenPlexApi.UserPlexAccountSubscriptionListItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "subscriptions", n => { Subscriptions = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.UserPlexAccountSubscriptionListItem>(global::OpenPlexApi.Models.UserPlexAccountSubscriptionListItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "thumb", n => { Thumb = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "twoFactorEnabled", n => { TwoFactorEnabled = n.GetBoolValue(); } },
@@ -322,19 +322,19 @@ namespace OpenPlexApi
             writer.WriteLongValue("joinedAt", JoinedAt);
             writer.WriteStringValue("locale", Locale);
             writer.WriteBoolValue("mailingListActive", MailingListActive);
-            writer.WriteEnumValue<global::OpenPlexApi.UserPlexAccountMailingListStatus>("mailingListStatus", MailingListStatus);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.UserPlexAccountMailingListStatus>("mailingListStatus", MailingListStatus);
             writer.WriteIntValue("maxHomeSize", MaxHomeSize);
             writer.WriteStringValue("pin", Pin);
-            writer.WriteObjectValue<global::OpenPlexApi.UserProfile>("profile", Profile);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.UserProfile>("profile", Profile);
             writer.WriteBoolValue("protected", Protected);
             writer.WriteLongValue("rememberExpiresAt", RememberExpiresAt);
             writer.WriteBoolValue("restricted", Restricted);
             writer.WriteCollectionOfPrimitiveValues<string>("roles", Roles);
             writer.WriteStringValue("scrobbleTypes", ScrobbleTypes);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.AccountService>("services", Services);
-            writer.WriteObjectValue<global::OpenPlexApi.UserPlexAccountSubscription>("subscription", Subscription);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.AccountService>("services", Services);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.UserPlexAccountSubscription>("subscription", Subscription);
             writer.WriteStringValue("subscriptionDescription", SubscriptionDescription);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.UserPlexAccountSubscriptionListItem>("subscriptions", Subscriptions);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.UserPlexAccountSubscriptionListItem>("subscriptions", Subscriptions);
             writer.WriteStringValue("thumb", Thumb);
             writer.WriteStringValue("title", Title);
             writer.WriteBoolValue("twoFactorEnabled", TwoFactorEnabled);

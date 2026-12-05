@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Additional information describing the result, when supplied by the provider. Distinct from the Metadata array of library items.
@@ -18,13 +18,13 @@ namespace OpenPlexApi
         /// <summary>The Type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ResultMeta_Type>? Type { get; set; }
+        public List<global::OpenPlexApi.Models.ResultMeta_Type>? Type { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ResultMeta_Type> Type { get; set; }
+        public List<global::OpenPlexApi.Models.ResultMeta_Type> Type { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.ResultMeta"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.ResultMeta"/> and sets the default values.
         /// </summary>
         public ResultMeta()
         {
@@ -33,12 +33,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.ResultMeta"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.ResultMeta"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.ResultMeta CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.ResultMeta CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.ResultMeta();
+            return new global::OpenPlexApi.Models.ResultMeta();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "Type", n => { Type = n.GetCollectionOfObjectValues<global::OpenPlexApi.ResultMeta_Type>(global::OpenPlexApi.ResultMeta_Type.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Type", n => { Type = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ResultMeta_Type>(global::OpenPlexApi.Models.ResultMeta_Type.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ResultMeta_Type>("Type", Type);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ResultMeta_Type>("Type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

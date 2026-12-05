@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -31,15 +31,15 @@ namespace OpenPlexApi
         /// <summary>The Release property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Release>? Release { get; set; }
+        public List<global::OpenPlexApi.Models.Release>? Release { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Release> Release { get; set; }
+        public List<global::OpenPlexApi.Models.Release> Release { get; set; }
 #endif
         /// <summary>The current error code (`0` means no error)</summary>
         public int? Status { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.UpdaterStatusResponse_MediaContainer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.UpdaterStatusResponse_MediaContainer"/> and sets the default values.
         /// </summary>
         public UpdaterStatusResponse_MediaContainer()
         {
@@ -48,12 +48,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.UpdaterStatusResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.UpdaterStatusResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.UpdaterStatusResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.UpdaterStatusResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.UpdaterStatusResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.UpdaterStatusResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -67,7 +67,7 @@ namespace OpenPlexApi
                 { "canInstall", n => { CanInstall = n.GetBoolValue(); } },
                 { "checkedAt", n => { CheckedAt = n.GetIntValue(); } },
                 { "downloadURL", n => { DownloadURL = n.GetStringValue(); } },
-                { "Release", n => { Release = n.GetCollectionOfObjectValues<global::OpenPlexApi.Release>(global::OpenPlexApi.Release.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Release", n => { Release = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Release>(global::OpenPlexApi.Models.Release.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "status", n => { Status = n.GetIntValue(); } },
             };
         }
@@ -82,7 +82,7 @@ namespace OpenPlexApi
             writer.WriteBoolValue("canInstall", CanInstall);
             writer.WriteIntValue("checkedAt", CheckedAt);
             writer.WriteStringValue("downloadURL", DownloadURL);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Release>("Release", Release);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Release>("Release", Release);
             writer.WriteIntValue("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }

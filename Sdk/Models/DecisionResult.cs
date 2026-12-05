@@ -5,11 +5,11 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class DecisionResult : global::OpenPlexApi.PlaybackDecisionCodes, IParsable
+    public partial class DecisionResult : global::OpenPlexApi.Models.PlaybackDecisionCodes, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The maximum bitrate set when the item was added to the queue.</summary>
@@ -17,12 +17,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DecisionResult"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DecisionResult"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.DecisionResult CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.DecisionResult CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DecisionResult();
+            return new global::OpenPlexApi.Models.DecisionResult();
         }
         /// <summary>
         /// The deserialization information for the current model

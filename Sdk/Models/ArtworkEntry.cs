@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -31,9 +31,9 @@ namespace OpenPlexApi
         public string Title { get; set; }
 #endif
         /// <summary>The type property</summary>
-        public global::OpenPlexApi.ArtworkType? Type { get; set; }
+        public global::OpenPlexApi.Models.ArtworkType? Type { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.ArtworkEntry"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.ArtworkEntry"/> and sets the default values.
         /// </summary>
         public ArtworkEntry()
         {
@@ -42,12 +42,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.ArtworkEntry"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.ArtworkEntry"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.ArtworkEntry CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.ArtworkEntry CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.ArtworkEntry();
+            return new global::OpenPlexApi.Models.ArtworkEntry();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -59,7 +59,7 @@ namespace OpenPlexApi
             {
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
-                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.ArtworkType>(); } },
+                { "type", n => { Type = n.GetEnumValue<global::OpenPlexApi.Models.ArtworkType>(); } },
             };
         }
         /// <summary>
@@ -71,7 +71,7 @@ namespace OpenPlexApi
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("title", Title);
-            writer.WriteEnumValue<global::OpenPlexApi.ArtworkType>("type", Type);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.ArtworkType>("type", Type);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -47,7 +47,7 @@ namespace OpenPlexApi
         public string Key { get; set; }
 #endif
         /// <summary>The status of this update.- available - This release is available- downloading - This release is downloading- downloaded - This release has been downloaded- installing - This release is installing- tonight - This release will be installed tonight- skipped - This release has been skipped- error - This release has an error- notify - This release is only notifying it is available (typically because it cannot be installed on this setup)- done - This release is complete</summary>
-        public global::OpenPlexApi.ReleaseState? State { get; set; }
+        public global::OpenPlexApi.Models.ReleaseState? State { get; set; }
         /// <summary>The version available</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,7 +57,7 @@ namespace OpenPlexApi
         public string Version { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Release"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Release"/> and sets the default values.
         /// </summary>
         public Release()
         {
@@ -66,12 +66,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Release"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Release"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Release CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Release CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Release();
+            return new global::OpenPlexApi.Models.Release();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -85,7 +85,7 @@ namespace OpenPlexApi
                 { "downloadURL", n => { DownloadURL = n.GetStringValue(); } },
                 { "fixed", n => { Fixed = n.GetStringValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
-                { "state", n => { State = n.GetEnumValue<global::OpenPlexApi.ReleaseState>(); } },
+                { "state", n => { State = n.GetEnumValue<global::OpenPlexApi.Models.ReleaseState>(); } },
                 { "version", n => { Version = n.GetStringValue(); } },
             };
         }
@@ -100,7 +100,7 @@ namespace OpenPlexApi
             writer.WriteStringValue("downloadURL", DownloadURL);
             writer.WriteStringValue("fixed", Fixed);
             writer.WriteStringValue("key", Key);
-            writer.WriteEnumValue<global::OpenPlexApi.ReleaseState>("state", State);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.ReleaseState>("state", State);
             writer.WriteStringValue("version", Version);
             writer.WriteAdditionalData(AdditionalData);
         }

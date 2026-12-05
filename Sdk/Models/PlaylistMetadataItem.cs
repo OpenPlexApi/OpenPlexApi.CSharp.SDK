@@ -5,17 +5,17 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class PlaylistMetadataItem : global::OpenPlexApi.Metadata, IParsable
+    public partial class PlaylistMetadataItem : global::OpenPlexApi.Models.Metadata, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>Total duration in seconds (redundant but present in XML).</summary>
         public int? DurationInSeconds { get; set; }
         /// <summary>The type of the playlist.</summary>
-        public global::OpenPlexApi.PlaylistType? PlaylistType { get; set; }
+        public global::OpenPlexApi.Models.PlaylistType? PlaylistType { get; set; }
         /// <summary>Whether this is a generated radio playlist.</summary>
         public bool? Radio { get; set; }
         /// <summary>If we return this as true then this playlist cannot be altered or deleted directly by the client.</summary>
@@ -33,12 +33,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlaylistMetadataItem"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlaylistMetadataItem"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.PlaylistMetadataItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.PlaylistMetadataItem CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlaylistMetadataItem();
+            return new global::OpenPlexApi.Models.PlaylistMetadataItem();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -49,7 +49,7 @@ namespace OpenPlexApi
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "durationInSeconds", n => { DurationInSeconds = n.GetIntValue(); } },
-                { "playlistType", n => { PlaylistType = n.GetEnumValue<global::OpenPlexApi.PlaylistType>(); } },
+                { "playlistType", n => { PlaylistType = n.GetEnumValue<global::OpenPlexApi.Models.PlaylistType>(); } },
                 { "radio", n => { Radio = n.GetBoolValue(); } },
                 { "readOnly", n => { ReadOnly = n.GetBoolValue(); } },
                 { "smart", n => { Smart = n.GetBoolValue(); } },
@@ -65,7 +65,7 @@ namespace OpenPlexApi
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteIntValue("durationInSeconds", DurationInSeconds);
-            writer.WriteEnumValue<global::OpenPlexApi.PlaylistType>("playlistType", PlaylistType);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.PlaylistType>("playlistType", PlaylistType);
             writer.WriteBoolValue("radio", Radio);
             writer.WriteBoolValue("readOnly", ReadOnly);
             writer.WriteBoolValue("smart", Smart);

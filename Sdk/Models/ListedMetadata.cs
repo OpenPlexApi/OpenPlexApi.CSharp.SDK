@@ -5,89 +5,89 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A library item returned by a section listing. Attribute selection can leave empty tag objects or parts with only their size.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ListedMetadata : global::OpenPlexApi.MetadataFields, IParsable
+    public partial class ListedMetadata : global::OpenPlexApi.Models.MetadataFields, IParsable
     {
         /// <summary>The Autotag property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataTag>? Autotag { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag>? Autotag { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataTag> Autotag { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag> Autotag { get; set; }
 #endif
         /// <summary>The Country property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataTag>? Country { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag>? Country { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataTag> Country { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag> Country { get; set; }
 #endif
         /// <summary>The Director property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataTag>? Director { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag>? Director { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataTag> Director { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag> Director { get; set; }
 #endif
         /// <summary>The Genre property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataTag>? Genre { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag>? Genre { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataTag> Genre { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag> Genre { get; set; }
 #endif
         /// <summary>Ratings supplied by external sources.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.ExternalRating>? ListedMetadataRating { get; set; }
+        public List<global::OpenPlexApi.Models.ExternalRating>? ListedMetadataRating { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.ExternalRating> ListedMetadataRating { get; set; }
+        public List<global::OpenPlexApi.Models.ExternalRating> ListedMetadataRating { get; set; }
 #endif
         /// <summary>The Media property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataMedia>? Media { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataMedia>? Media { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataMedia> Media { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataMedia> Media { get; set; }
 #endif
         /// <summary>When present, the rating for the item. The exact meaning and representation depends on where the rating was sourced from.</summary>
         public float? Rating { get; set; }
         /// <summary>The Role property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataTag>? Role { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag>? Role { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataTag> Role { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag> Role { get; set; }
 #endif
         /// <summary>The Writer property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MetadataTag>? Writer { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag>? Writer { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MetadataTag> Writer { get; set; }
+        public List<global::OpenPlexApi.Models.MetadataTag> Writer { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.ListedMetadata"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.ListedMetadata"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.ListedMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.ListedMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.ListedMetadata();
+            return new global::OpenPlexApi.Models.ListedMetadata();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -97,15 +97,15 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "Autotag", n => { Autotag = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>(global::OpenPlexApi.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Country", n => { Country = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>(global::OpenPlexApi.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Director", n => { Director = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>(global::OpenPlexApi.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Genre", n => { Genre = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>(global::OpenPlexApi.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Rating", n => { ListedMetadataRating = n.GetCollectionOfObjectValues<global::OpenPlexApi.ExternalRating>(global::OpenPlexApi.ExternalRating.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Media", n => { Media = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataMedia>(global::OpenPlexApi.MetadataMedia.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Autotag", n => { Autotag = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>(global::OpenPlexApi.Models.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Country", n => { Country = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>(global::OpenPlexApi.Models.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Director", n => { Director = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>(global::OpenPlexApi.Models.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Genre", n => { Genre = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>(global::OpenPlexApi.Models.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Rating", n => { ListedMetadataRating = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.ExternalRating>(global::OpenPlexApi.Models.ExternalRating.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Media", n => { Media = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataMedia>(global::OpenPlexApi.Models.MetadataMedia.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "rating", n => { Rating = n.GetFloatValue(); } },
-                { "Role", n => { Role = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>(global::OpenPlexApi.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Writer", n => { Writer = n.GetCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>(global::OpenPlexApi.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Role", n => { Role = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>(global::OpenPlexApi.Models.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Writer", n => { Writer = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>(global::OpenPlexApi.Models.MetadataTag.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -116,15 +116,15 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>("Autotag", Autotag);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>("Country", Country);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>("Director", Director);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>("Genre", Genre);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.ExternalRating>("Rating", ListedMetadataRating);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataMedia>("Media", Media);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>("Autotag", Autotag);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>("Country", Country);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>("Director", Director);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>("Genre", Genre);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.ExternalRating>("Rating", ListedMetadataRating);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataMedia>("Media", Media);
             writer.WriteFloatValue("rating", Rating);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>("Role", Role);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MetadataTag>("Writer", Writer);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>("Role", Role);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MetadataTag>("Writer", Writer);
         }
     }
 }

@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -15,13 +15,13 @@ namespace OpenPlexApi
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The scope property</summary>
-        public global::OpenPlexApi.GeneratorPolicyScope? Scope { get; set; }
+        public global::OpenPlexApi.Models.GeneratorPolicyScope? Scope { get; set; }
         /// <summary>True if only unwatched items are optimized</summary>
         public bool? Unwatched { get; set; }
         /// <summary>If the scope is count, the number of items to optimize</summary>
         public int? Value { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.PlaylistGeneratorPolicy"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.PlaylistGeneratorPolicy"/> and sets the default values.
         /// </summary>
         public PlaylistGeneratorPolicy()
         {
@@ -30,12 +30,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlaylistGeneratorPolicy"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlaylistGeneratorPolicy"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.PlaylistGeneratorPolicy CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.PlaylistGeneratorPolicy CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlaylistGeneratorPolicy();
+            return new global::OpenPlexApi.Models.PlaylistGeneratorPolicy();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -45,7 +45,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "scope", n => { Scope = n.GetEnumValue<global::OpenPlexApi.GeneratorPolicyScope>(); } },
+                { "scope", n => { Scope = n.GetEnumValue<global::OpenPlexApi.Models.GeneratorPolicyScope>(); } },
                 { "unwatched", n => { Unwatched = n.GetBoolValue(); } },
                 { "value", n => { Value = n.GetIntValue(); } },
             };
@@ -57,7 +57,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::OpenPlexApi.GeneratorPolicyScope>("scope", Scope);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.GeneratorPolicyScope>("scope", Scope);
             writer.WriteBoolValue("unwatched", Unwatched);
             writer.WriteIntValue("value", Value);
             writer.WriteAdditionalData(AdditionalData);

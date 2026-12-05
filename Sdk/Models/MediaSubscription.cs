@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A media subscription contains a representation of metadata desired to be recorded
@@ -16,16 +16,16 @@ namespace OpenPlexApi
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The airingsType property</summary>
-        public global::OpenPlexApi.MediaSubscriptionAiringsType? AiringsType { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionAiringsType? AiringsType { get; set; }
         /// <summary>The createdAt property</summary>
         public int? CreatedAt { get; set; }
         /// <summary>Media Matching Hints</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MediaSubscriptionDirectory? Directory { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionDirectory? Directory { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MediaSubscriptionDirectory Directory { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionDirectory Directory { get; set; }
 #endif
         /// <summary>Only included if `includeStorage` is specified</summary>
         public int? DurationTotal { get; set; }
@@ -56,26 +56,26 @@ namespace OpenPlexApi
         /// <summary>The MediaGrabOperation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.MediaGrabOperation>? MediaGrabOperation { get; set; }
+        public List<global::OpenPlexApi.Models.MediaGrabOperation>? MediaGrabOperation { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.MediaGrabOperation> MediaGrabOperation { get; set; }
+        public List<global::OpenPlexApi.Models.MediaGrabOperation> MediaGrabOperation { get; set; }
 #endif
         /// <summary>Media Matching Hints</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MediaSubscriptionPlaylist? Playlist { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionPlaylist? Playlist { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MediaSubscriptionPlaylist Playlist { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionPlaylist Playlist { get; set; }
 #endif
         /// <summary>The Setting property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Setting>? Setting { get; set; }
+        public List<global::OpenPlexApi.Models.Setting>? Setting { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Setting> Setting { get; set; }
+        public List<global::OpenPlexApi.Models.Setting> Setting { get; set; }
 #endif
         /// <summary>Only included if `includeStorage` is specified</summary>
         public int? StorageTotal { get; set; }
@@ -96,13 +96,13 @@ namespace OpenPlexApi
         /// <summary>Media Matching Hints</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MediaSubscriptionVideo? Video { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionVideo? Video { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MediaSubscriptionVideo Video { get; set; }
+        public global::OpenPlexApi.Models.MediaSubscriptionVideo Video { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MediaSubscription"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MediaSubscription"/> and sets the default values.
         /// </summary>
         public MediaSubscription()
         {
@@ -111,12 +111,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaSubscription"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaSubscription"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MediaSubscription CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MediaSubscription CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaSubscription();
+            return new global::OpenPlexApi.Models.MediaSubscription();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -126,22 +126,22 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "airingsType", n => { AiringsType = n.GetEnumValue<global::OpenPlexApi.MediaSubscriptionAiringsType>(); } },
+                { "airingsType", n => { AiringsType = n.GetEnumValue<global::OpenPlexApi.Models.MediaSubscriptionAiringsType>(); } },
                 { "createdAt", n => { CreatedAt = n.GetIntValue(); } },
-                { "Directory", n => { Directory = n.GetObjectValue<global::OpenPlexApi.MediaSubscriptionDirectory>(global::OpenPlexApi.MediaSubscriptionDirectory.CreateFromDiscriminatorValue); } },
+                { "Directory", n => { Directory = n.GetObjectValue<global::OpenPlexApi.Models.MediaSubscriptionDirectory>(global::OpenPlexApi.Models.MediaSubscriptionDirectory.CreateFromDiscriminatorValue); } },
                 { "durationTotal", n => { DurationTotal = n.GetIntValue(); } },
                 { "key", n => { Key = n.GetStringValue(); } },
                 { "librarySectionTitle", n => { LibrarySectionTitle = n.GetStringValue(); } },
                 { "locationPath", n => { LocationPath = n.GetStringValue(); } },
-                { "MediaGrabOperation", n => { MediaGrabOperation = n.GetCollectionOfObjectValues<global::OpenPlexApi.MediaGrabOperation>(global::OpenPlexApi.MediaGrabOperation.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "Playlist", n => { Playlist = n.GetObjectValue<global::OpenPlexApi.MediaSubscriptionPlaylist>(global::OpenPlexApi.MediaSubscriptionPlaylist.CreateFromDiscriminatorValue); } },
-                { "Setting", n => { Setting = n.GetCollectionOfObjectValues<global::OpenPlexApi.Setting>(global::OpenPlexApi.Setting.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "MediaGrabOperation", n => { MediaGrabOperation = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.MediaGrabOperation>(global::OpenPlexApi.Models.MediaGrabOperation.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Playlist", n => { Playlist = n.GetObjectValue<global::OpenPlexApi.Models.MediaSubscriptionPlaylist>(global::OpenPlexApi.Models.MediaSubscriptionPlaylist.CreateFromDiscriminatorValue); } },
+                { "Setting", n => { Setting = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Setting>(global::OpenPlexApi.Models.Setting.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "storageTotal", n => { StorageTotal = n.GetIntValue(); } },
                 { "targetLibrarySectionID", n => { TargetLibrarySectionID = n.GetIntValue(); } },
                 { "targetSectionLocationID", n => { TargetSectionLocationID = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetIntValue(); } },
-                { "Video", n => { Video = n.GetObjectValue<global::OpenPlexApi.MediaSubscriptionVideo>(global::OpenPlexApi.MediaSubscriptionVideo.CreateFromDiscriminatorValue); } },
+                { "Video", n => { Video = n.GetObjectValue<global::OpenPlexApi.Models.MediaSubscriptionVideo>(global::OpenPlexApi.Models.MediaSubscriptionVideo.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -151,22 +151,22 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::OpenPlexApi.MediaSubscriptionAiringsType>("airingsType", AiringsType);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.MediaSubscriptionAiringsType>("airingsType", AiringsType);
             writer.WriteIntValue("createdAt", CreatedAt);
-            writer.WriteObjectValue<global::OpenPlexApi.MediaSubscriptionDirectory>("Directory", Directory);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MediaSubscriptionDirectory>("Directory", Directory);
             writer.WriteIntValue("durationTotal", DurationTotal);
             writer.WriteStringValue("key", Key);
             writer.WriteStringValue("librarySectionTitle", LibrarySectionTitle);
             writer.WriteStringValue("locationPath", LocationPath);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.MediaGrabOperation>("MediaGrabOperation", MediaGrabOperation);
-            writer.WriteObjectValue<global::OpenPlexApi.MediaSubscriptionPlaylist>("Playlist", Playlist);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Setting>("Setting", Setting);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.MediaGrabOperation>("MediaGrabOperation", MediaGrabOperation);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MediaSubscriptionPlaylist>("Playlist", Playlist);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Setting>("Setting", Setting);
             writer.WriteIntValue("storageTotal", StorageTotal);
             writer.WriteIntValue("targetLibrarySectionID", TargetLibrarySectionID);
             writer.WriteIntValue("targetSectionLocationID", TargetSectionLocationID);
             writer.WriteStringValue("title", Title);
             writer.WriteIntValue("type", Type);
-            writer.WriteObjectValue<global::OpenPlexApi.MediaSubscriptionVideo>("Video", Video);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MediaSubscriptionVideo>("Video", Video);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

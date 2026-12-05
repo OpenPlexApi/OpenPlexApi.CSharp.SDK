@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A feature supported by a media provider.
@@ -16,7 +16,7 @@ namespace OpenPlexApi
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Feature key identifier.</summary>
-        public global::OpenPlexApi.ServerProviderFeatureKey? Key { get; set; }
+        public global::OpenPlexApi.Models.ServerProviderFeatureKey? Key { get; set; }
         /// <summary>Human-readable feature title.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -34,7 +34,7 @@ namespace OpenPlexApi
         public string Type { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.ProviderFeature"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.ProviderFeature"/> and sets the default values.
         /// </summary>
         public ProviderFeature()
         {
@@ -43,12 +43,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.ProviderFeature"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.ProviderFeature"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.ProviderFeature CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.ProviderFeature CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.ProviderFeature();
+            return new global::OpenPlexApi.Models.ProviderFeature();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -58,7 +58,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "key", n => { Key = n.GetEnumValue<global::OpenPlexApi.ServerProviderFeatureKey>(); } },
+                { "key", n => { Key = n.GetEnumValue<global::OpenPlexApi.Models.ServerProviderFeatureKey>(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
             };
@@ -70,7 +70,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::OpenPlexApi.ServerProviderFeatureKey>("key", Key);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.ServerProviderFeatureKey>("key", Key);
             writer.WriteStringValue("title", Title);
             writer.WriteStringValue("type", Type);
             writer.WriteAdditionalData(AdditionalData);

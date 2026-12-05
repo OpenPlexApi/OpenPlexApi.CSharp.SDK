@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// Library results can carry metadata items under different element names. Photo library results can include Directory, Photo, or Video as well as Metadata. Each array uses the same item fields; its absence does not imply an empty library or a different item type.
@@ -18,13 +18,13 @@ namespace OpenPlexApi
         /// <summary>Paging attributes and item arrays inside a metadata response&apos;s MediaContainer.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.MetadataPage? MediaContainer { get; set; }
+        public global::OpenPlexApi.Models.MetadataPage? MediaContainer { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.MetadataPage MediaContainer { get; set; }
+        public global::OpenPlexApi.Models.MetadataPage MediaContainer { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.MediaContainerWithMetadata"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.MediaContainerWithMetadata"/> and sets the default values.
         /// </summary>
         public MediaContainerWithMetadata()
         {
@@ -33,12 +33,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.MediaContainerWithMetadata"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.MediaContainerWithMetadata"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.MediaContainerWithMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.MediaContainerWithMetadata CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.MediaContainerWithMetadata();
+            return new global::OpenPlexApi.Models.MediaContainerWithMetadata();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -48,7 +48,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "MediaContainer", n => { MediaContainer = n.GetObjectValue<global::OpenPlexApi.MetadataPage>(global::OpenPlexApi.MetadataPage.CreateFromDiscriminatorValue); } },
+                { "MediaContainer", n => { MediaContainer = n.GetObjectValue<global::OpenPlexApi.Models.MetadataPage>(global::OpenPlexApi.Models.MetadataPage.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -58,7 +58,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::OpenPlexApi.MetadataPage>("MediaContainer", MediaContainer);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.MetadataPage>("MediaContainer", MediaContainer);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

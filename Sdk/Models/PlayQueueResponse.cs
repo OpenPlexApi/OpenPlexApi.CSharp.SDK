@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -45,7 +45,7 @@ namespace OpenPlexApi
         /// <summary>The version of the play queue. It increments every time a change is made to the play queue to assist clients in knowing when to refresh.</summary>
         public int? PlayQueueVersion { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.PlayQueueResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.PlayQueueResponse"/> and sets the default values.
         /// </summary>
         public PlayQueueResponse()
         {
@@ -54,12 +54,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.PlayQueueResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.PlayQueueResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.PlayQueueResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.PlayQueueResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.PlayQueueResponse();
+            return new global::OpenPlexApi.Models.PlayQueueResponse();
         }
         /// <summary>
         /// The deserialization information for the current model

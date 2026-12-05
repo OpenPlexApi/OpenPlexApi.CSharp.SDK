@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -19,9 +19,9 @@ namespace OpenPlexApi
         /// <summary>The itemCount property</summary>
         public int? ItemCount { get; set; }
         /// <summary>The state of this queue  - deciding: At least one item is still being decided  - waiting: At least one item is waiting for transcode and none are currently transcoding  - processing: At least one item is being transcoded  - done: All items are available (or potentially expired)  - error: At least one item has encountered an error</summary>
-        public global::OpenPlexApi.QueueStatus? Status { get; set; }
+        public global::OpenPlexApi.Models.QueueStatus? Status { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.DownloadQueue"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.DownloadQueue"/> and sets the default values.
         /// </summary>
         public DownloadQueue()
         {
@@ -30,12 +30,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.DownloadQueue"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.DownloadQueue"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.DownloadQueue CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.DownloadQueue CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.DownloadQueue();
+            return new global::OpenPlexApi.Models.DownloadQueue();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -47,7 +47,7 @@ namespace OpenPlexApi
             {
                 { "id", n => { Id = n.GetIntValue(); } },
                 { "itemCount", n => { ItemCount = n.GetIntValue(); } },
-                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.QueueStatus>(); } },
+                { "status", n => { Status = n.GetEnumValue<global::OpenPlexApi.Models.QueueStatus>(); } },
             };
         }
         /// <summary>
@@ -59,7 +59,7 @@ namespace OpenPlexApi
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("id", Id);
             writer.WriteIntValue("itemCount", ItemCount);
-            writer.WriteEnumValue<global::OpenPlexApi.QueueStatus>("status", Status);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.QueueStatus>("status", Status);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

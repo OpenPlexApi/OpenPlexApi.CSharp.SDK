@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     /// <summary>
     /// A collection of related media items.
@@ -26,7 +26,7 @@ namespace OpenPlexApi
         /// <summary>Whether the smart collection filter is based on the current user.</summary>
         public bool? CollectionFilterBasedOnUser { get; set; }
         /// <summary>Display mode for the collection.</summary>
-        public global::OpenPlexApi.CollectionMode? CollectionMode { get; set; }
+        public global::OpenPlexApi.Models.CollectionMode? CollectionMode { get; set; }
         /// <summary>Whether the collection is published to Plex Discover.</summary>
         public bool? CollectionPublished { get; set; }
         /// <summary>Sort order for items in the collection.</summary>
@@ -50,7 +50,7 @@ namespace OpenPlexApi
         /// <summary>User star rating (0-10).</summary>
         public double? UserRating { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Collection"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Collection"/> and sets the default values.
         /// </summary>
         public Collection()
         {
@@ -59,12 +59,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Collection"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Collection"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Collection CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Collection CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Collection();
+            return new global::OpenPlexApi.Models.Collection();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -76,7 +76,7 @@ namespace OpenPlexApi
             {
                 { "artBlurHash", n => { ArtBlurHash = n.GetStringValue(); } },
                 { "collectionFilterBasedOnUser", n => { CollectionFilterBasedOnUser = n.GetBoolValue(); } },
-                { "collectionMode", n => { CollectionMode = n.GetEnumValue<global::OpenPlexApi.CollectionMode>(); } },
+                { "collectionMode", n => { CollectionMode = n.GetEnumValue<global::OpenPlexApi.Models.CollectionMode>(); } },
                 { "collectionPublished", n => { CollectionPublished = n.GetBoolValue(); } },
                 { "collectionSort", n => { CollectionSort = n.GetStringValue(); } },
                 { "lastRatedAt", n => { LastRatedAt = n.GetIntValue(); } },
@@ -93,7 +93,7 @@ namespace OpenPlexApi
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("artBlurHash", ArtBlurHash);
             writer.WriteBoolValue("collectionFilterBasedOnUser", CollectionFilterBasedOnUser);
-            writer.WriteEnumValue<global::OpenPlexApi.CollectionMode>("collectionMode", CollectionMode);
+            writer.WriteEnumValue<global::OpenPlexApi.Models.CollectionMode>("collectionMode", CollectionMode);
             writer.WriteBoolValue("collectionPublished", CollectionPublished);
             writer.WriteStringValue("collectionSort", CollectionSort);
             writer.WriteIntValue("lastRatedAt", LastRatedAt);

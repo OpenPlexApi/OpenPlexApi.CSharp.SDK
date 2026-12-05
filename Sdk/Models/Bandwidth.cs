@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -27,7 +27,7 @@ namespace OpenPlexApi
         /// <summary>Media playback time where this bandwidth started</summary>
         public int? Time { get; set; }
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.Bandwidth"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.Bandwidth"/> and sets the default values.
         /// </summary>
         public Bandwidth()
         {
@@ -36,12 +36,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.Bandwidth"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.Bandwidth"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.Bandwidth CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.Bandwidth CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.Bandwidth();
+            return new global::OpenPlexApi.Models.Bandwidth();
         }
         /// <summary>
         /// The deserialization information for the current model

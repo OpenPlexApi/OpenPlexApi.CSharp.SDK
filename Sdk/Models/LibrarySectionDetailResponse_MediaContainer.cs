@@ -5,20 +5,20 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class LibrarySectionDetailResponse_MediaContainer : global::OpenPlexApi.MediaContainer, IParsable
+    public partial class LibrarySectionDetailResponse_MediaContainer : global::OpenPlexApi.Models.MediaContainer, IParsable
     #pragma warning restore CS1591
     {
         /// <summary>The allowSync property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::OpenPlexApi.AllowSync? AllowSync { get; set; }
+        public global::OpenPlexApi.Models.AllowSync? AllowSync { get; set; }
 #nullable restore
 #else
-        public global::OpenPlexApi.AllowSync AllowSync { get; set; }
+        public global::OpenPlexApi.Models.AllowSync AllowSync { get; set; }
 #endif
         /// <summary>The art property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -39,10 +39,10 @@ namespace OpenPlexApi
         /// <summary>The Directory property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.Metadata>? Directory { get; set; }
+        public List<global::OpenPlexApi.Models.Metadata>? Directory { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.Metadata> Directory { get; set; }
+        public List<global::OpenPlexApi.Models.Metadata> Directory { get; set; }
 #endif
         /// <summary>Numeric identifier of the library section containing these items.</summary>
         public int? LibrarySectionID { get; set; }
@@ -87,12 +87,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.LibrarySectionDetailResponse_MediaContainer"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.LibrarySectionDetailResponse_MediaContainer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static new global::OpenPlexApi.LibrarySectionDetailResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::OpenPlexApi.Models.LibrarySectionDetailResponse_MediaContainer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.LibrarySectionDetailResponse_MediaContainer();
+            return new global::OpenPlexApi.Models.LibrarySectionDetailResponse_MediaContainer();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -102,10 +102,10 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "allowSync", n => { AllowSync = n.GetObjectValue<global::OpenPlexApi.AllowSync>(global::OpenPlexApi.AllowSync.CreateFromDiscriminatorValue); } },
+                { "allowSync", n => { AllowSync = n.GetObjectValue<global::OpenPlexApi.Models.AllowSync>(global::OpenPlexApi.Models.AllowSync.CreateFromDiscriminatorValue); } },
                 { "art", n => { Art = n.GetStringValue(); } },
                 { "content", n => { Content = n.GetStringValue(); } },
-                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.Metadata>(global::OpenPlexApi.Metadata.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "Directory", n => { Directory = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.Metadata>(global::OpenPlexApi.Models.Metadata.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "librarySectionID", n => { LibrarySectionID = n.GetIntValue(); } },
                 { "mediaTagPrefix", n => { MediaTagPrefix = n.GetStringValue(); } },
                 { "mediaTagVersion", n => { MediaTagVersion = n.GetIntValue(); } },
@@ -124,10 +124,10 @@ namespace OpenPlexApi
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteObjectValue<global::OpenPlexApi.AllowSync>("allowSync", AllowSync);
+            writer.WriteObjectValue<global::OpenPlexApi.Models.AllowSync>("allowSync", AllowSync);
             writer.WriteStringValue("art", Art);
             writer.WriteStringValue("content", Content);
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Metadata>("Directory", Directory);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.Metadata>("Directory", Directory);
             writer.WriteIntValue("librarySectionID", LibrarySectionID);
             writer.WriteStringValue("mediaTagPrefix", MediaTagPrefix);
             writer.WriteIntValue("mediaTagVersion", MediaTagVersion);

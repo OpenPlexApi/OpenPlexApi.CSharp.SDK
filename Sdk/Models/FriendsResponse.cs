@@ -5,7 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System;
-namespace OpenPlexApi
+namespace OpenPlexApi.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
@@ -17,13 +17,13 @@ namespace OpenPlexApi
         /// <summary>The users property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::OpenPlexApi.FriendsResponseUser>? Users { get; set; }
+        public List<global::OpenPlexApi.Models.FriendsResponseUser>? Users { get; set; }
 #nullable restore
 #else
-        public List<global::OpenPlexApi.FriendsResponseUser> Users { get; set; }
+        public List<global::OpenPlexApi.Models.FriendsResponseUser> Users { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::OpenPlexApi.FriendsResponse"/> and sets the default values.
+        /// Instantiates a new <see cref="global::OpenPlexApi.Models.FriendsResponse"/> and sets the default values.
         /// </summary>
         public FriendsResponse()
         {
@@ -32,12 +32,12 @@ namespace OpenPlexApi
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::OpenPlexApi.FriendsResponse"/></returns>
+        /// <returns>A <see cref="global::OpenPlexApi.Models.FriendsResponse"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::OpenPlexApi.FriendsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::OpenPlexApi.Models.FriendsResponse CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::OpenPlexApi.FriendsResponse();
+            return new global::OpenPlexApi.Models.FriendsResponse();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -47,7 +47,7 @@ namespace OpenPlexApi
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "users", n => { Users = n.GetCollectionOfObjectValues<global::OpenPlexApi.FriendsResponseUser>(global::OpenPlexApi.FriendsResponseUser.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "users", n => { Users = n.GetCollectionOfObjectValues<global::OpenPlexApi.Models.FriendsResponseUser>(global::OpenPlexApi.Models.FriendsResponseUser.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -57,7 +57,7 @@ namespace OpenPlexApi
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.FriendsResponseUser>("users", Users);
+            writer.WriteCollectionOfObjectValues<global::OpenPlexApi.Models.FriendsResponseUser>("users", Users);
             writer.WriteAdditionalData(AdditionalData);
         }
     }
