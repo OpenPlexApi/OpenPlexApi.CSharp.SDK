@@ -1,5 +1,5 @@
 # OpenPlexApi C# SDK
-`OpenPlexApi` is the experimental NuGet package for the Plex Media Server and Plex.tv pilot clients. The [canonical OpenAPI spec](https://github.com/OpenPlexApi/OpenPlexApiSpec) is released separately. This repository owns the operation selection and the pinned Kiota generator.
+`OpenPlexApi` is the experimental NuGet package for the Plex Media Server and Plex.tv pilot clients. The [canonical OpenAPI spec](https://github.com/OpenPlexApi/OpenPlexApi.Specification) is released separately. This repository owns the operation selection and the pinned Kiota generator.
 
 ## Build locally
 

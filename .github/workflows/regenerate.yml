@@ -38,7 +38,7 @@ jobs:
           VALIDATION_RUN: ${{ inputs.validation_run }}
           PUBLISH: ${{ inputs.publish }}
         run: |
-          repo=OpenPlexApi/OpenPlexApiSpec
+          repo=OpenPlexApi/OpenPlexApi.Specification
           if [[ -n "$VALIDATION_RUN" ]]; then
             [[ -z "$SPEC_TAG" && "$PUBLISH" != true && "$VALIDATION_RUN" =~ ^[0-9]+$ ]]
             sha=$(gh api "repos/$repo/actions/runs/$VALIDATION_RUN" --jq '
@@ -75,7 +75,7 @@ jobs:
           VALIDATION_RUN: ${{ inputs.validation_run }}
           EXPECTED_SHA256: ${{ github.event.client_payload.sha256 }}
         run: |
-          repo=OpenPlexApi/OpenPlexApiSpec
+          repo=OpenPlexApi/OpenPlexApi.Specification
           if [[ -n "$VALIDATION_RUN" ]]; then
             gh run download "$VALIDATION_RUN" --repo "$repo" --name plex-openapi --dir obj/bundle
           else
