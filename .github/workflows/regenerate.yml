@@ -89,6 +89,8 @@ jobs:
             fi
           fi
       - run: bun run generate.mjs obj/bundle/plex-open-api.yaml
+      - name: Verify SDK wire behavior
+        run: dotnet run --project tests/ContractSmoke/ContractSmoke.csproj -c Release
       - run: dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$PACKAGE_VERSION"
         env:
           PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}

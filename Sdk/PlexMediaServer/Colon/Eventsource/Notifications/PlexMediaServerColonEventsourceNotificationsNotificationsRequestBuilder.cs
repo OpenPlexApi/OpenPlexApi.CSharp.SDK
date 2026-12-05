@@ -66,7 +66,7 @@ namespace OpenPlexApi
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/octet-stream");
+            requestInfo.Headers.TryAdd("Accept", "text/event-stream");
             return requestInfo;
         }
         /// <summary>

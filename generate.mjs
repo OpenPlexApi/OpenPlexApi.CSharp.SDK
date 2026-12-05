@@ -13,7 +13,8 @@ const servicePrefixes = new Map([
 ]);
 const methods = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
 const paths = {};
-let operationCount = 0;
+const operations = new Map();
+const routeKey = (method, path) => `${method.toUpperCase()} ${path.replace(/\{[^}]+\}/g, '{}')}`;
 for (const [path, item] of Object.entries(spec.paths)) {
   const { servers, ...shared } = Object.fromEntries(Object.entries(item).filter(([key]) => !methods.includes(key)));
   for (const method of methods) {
@@ -27,14 +28,32 @@ for (const [path, item] of Object.entries(spec.paths)) {
     const generatedPath = prefix + (path === '/' ? '' : path);
     const generatedItem = paths[generatedPath] ??= { ...shared };
     if (generatedItem[method]) throw new Error(`Conflicting ${method.toUpperCase()} ${generatedPath}`);
+    const success = Object.entries(definition.responses ?? {}).filter(([status]) => /^2\d\d$/.test(status));
+    const media = [...new Set(success.flatMap(([, response]) => Object.keys(response.content ?? {})))];
+    const raw = media.length === 1 && ['application/xml', 'text/xml', 'text/event-stream'].includes(media[0]);
+    if (raw) {
+      // Kiota otherwise discards some XML bodies. Keep the original media type on the wire.
+      definition.responses = Object.fromEntries(Object.entries(definition.responses).map(([status, response]) => {
+        if (!response.content?.[media[0]] || !/^2\d\d$/.test(status)) return [status, response];
+        // Kiota treats a raw 201 as bodyless. The generated adapter accepts any 2xx.
+        if (status === '201' && definition.responses['200']) throw new Error(`Conflicting raw success statuses for ${method.toUpperCase()} ${path}`);
+        return [status === '201' ? '200' : status,
+          { ...response, content: { 'application/octet-stream': { schema: { type: 'string', format: 'binary' } } } }];
+      }));
+    }
+    const key = routeKey(method, generatedPath);
+    if (operations.has(key)) throw new Error(`Ambiguous SDK route: ${key}`);
+    operations.set(key, { destination: (destinations?.[0].url ?? '{+baseurl}') + path, accept: raw ? media[0] : null });
     generatedItem[method] = definition;
-    operationCount++;
   }
 }
 
 const description = 'obj/spec/openplex.json';
 await Bun.write(description, JSON.stringify({ ...spec, servers: [{ url: 'http://localhost:32400' }], paths }));
 const output = 'Sdk';
+const tracked = Bun.spawnSync(['git', 'ls-files', '-z', '--', output]);
+if (!tracked.success) throw new Error('Could not read the checked-in SDK type baseline');
+const previousTypes = tracked.stdout.toString().split('\0').filter(file => file.endsWith('.cs'));
 const result = Bun.spawnSync([
   'bunx', '--package', '@kiota-community/kiota-gen@1.0.3', 'kiota', 'generate',
   '--language', 'csharp', '--exclude-backward-compatible', '--clean-output',
@@ -78,13 +97,43 @@ for (const { namespace, name } of files) {
   usedNames.add(flatName);
   names.set(`${namespace}.${name}`, flatName);
 }
+const nextFiles = new Set(files.map(({ path, namespace, name }) =>
+  `${path.slice(0, path.lastIndexOf('/') + 1)}${names.get(`${namespace}.${name}`)}.cs`));
+const removedTypes = previousTypes.filter(path => !nextFiles.has(path));
+if (removedTypes.length) throw new Error(`Public SDK types moved or removed; review before updating the checked-in baseline:\n${removedTypes.join('\n')}`);
 
-let generatedCount = 0;
+const seen = new Set();
+// Query expansions are not part of the route key. Preserve path expansions and trailing slashes.
+const routePart = value => value.split(/\{[?&]|\?/)[0];
 for (const { path, source, namespace, name } of files) {
-  generatedCount += [...source.matchAll(/new RequestInformation\(Method\./g)].length;
-  const routed = source.replace(template, (match, prefix, offset) => {
-    const tail = source[offset + match.length];
-    return `"${bases[prefix]}${tail === '/' ? '' : '/'}`;
+  const defaultTemplate = /: base\(requestAdapter, "([^"\n]+)"/.exec(source)?.[1];
+  const operationStart = /new RequestInformation\(Method\.(\w+), (UrlTemplate|"[^"\n]+"), PathParameters\);/g;
+  const starts = [...source.matchAll(operationStart)];
+  let adjusted = source;
+  for (let index = starts.length - 1; index >= 0; index--) {
+    const start = starts[index];
+    const original = start[2] === 'UrlTemplate' ? defaultTemplate : start[2].slice(1, -1);
+    const key = routeKey(start[1], routePart(original).replace(/^\{\+baseurl\}/, ''));
+    const expected = operations.get(key);
+    if (!expected || seen.has(key)) throw new Error(`Unexpected or duplicate SDK route: ${key} in ${path}`);
+    seen.add(key);
+    const wire = (`"${original}"`).replace(template, (match, prefix, offset, text) =>
+      `"${bases[prefix]}${text[offset + match.length] === '/' ? '' : '/'}`).slice(1, -1);
+    if (routeKey(start[1], routePart(wire).replace(/^\{\+baseurl\}/, 'PMS')) !==
+        routeKey(start[1], expected.destination.replace(/^\{\+baseurl\}/, 'PMS'))) {
+      throw new Error(`Wrong wire destination for ${key}: ${wire}`);
+    }
+    if (expected.accept) {
+      const end = adjusted.indexOf('return requestInfo;', start.index);
+      const block = adjusted.slice(start.index, end);
+      const accept = /TryAdd\("Accept", "([^"\n]*\bapplication\/octet-stream\b[^"\n]*)"\)/;
+      if (end < 0 || !accept.test(block)) throw new Error(`Missing raw response negotiation for ${key}`);
+      adjusted = adjusted.slice(0, start.index) + block.replace(accept, (line, value) =>
+        line.replace(value, value.replace('application/octet-stream', expected.accept))) + adjusted.slice(end);
+    }
+  }
+  const routed = adjusted.replace(template, (match, prefix, offset) => {
+    return `"${bases[prefix]}${adjusted[offset + match.length] === '/' ? '' : '/'}`;
   });
   const flatName = names.get(`${namespace}.${name}`);
   let flat = routed.replace(/^using OpenPlexApi(?:\.\w+)*;\r?\n/gm, '')
@@ -111,9 +160,9 @@ for (const { path, source, namespace, name } of files) {
   await Bun.write(path, flat);
   if (flatName !== name) await rename(path, `${path.slice(0, path.lastIndexOf('/') + 1)}${flatName}.cs`);
 }
-if (generatedCount !== operationCount) {
-  throw new Error(`Kiota generated ${generatedCount} request methods for ${operationCount} operations`);
+if (seen.size !== operations.size) {
+  throw new Error(`Missing SDK routes: ${[...operations.keys()].filter(key => !seen.has(key)).join(', ')}`);
 }
 await rm(`${output}/.kiota.log`, { force: true });
 await rm(`${output}/kiota-lock.json`, { force: true });
-console.log(`Generated ${generatedCount} operations in one SDK.`);
+console.log(`Verified ${seen.size} generated methods and destinations against the spec.`);

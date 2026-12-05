@@ -10,6 +10,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
     <PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
