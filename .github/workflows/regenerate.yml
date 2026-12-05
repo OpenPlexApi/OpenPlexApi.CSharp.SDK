@@ -1,8 +1,8 @@
 name: Build and publish C# SDK
 
 on:
-  schedule:
-    - cron: '17,47 * * * *'
+  repository_dispatch:
+    types: [spec-released]
   workflow_dispatch:
     inputs:
       spec_tag:
@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sdk-${{ inputs.validation_run || inputs.spec_tag || 'scheduled' }}
+  group: sdk-${{ inputs.validation_run || inputs.spec_tag || github.event.client_payload.spec_tag }}
   cancel-in-progress: false
 
 jobs:
@@ -34,28 +34,11 @@ jobs:
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
-          SPEC_TAG: ${{ inputs.spec_tag }}
+          SPEC_TAG: ${{ inputs.spec_tag || github.event.client_payload.spec_tag }}
           VALIDATION_RUN: ${{ inputs.validation_run }}
           PUBLISH: ${{ inputs.publish }}
         run: |
           repo=OpenPlexApi/OpenPlexApiSpec
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-            SPEC_TAG=$(gh api "repos/$repo/releases" --paginate --jq '
-              .[] | select(.draft == false and .prerelease == false)
-              | select(.tag_name | test("^v(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"))
-              | select(([.assets[].name] | index("plex-open-api.yaml")) != null)
-              | select(([.assets[].name] | index("plex-open-api.yaml.sha256")) != null)
-              | .tag_name' | sort -Vr | sed -n '1p')
-            [[ -n "$SPEC_TAG" ]] || exit 0
-            index=$(mktemp)
-            status=$(curl --silent --show-error --output "$index" --write-out '%{http_code}' \
-              https://api.nuget.org/v3-flatcontainer/openplexapi/index.json)
-            case "$status" in
-              200) if jq -e --arg version "${SPEC_TAG#v}-preview" '.versions | index($version) != null' "$index"; then exit 0; fi ;;
-              404) ;;
-              *) echo "NuGet version lookup failed: HTTP $status" >&2; exit 1 ;;
-            esac
-          fi
           if [[ -n "$VALIDATION_RUN" ]]; then
             [[ -z "$SPEC_TAG" && "$PUBLISH" != true && "$VALIDATION_RUN" =~ ^[0-9]+$ ]]
             sha=$(gh api "repos/$repo/actions/runs/$VALIDATION_RUN" --jq '
@@ -90,6 +73,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SPEC_TAG: ${{ needs.resolve.outputs.spec_tag }}
           VALIDATION_RUN: ${{ inputs.validation_run }}
+          EXPECTED_SHA256: ${{ github.event.client_payload.sha256 }}
         run: |
           repo=OpenPlexApi/OpenPlexApiSpec
           if [[ -n "$VALIDATION_RUN" ]]; then
@@ -97,7 +81,12 @@ jobs:
           else
             gh release download "$SPEC_TAG" --repo "$repo" --dir obj/bundle \
               --pattern plex-open-api.yaml --pattern plex-open-api.yaml.sha256
-            (cd obj/bundle && sha256sum --check plex-open-api.yaml.sha256)
+            cd obj/bundle
+            sha256=$(sha256sum plex-open-api.yaml)
+            [[ "$sha256" == "$(<plex-open-api.yaml.sha256)" ]]
+            if [[ "$GITHUB_EVENT_NAME" == repository_dispatch ]]; then
+              [[ "${sha256%% *}" == "$EXPECTED_SHA256" ]]
+            fi
           fi
       - run: bun run generate.mjs obj/bundle/plex-open-api.yaml
       - run: dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$PACKAGE_VERSION"
@@ -113,7 +102,7 @@ jobs:
 
   publish:
     needs: [resolve, build]
-    if: github.ref_name == github.event.repository.default_branch && (inputs.publish || (github.event_name == 'schedule' && vars.PUBLISH_TO_NUGET == 'true'))
+    if: github.ref_name == github.event.repository.default_branch && (inputs.publish || (github.event_name == 'repository_dispatch' && vars.PUBLISH_TO_NUGET == 'true'))
     runs-on: ubuntu-latest
     permissions:
       id-token: write
