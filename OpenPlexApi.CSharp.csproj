@@ -10,11 +10,10 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="tests/**/*.cs" />
     <PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
-    <Error Condition="!Exists('Sdk/OpenPlexClient.cs')" Text="Generate the SDK before building: bun run generate.mjs path/to/plex-open-api.yaml" />
+    <Error Condition="!Exists('Sdk/OpenPlexClient.cs')" Text="Generate the SDK with the pinned Kiota tool; see README.md." />
   </Target>
 </Project>

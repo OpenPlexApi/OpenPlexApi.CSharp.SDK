@@ -1,55 +1,39 @@
-name: Build and publish C# SDK
+name: Validate native Kiota generation
 
 on:
-  repository_dispatch:
-    types: [spec-released]
   workflow_dispatch:
     inputs:
-      spec_tag:
-        description: Published spec tag; leave blank when using a validation run
-        type: string
       validation_run:
-        description: Successful spec master validation run ID for an artifact-only build
+        description: Successful spec master validation run ID
+        required: true
         type: string
-      publish:
-        description: Also publish to NuGet (requires a spec release tag)
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: sdk-${{ inputs.validation_run || inputs.spec_tag || github.event.client_payload.spec_tag }}
+  group: sdk-validation-${{ inputs.validation_run }}
   cancel-in-progress: false
 
 jobs:
   resolve:
     runs-on: ubuntu-latest
     outputs:
-      spec_tag: ${{ steps.source.outputs.spec_tag }}
       package_version: ${{ steps.source.outputs.package_version }}
     steps:
       - name: Resolve spec input
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
-          SPEC_TAG: ${{ inputs.spec_tag || github.event.client_payload.spec_tag }}
           VALIDATION_RUN: ${{ inputs.validation_run }}
-          PUBLISH: ${{ inputs.publish }}
         run: |
           repo=OpenPlexApi/OpenPlexApi.Specification
-          if [[ -n "$VALIDATION_RUN" ]]; then
-            [[ -z "$SPEC_TAG" && "$PUBLISH" != true && "$VALIDATION_RUN" =~ ^[0-9]+$ ]]
-            sha=$(gh api "repos/$repo/actions/runs/$VALIDATION_RUN" --jq '
-              select(.event == "push" and .head_branch == "master" and .conclusion == "success")
-              | select(.path == ".github/workflows/validate.yml") | .head_sha')
-            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
-            printf 'package_version=0.0.0-ci.%s\n' "$sha" >> "$GITHUB_OUTPUT"
-          else
-            [[ "$SPEC_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-            printf 'spec_tag=%s\npackage_version=%s-preview\n' "$SPEC_TAG" "${SPEC_TAG#v}" >> "$GITHUB_OUTPUT"
-          fi
+          [[ "$VALIDATION_RUN" =~ ^[0-9]+$ ]]
+          sha=$(gh api "repos/$repo/actions/runs/$VALIDATION_RUN" --jq '
+            select(.event == "push" and .head_branch == "master" and .conclusion == "success")
+            | select(.path == ".github/workflows/validate.yml") | .head_sha')
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          printf 'package_version=0.0.0-ci.%s\n' "$sha" >> "$GITHUB_OUTPUT"
 
   build:
     needs: resolve
@@ -59,125 +43,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
-        with:
-          node-version: '24'
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version: '1.4.5'
       - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
         with:
           dotnet-version: '10.0.x'
       - name: Fetch and verify the spec bundle
         env:
           GH_TOKEN: ${{ github.token }}
-          SPEC_TAG: ${{ needs.resolve.outputs.spec_tag }}
           VALIDATION_RUN: ${{ inputs.validation_run }}
-          EXPECTED_SHA256: ${{ github.event.client_payload.sha256 }}
         run: |
-          repo=OpenPlexApi/OpenPlexApi.Specification
-          if [[ -n "$VALIDATION_RUN" ]]; then
-            gh run download "$VALIDATION_RUN" --repo "$repo" --name plex-openapi --dir obj/bundle
-          else
-            gh release download "$SPEC_TAG" --repo "$repo" --dir obj/bundle \
-              --pattern plex-open-api.yaml --pattern plex-open-api.yaml.sha256
-            cd obj/bundle
-            sha256=$(sha256sum plex-open-api.yaml)
-            [[ "$sha256" == "$(<plex-open-api.yaml.sha256)" ]]
-            if [[ "$GITHUB_EVENT_NAME" == repository_dispatch ]]; then
-              [[ "${sha256%% *}" == "$EXPECTED_SHA256" ]]
-            fi
-          fi
-      - run: bun run generate.mjs obj/bundle/plex-open-api.yaml
-      - name: Verify SDK wire behavior
-        run: dotnet run --project tests/ContractSmoke/ContractSmoke.csproj -c Release
-      - run: dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$PACKAGE_VERSION"
+          gh run download "$VALIDATION_RUN" --repo OpenPlexApi/OpenPlexApi.Specification \
+            --name plex-openapi --dir obj/bundle
+      - run: dotnet tool restore
+      - name: Generate unmodified Kiota validation output
         env:
-          PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}
+          KIOTA_OFFLINE_ENABLED: 'true'
+          KIOTA_CLI_TELEMETRY_OPTOUT: 'true'
+        run: >-
+          dotnet kiota generate --language csharp --exclude-backward-compatible --clean-output
+          --openapi obj/bundle/plex-open-api.yaml --class-name OpenPlexClient --namespace-name OpenPlexApi --output Sdk
+          -m application/json -m application/xml -m text/xml -m text/event-stream
+          -m 'text/plain;q=0.9' -m 'application/x-www-form-urlencoded;q=0.2' -m 'multipart/form-data;q=0.1'
+      - run: dotnet build OpenPlexApi.CSharp.csproj -c Release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: sdk-${{ needs.resolve.outputs.package_version }}
-          path: |
-            artifacts/*.nupkg
-            Sdk/**/*.cs
+          name: kiota-validation-${{ needs.resolve.outputs.package_version }}
+          path: Sdk/
           if-no-files-found: error
-
-  release:
-    needs: [resolve, build]
-    if: github.ref_name == github.event.repository.default_branch && needs.resolve.outputs.spec_tag != ''
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: sdk-${{ needs.resolve.outputs.package_version }}
-          path: ${{ runner.temp }}/sdk-release
-      - name: Publish the generated source and package
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}
-          SPEC_TAG: ${{ needs.resolve.outputs.spec_tag }}
-        run: |
-          tag="v$PACKAGE_VERSION"
-          output="$RUNNER_TEMP/sdk-release"
-          package="$output/artifacts/OpenPlexApi.$PACKAGE_VERSION.nupkg"
-          test -s "$output/Sdk/OpenPlexClient.cs"
-          test -s "$package"
-          rsync -r --delete "$output/Sdk/" Sdk/
-          git add -A -- Sdk
-          if git show-ref --verify --quiet "refs/tags/$tag"; then
-            # Never move a previously published tag or replace its package.
-            git diff --cached --exit-code "refs/tags/$tag" -- Sdk
-          else
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit --allow-empty -m "Release OpenPlexApi $PACKAGE_VERSION from spec $SPEC_TAG"
-            git tag "$tag"
-            git push --atomic origin "HEAD:refs/heads/$DEFAULT_BRANCH" "refs/tags/$tag"
-          fi
-          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$tag" "$package" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
-              --title "OpenPlexApi $PACKAGE_VERSION" \
-              --notes "Generated from [OpenPlex API Specification $SPEC_TAG](https://github.com/OpenPlexApi/OpenPlexApi.Specification/releases/tag/$SPEC_TAG)."
-          fi
-          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets |
-            jq -e --arg name "${package##*/}" '.isDraft == false and any(.assets[]; .name == $name and .size > 0)'
-
-  publish:
-    needs: [resolve, release]
-    if: github.ref_name == github.event.repository.default_branch && (inputs.publish || (github.event_name == 'repository_dispatch' && vars.PUBLISH_TO_NUGET == 'true'))
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
-        with:
-          dotnet-version: '10.0.x'
-      - name: Download the released package
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}
-        run: |
-          gh release download "v$PACKAGE_VERSION" --repo "$GITHUB_REPOSITORY" \
-            --pattern "OpenPlexApi.$PACKAGE_VERSION.nupkg" --dir artifacts
-      - name: Validate NuGet publishing identity
-        env:
-          NUGET_USER: ${{ vars.NUGET_USER }}
-        run: ': "${NUGET_USER:?Set the NUGET_USER Actions variable to the NuGet.org profile username}"'
-      - name: Sign in with NuGet Trusted Publishing
-        id: nuget-login
-        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
-        with:
-          user: ${{ vars.NUGET_USER }}
-      - name: Publish preview to NuGet.org
-        env:
-          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
-          PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}
-        run: |
-          dotnet nuget push "artifacts/OpenPlexApi.$PACKAGE_VERSION.nupkg" \
-            --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
