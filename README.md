@@ -1,7 +1,22 @@
 # OpenPlexApi C# SDK
-`OpenPlexApi` is the C# SDK for the [canonical combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). The checked-in `src/` snapshot is untouched Kiota output from [spec validation run 47580944628](https://github.com/OpenPlexApi/OpenPlexApi.Specification/actions/runs/47580944628), not a new SDK release.
 
-## Build locally
+[![NuGet](https://img.shields.io/nuget/vpre/OpenPlexApi?label=NuGet)](https://www.nuget.org/packages/OpenPlexApi)
+
+`OpenPlexApi` is a .NET 10 client library for Plex Media Server (PMS) and Plex-hosted services. [Microsoft Kiota](https://learn.microsoft.com/en-us/openapi/kiota/) generates the client from the [combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). One referenced OpenAPI bundle produces one generated SDK and one NuGet package; there are no separate PMS and Plex.tv packages.
+
+The [`src/`](src/) snapshot on `master` is untouched Kiota output from [spec validation run 47580944628](https://github.com/OpenPlexApi/OpenPlexApi.Specification/actions/runs/47580944628). The examples below use the native Kiota API, **not** the earlier `0.2.0-preview` pilot, which has a smaller and different API surface. Consult the [SDK Releases page](https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK/releases) for version-specific source.
+
+## Install or build
+
+The published pilot can be installed from NuGet:
+
+```sh
+dotnet add package OpenPlexApi --version 0.2.0-preview
+```
+
+To run the native client examples from `master`, clone this repository and reference the root `OpenPlexApi.CSharp.csproj` from your .NET 10 application instead of installing the pilot.
+
+### Build the checked-in source
 
 With the .NET 10 SDK, build and pack the checked-in source directly from the repository root:
 
@@ -9,7 +24,57 @@ With the .NET 10 SDK, build and pack the checked-in source directly from the rep
 dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts
 ```
 
-### Native Kiota validation
+## Example: PMS identity and Plex.tv resources
+
+`OpenPlexClient` exposes fluent request builders. The builder chain selects the route, `GetAsync` sends the HTTP request, and the request configuration supplies query parameters and headers. To inspect the method and URI without sending it, call the builder's `ToGetRequestInformation()` instead.
+
+Set `PMS_URL` to your authorized PMS HTTPS origin. Supply `PMS_TOKEN` and `PLEX_ACCOUNT_TOKEN` from your local secret store or environment. Use the server-specific token for a shared PMS and the account token for Plex.tv. Do not log resource response bodies: they can contain credentials and private connection details.
+
+```csharp
+using System;
+using System.Net.Http;
+using System.Threading;
+using Microsoft.Kiota.Abstractions.Authentication;
+using Microsoft.Kiota.Http.HttpClientLibrary;
+using OpenPlexApi;
+
+var pmsUrl = Required("PMS_URL").TrimEnd('/');
+var pmsToken = Required("PMS_TOKEN");
+var accountToken = Required("PLEX_ACCOUNT_TOKEN");
+const string clientId = "my-openplex-example"; // Use a stable ID for your application.
+
+using var pmsHttp = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+using var plexHttp = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
+using var pmsAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: pmsHttp)
+    { BaseUrl = pmsUrl };
+using var plexAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: plexHttp)
+    { BaseUrl = "https://plex.tv/api/v2" };
+var pms = new OpenPlexClient(pmsAdapter);
+var plex = new OpenPlexClient(plexAdapter);
+using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+
+var identity = await pms.Identity.GetAsync(request =>
+{
+    request.Headers.Add("X-Plex-Client-Identifier", clientId);
+    request.Headers.Add("X-Plex-Token", pmsToken);
+}, timeout.Token);
+Console.WriteLine($"PMS version: {identity?.MediaContainer?.Version}");
+
+var resources = await plex.Resources.GetAsync(request =>
+{
+    request.QueryParameters.IncludeHttps = "1";
+    request.Headers.Add("X-Plex-Client-Identifier", clientId);
+    request.Headers.Add("X-Plex-Token", accountToken);
+}, timeout.Token);
+Console.WriteLine($"Plex resources: {resources?.Count ?? 0}");
+
+static string Required(string name) => Environment.GetEnvironmentVariable(name)
+    ?? throw new InvalidOperationException($"Set {name} before running this example.");
+```
+
+The anonymous provider adds no credentials automatically; the example attaches the appropriate `X-Plex-Token` to each request. If your application uses its own authentication provider, enforce the destination before it attaches credentials, especially for raw request URLs. Setting `BaseUrl` is not an authentication boundary.
+
+## Regenerate and validate
 
 With the .NET 10 SDK, restore the pinned tool and generate from the referenced `plex-open-api.yaml` bundle into a disposable directory:
 
@@ -22,7 +87,7 @@ dotnet kiota generate --language csharp --exclude-backward-compatible \
   -m 'text/plain;q=0.9' -m 'application/x-www-form-urlencoded;q=0.2' -m 'multipart/form-data;q=0.1'
 ```
 
-### Configure destinations and credentials
+## Configure destinations and credentials
 
 Generate one `OpenPlexClient` type, then create a separate instance and request adapter for each effective base URL you need. Set the adapter's `BaseUrl` before constructing the client; do not use Kiota's generated default or mutate a shared adapter between calls. Every instance exposes every generated operation and will not select the correct server for you.
 
@@ -37,9 +102,15 @@ Generate one `OpenPlexClient` type, then create a separate instance and request 
 
 Use the operation's effective `servers` declaration, not its tag, to pick the adapter. Scope authentication to the exact intended origin, use separate PMS and Plex account credentials, and disable automatic redirects on authenticated transports. Do not share a default `X-Plex-Token` header across clients.
 
-Native Kiota sub-namespaces and request builders are expected. The stock SDK does not support XML decoding or WebSocket upgrades, even when it emits methods for those operations. HTTP event streams are separate from WebSockets.
+### Coverage and limitations
+
+- The native candidate matched all 407 HTTP methods and path templates in its input bundle. That is generation coverage, not live conformance. Representative loopback checks covered PMS and Plex.tv JSON decoding, separate destinations and test tokens, a legacy path with `/api` exactly once, and SSE event bytes.
+- Native sub-namespaces and request builders are expected. Successful responses and errors are handled according to the generated operation; some error responses do not have a generated typed model.
+- **XML decoding and WebSocket upgrades are not supported by the stock SDK.** An emitted method is not proof that its response format works. The specification still documents both. The PMS EventSource operation is a separate HTTP stream: it requests `text/event-stream` and returns a byte stream, not parsed events.
 
 ## Spec updates
+
+A spec release publishes the canonical bundle and checksum upstream; it does not automatically publish a corresponding SDK package.
 
 The workflow generates and packs the untouched SDK from a successful spec `master` validation run. To dry-run it, supply that run ID and leave **publish** off. You can also supply a published spec tag to test the preview package version; the tag must point to the exact commit validated by that run. The workflow uploads the generated C# and `.nupkg` as an Actions artifact without tagging or publishing.
 
