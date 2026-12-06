@@ -71,10 +71,10 @@ jobs:
     if: needs.resolve.outputs.package_version != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - name: Fetch the validated spec bundle
@@ -98,7 +98,7 @@ jobs:
         env:
           PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}
         run: dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$PACKAGE_VERSION"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7
         with:
           name: kiota-validation-${{ needs.resolve.outputs.package_version }}
           path: |
@@ -115,10 +115,10 @@ jobs:
     outputs:
       package_sha256: ${{ steps.release.outputs.package_sha256 }}
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+      - uses: actions/download-artifact@v8
         with:
           name: kiota-validation-${{ needs.resolve.outputs.package_version }}
           path: ${{ runner.temp }}/sdk-candidate
@@ -164,7 +164,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - name: Download and verify the GitHub release asset
@@ -176,7 +176,7 @@ jobs:
           package="OpenPlexApi.$PACKAGE_VERSION.nupkg"
           gh release download "v$PACKAGE_VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$package"
           printf '%s  %s\n' "$PACKAGE_SHA256" "$package" | sha256sum --check
-      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+      - uses: NuGet/login@v1
         id: nuget-login
         with:
           user: ${{ vars.NUGET_USER }}
