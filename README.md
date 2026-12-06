@@ -41,10 +41,8 @@ Native Kiota sub-namespaces and request builders are expected. The stock SDK doe
 
 ## Spec updates
 
-The workflow remains validation-only. No publication is enabled.
-
-For a source-only validation artifact, run the workflow with the ID of a successful spec `master` validation run. This builds untouched Kiota output without packing or publishing it. A successful build does not verify wire compatibility.
+The workflow generates and packs the untouched SDK from a successful spec `master` validation run. To dry-run it, supply that run ID and leave **publish** off. You can also supply a published spec tag to test the preview package version; the tag must point to the exact commit validated by that run. The workflow uploads the generated C# and `.nupkg` as an Actions artifact without tagging or publishing.
 
 Renovate is configured to propose stable updates to the pinned Kiota tool without automerging. Enable the [Renovate GitHub App](https://github.com/apps/renovate) for this repository if it is not already installed. A pull request that changes the pin runs the same native generation and build against the latest successful full-spec validation artifact from spec `master`. Review the generated output before merging; this check does not verify wire compatibility.
 
-When releases resume, commit the exact generated source, tag that commit, and attach its built package to the GitHub prerelease before publishing the same package to NuGet.
+Release only after verifying the candidate's request destinations, credential isolation, JSON decoding, and HTTP streaming. To publish, explicitly enable **publish** on the SDK default branch and supply the matching spec tag and validation run ID. The workflow commits the generated `src/`, tags the commit, attaches the package to the GitHub prerelease, and verifies that the asset is byte-identical to the build before publishing it through NuGet Trusted Publishing (`NUGET_USER`). It refuses to overwrite an existing tag or package. Compilation and packaging do not verify wire compatibility.
