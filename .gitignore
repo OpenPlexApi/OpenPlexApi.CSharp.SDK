@@ -1,6 +1,5 @@
 bin/
 obj/
-.kiota/
 artifacts/
 .idea
 Generated

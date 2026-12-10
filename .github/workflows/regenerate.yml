@@ -1,9 +1,11 @@
-name: Validate and release native Kiota SDK
+name: Validate and release OpenAPI Generator SDK
 
 on:
   pull_request:
     paths:
-      - '.config/dotnet-tools.json'
+      - 'templates/**'
+      - 'scripts/**'
+      - 'OpenPlexApi.CSharp.csproj'
       - '.github/workflows/regenerate.yml'
   workflow_dispatch:
     inputs:
@@ -77,6 +79,10 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Fetch the validated spec bundle
         env:
           GH_TOKEN: ${{ github.token }}
@@ -84,23 +90,15 @@ jobs:
         run: |
           gh run download "$VALIDATION_RUN" --repo OpenPlexApi/OpenPlexApi.Specification \
             --name plex-openapi --dir obj/bundle
-      - run: dotnet tool restore
-      - name: Generate unmodified Kiota validation output
-        env:
-          KIOTA_OFFLINE_ENABLED: 'true'
-          KIOTA_CLI_TELEMETRY_OPTOUT: 'true'
-        run: >-
-          dotnet kiota generate --language csharp --exclude-backward-compatible --clean-output
-          --openapi obj/bundle/plex-open-api.yaml --class-name OpenPlexClient --namespace-name OpenPlexApi --output src
-          -m application/json -m application/xml -m text/xml -m text/event-stream
-          -m 'text/plain;q=0.9' -m 'application/x-www-form-urlencoded;q=0.2' -m 'multipart/form-data;q=0.1'
+      - name: Generate OpenAPI Generator SDK output
+        run: bash scripts/generate.sh obj/bundle/plex-open-api.yaml src
       - name: Pack the generated SDK
         env:
           PACKAGE_VERSION: ${{ needs.resolve.outputs.package_version }}
         run: dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$PACKAGE_VERSION"
       - uses: actions/upload-artifact@v7
         with:
-          name: kiota-validation-${{ needs.resolve.outputs.package_version }}
+          name: sdk-validation-${{ needs.resolve.outputs.package_version }}
           path: |
             src/**/*.cs
             artifacts/*.nupkg
@@ -120,7 +118,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@v8
         with:
-          name: kiota-validation-${{ needs.resolve.outputs.package_version }}
+          name: sdk-validation-${{ needs.resolve.outputs.package_version }}
           path: ${{ runner.temp }}/sdk-candidate
       - name: Verify and publish the source and package
         id: release
@@ -134,7 +132,7 @@ jobs:
           tag="v$PACKAGE_VERSION"
           candidate="$RUNNER_TEMP/sdk-candidate"
           package="OpenPlexApi.$PACKAGE_VERSION.nupkg"
-          test -s "$candidate/src/OpenPlexClient.cs"
+          test -s "$candidate/src/Client/HostConfiguration.cs"
           test -s "$candidate/artifacts/$package"
           rsync -r --delete "$candidate/src/" src/
           git add -A -- src
@@ -149,7 +147,7 @@ jobs:
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" "$candidate/artifacts/$package" --verify-tag --prerelease \
               --repo "$GITHUB_REPOSITORY" --title "OpenPlexApi $PACKAGE_VERSION" \
-              --notes "Generated from OpenPlex API Specification $SPEC_TAG ($SPEC_SHA). XML decoding and WebSocket upgrades are not supported. Configure separate adapters for each effective base URL."
+              --notes "Generated from OpenPlex API Specification $SPEC_TAG ($SPEC_SHA) using OpenAPI Generator 7.28.0 (csharp generichost). XML decoding and WebSocket upgrades are not supported. Create separate PlexClient instances for each effective base URL."
           fi
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft | grep -Fx false
           gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$package" --dir "$RUNNER_TEMP/sdk-release"

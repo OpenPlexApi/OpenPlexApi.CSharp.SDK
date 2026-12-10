@@ -1,15 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "enabledManagers": ["nuget"],
-  "includePaths": [".config/dotnet-tools.json"],
+  "includePaths": ["OpenPlexApi.CSharp.csproj"],
   "packageRules": [
     {
       "matchPackageNames": ["*"],
-      "enabled": false
-    },
-    {
-      "matchPackageNames": ["microsoft.openapi.kiota"],
-      "enabled": true,
       "ignoreUnstable": true,
       "automerge": false
     }

@@ -2,18 +2,22 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <RootNamespace>OpenPlexApi</RootNamespace>
     <PackageId>OpenPlexApi</PackageId>
     <Version>0.1.0-preview.1</Version>
     <Description>Client for the Plex Media Server and Plex APIs.</Description>
-    <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK</RepositoryUrl>
+    <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <NoWarn>$(NoWarn);CS0612</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.1" />
+    <PackageReference Include="Microsoft.Net.Http.Headers" Version="10.0.1" />
     <None Update="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
-    <Error Condition="!Exists('src/OpenPlexClient.cs')" Text="Generate the SDK with the pinned Kiota tool; see README.md." />
+    <Error Condition="!Exists('src/Client/HostConfiguration.cs')" Text="Generate the SDK with scripts/generate.sh; see README.md." />
   </Target>
 </Project>
