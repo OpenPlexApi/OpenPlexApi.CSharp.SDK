@@ -20,10 +20,10 @@ using var accountHttp = new HttpClient(new RecordingHandler(accountRequests))
 using var account = new PlexClient(accountHttp, "account-secret", "behavior-test");
 using var pms = new PlexClient(pmsHttp, "pms-secret", "behavior-test");
 var identity = await pms.General.GetIdentityAsync();
-var accountIdentity = await account.General.GetIdentityAsync();
+var resources = await account.PlexTvV2Plex.GetServerResourcesAsync(new Option<int>(1), new Option<int>(1), new Option<int>(1));
 if (identity.StatusCode != HttpStatusCode.OK || identity.Deserialize()?.MediaContainer?.VarVersion != "1.2.3" ||
-    accountIdentity.StatusCode != HttpStatusCode.OK)
-    throw new InvalidOperationException("Identity fixture response did not decode for both clients.");
+    resources.StatusCode != HttpStatusCode.OK || resources.Deserialize()?.Count != 0)
+    throw new InvalidOperationException("Identity or cloud resources fixture response did not decode.");
 
 var pmsRequest = requests.Single();
 if (pmsRequest.RequestUri?.AbsoluteUri != "https://pms.example.test/identity" ||
@@ -31,7 +31,7 @@ if (pmsRequest.RequestUri?.AbsoluteUri != "https://pms.example.test/identity" ||
     throw new InvalidOperationException("PMS destination or token was not applied correctly.");
 
 var accountRequest = accountRequests.Single();
-if (accountRequest.RequestUri?.AbsoluteUri != "https://plex.tv/api/v2/identity" ||
+if (accountRequest.RequestUri?.AbsoluteUri != "https://plex.tv/api/v2/resources?includeHttps=1&includeRelay=1&includeIPv6=1" ||
     accountRequest.Headers.GetValues("X-Plex-Token").Single() != "account-secret")
     throw new InvalidOperationException("Account destination or token was not applied correctly.");
 if (requests.Any(request => request.Headers.Contains("X-Plex-Token") && request.Headers.GetValues("X-Plex-Token").Single() == "account-secret"))
@@ -47,7 +47,9 @@ sealed class RecordingHandler(List<HttpRequestMessage> requests) : HttpMessageHa
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
             RequestMessage = request,
-            Content = new StringContent("{\"MediaContainer\":{\"claimed\":true,\"machineIdentifier\":\"fixture\",\"size\":0,\"version\":\"1.2.3\"}}"),
+            Content = new StringContent(request.RequestUri?.AbsolutePath == "/api/v2/resources"
+                ? "[]"
+                : "{\"MediaContainer\":{\"claimed\":true,\"machineIdentifier\":\"fixture\",\"size\":0,\"version\":\"1.2.3\"}}", System.Text.Encoding.UTF8, "application/json"),
         });
     }
 }
