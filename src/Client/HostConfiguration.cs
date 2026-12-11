@@ -851,6 +851,7 @@ namespace OpenPlexApi.Client
         public static JsonSerializerOptions CreateDefaultJsonSerializerOptions()
         {
             JsonSerializerOptions options = new JsonSerializerOptions();
+            options.NumberHandling = JsonNumberHandling.AllowReadingFromString;
             options.Converters.Add(new JsonStringEnumConverter());
             options.Converters.Add(new AccountListSubscriptionStatusJsonConverter());
             options.Converters.Add(new AccountListSubscriptionStatusNullableJsonConverter());

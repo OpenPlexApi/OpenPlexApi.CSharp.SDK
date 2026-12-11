@@ -37,7 +37,14 @@ if (accountRequest.RequestUri?.AbsoluteUri != "https://plex.tv/api/v2/resources?
 if (requests.Any(request => request.Headers.Contains("X-Plex-Token") && request.Headers.GetValues("X-Plex-Token").Single() == "account-secret"))
     throw new InvalidOperationException("Account credentials leaked to the PMS client.");
 
-Console.WriteLine("Behavior harness passed: local fixtures decoded on PMS and cloud clients with isolated destinations and credentials.");
+var listingResponse = await pms.Content.ListContentAsync(1);
+var streams = listingResponse.Deserialize()?.MediaContainer?.Metadata?.Single().Media?.Single().Part?.Single().Stream
+    ?? throw new InvalidOperationException("Listing stream fixture did not decode.");
+decimal?[] expectedScores = [95.5m, 9511m, 14719m, 5654m, 1743m, 22459m, 6957m, 54567m];
+if (!streams.Select(stream => stream.Score).SequenceEqual(expectedScores))
+    throw new InvalidOperationException("Numeric and quoted subtitle scores were not preserved.");
+
+Console.WriteLine("Behavior harness passed: isolated PMS/cloud destinations and credentials, plus listing decoding with numeric and quoted subtitle scores.");
 
 sealed class RecordingHandler(List<HttpRequestMessage> requests) : HttpMessageHandler
 {
@@ -49,7 +56,11 @@ sealed class RecordingHandler(List<HttpRequestMessage> requests) : HttpMessageHa
             RequestMessage = request,
             Content = new StringContent(request.RequestUri?.AbsolutePath == "/api/v2/resources"
                 ? "[]"
-                : "{\"MediaContainer\":{\"claimed\":true,\"machineIdentifier\":\"fixture\",\"size\":0,\"version\":\"1.2.3\"}}", System.Text.Encoding.UTF8, "application/json"),
+                : request.RequestUri?.AbsolutePath == "/library/sections/1/all"
+                    ? """
+                      {"MediaContainer":{"size":1,"Metadata":[{"ratingKey":"100","Media":[{"id":1,"Part":[{"id":2,"Stream":[{"id":3,"streamType":3,"score":95.5},{"id":4,"streamType":3,"score":"9511"},{"id":5,"streamType":3,"score":"14719"},{"id":6,"streamType":3,"score":"5654"},{"id":7,"streamType":3,"score":"1743"},{"id":8,"streamType":3,"score":"22459"},{"id":9,"streamType":3,"score":"6957"},{"id":10,"streamType":3,"score":"54567"}]}]}]}]}}
+                      """
+                    : "{\"MediaContainer\":{\"claimed\":true,\"machineIdentifier\":\"fixture\",\"size\":0,\"version\":\"1.2.3\"}}", System.Text.Encoding.UTF8, "application/json"),
         });
     }
 }

@@ -177,10 +177,10 @@ jobs:
           manifest="$RUNNER_TEMP/candidate/generation-manifest.json"
           spec_tag=$(jq -r .spec.tag "$manifest")
           sdk_sha=$(jq -r .sdk.inputCommit "$manifest")
-          printf '{"spec_tag":"%s","sdk_version":"%s","state":"published","sdk_sha":"%s"}\n' "$spec_tag" "$SDK_VERSION" "$sdk_sha" > result.json
+          printf '{"spec_tag":"%s","sdk_version":"%s","state":"published","sdk_sha":"%s","run_attempt":"%s"}\n' "$spec_tag" "$SDK_VERSION" "$sdk_sha" "${{ inputs.candidate_attempt }}" > result.json
       - uses: actions/upload-artifact@v7
         with:
-          name: sdk-result
+          name: sdk-result-${{ github.run_attempt }}
           path: result.json
           if-no-files-found: error
           retention-days: 90

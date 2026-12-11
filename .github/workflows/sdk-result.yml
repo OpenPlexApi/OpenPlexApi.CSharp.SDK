@@ -18,10 +18,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
         run: |
           set -euo pipefail
           test -n "$GH_TOKEN"
           gh api "repos/OpenPlexApi/OpenPlexApi.Specification/dispatches" \
             -f event_type=sdk-result \
             -f "client_payload[run_id]=$RUN_ID" \
+            -f "client_payload[run_attempt]=$RUN_ATTEMPT" \
             -f "client_payload[sdk_repository]=$GITHUB_REPOSITORY"
