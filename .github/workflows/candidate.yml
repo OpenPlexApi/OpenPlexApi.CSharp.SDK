@@ -170,6 +170,7 @@ jobs:
           elif grep -Eq '^feat(\([^)]*\))?:' obj/commits.txt; then commit_bump='minor'
           elif grep -Eq '^fix(\([^)]*\))?:' obj/commits.txt; then commit_bump='patch'; fi
           jq -n --arg baseline "$BASELINE_VERSION" --arg spec "$spec_sha" --arg config "$config_sha" --arg source "$source_sha" --arg api "$api_result" --arg specBump "$spec_bump" --arg commitBump "$commit_bump" '{baselineVersion:$baseline,reviewed:false,specSha256:$spec,configurationSha256:$config,sourceTreeSha256:$source,apiResult:$api,specBump:$specBump,commitBump:$commitBump}' > obj/version-impact.json
+          cat obj/version-impact.json
           state='review-required'
           if [[ -f version-impact.json ]]; then
             bash scripts/version-gate.sh version-impact.json "$BASELINE_VERSION" "$SDK_VERSION" "$api_result" "$spec_sha" "$config_sha" "$source_sha" "$spec_bump" "$commit_bump" > obj/version-decision.txt
