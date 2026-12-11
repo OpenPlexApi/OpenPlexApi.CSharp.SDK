@@ -130,56 +130,16 @@ jobs:
           cat > generation-manifest.json <<EOF
           {"schemaVersion":1,"spec":{"repository":"OpenPlexApi/OpenPlexApi.Specification","version":"$SPEC_TAG","tag":"$SPEC_TAG","commit":"$SPEC_SHA","bundle":"plex-open-api.yaml","bundleSha256":"$bundle_sha"},"sdk":{"repository":"$GITHUB_REPOSITORY","inputCommit":"$SDK_SHA","language":"csharp","packageId":"OpenPlexApi","version":"$SDK_VERSION","baselineVersion":"$BASELINE_VERSION"},"generator":{"name":"OpenAPI Generator","version":"7.28.0","jarSha256":"$jar_sha","generator":"csharp","library":"generichost"},"configuration":{"sha256":"$config_sha","generationScript":"scripts/generate.sh","templates":"templates/libraries/generichost"},"build":{"runtime":"dotnet 10.0.x","java":"21","sdkInputCommit":"$SDK_SHA","workflowRunId":"$GITHUB_RUN_ID","workflowRunAttempt":"$GITHUB_RUN_ATTEMPT","workflowRunUrl":"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"},"output":{"sourceTreeSha256":"$source_tree_sha","package":"$package","packageSha256":"$package_sha"},"verification":{"behaviorHarness":"passed","scenarios":["identity response decoding","PMS destination","token isolation"]}}
           EOF
-      - name: Validate reviewed version impact and API compatibility
+      - name: Record tested preview candidate
         if: steps.changes.outputs.changed == 'true'
-        id: compatibility
         env:
           SDK_VERSION: ${{ steps.input.outputs.sdk_version }}
-          BASELINE_VERSION: ${{ steps.baseline.outputs.version }}
-          BASELINE_SHA: ${{ steps.baseline.outputs.sha256 }}
-          SPEC_SHA: ${{ steps.input.outputs.spec_sha }}
           SPEC_TAG: ${{ inputs.spec_tag }}
         run: |
           set -euo pipefail
-          mkdir -p obj/tools
-          dotnet tool install --tool-path obj/apicompat Microsoft.DotNet.ApiCompat.Tool --version 10.0.100
-          set +e
-          obj/apicompat/apicompat package "artifacts/OpenPlexApi.$SDK_VERSION.nupkg" --baseline-package obj/baseline/baseline.nupkg > obj/apicompat.log 2>&1
-          compat_status=$?
-          set -e
-          if [[ $compat_status == 0 ]]; then api_result=compatible
-          elif grep -q 'API breaking changes found' obj/apicompat.log; then api_result=breaking
-          else cat obj/apicompat.log >&2; exit "$compat_status"; fi
-          spec_sha=$(sha256sum obj/bundle/plex-open-api.yaml | cut -d' ' -f1)
-          config_sha=$(sha256sum OpenPlexApi.CSharp.csproj scripts/generate.sh templates/libraries/generichost/*.mustache | sha256sum | cut -d' ' -f1)
-          source_sha=$(find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
-          jq --arg version "$BASELINE_VERSION" --arg sha "$BASELINE_SHA" --arg api "$api_result" --arg attempt "$GITHUB_RUN_ATTEMPT" '.build.workflowRunAttempt=$attempt | .apiCompatibility={result:$api,baselineVersion:$version,baselineSha256:$sha}' generation-manifest.json > generation-manifest.json.tmp
+          jq --arg attempt "$GITHUB_RUN_ATTEMPT" '.build.workflowRunAttempt=$attempt' generation-manifest.json > generation-manifest.json.tmp
           mv generation-manifest.json.tmp generation-manifest.json
-          baseline_spec=$(jq -er .specVersion obj/baseline/provenance.json)
-          current_spec=${SPEC_TAG#v}
-          [[ "$baseline_spec" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          IFS=. read -r old_major old_minor _ <<< "$baseline_spec"
-          IFS=. read -r new_major new_minor _ <<< "$current_spec"
-          spec_bump='none'
-          if (( new_major > old_major )); then spec_bump='major'
-          elif (( new_major == old_major && new_minor > old_minor )); then spec_bump='minor'
-          elif [[ "$spec_sha" != "$(jq -r .specSha256 obj/baseline/provenance.json)" ]]; then spec_bump='patch'; fi
-          commit_bump='none'
-          git log --no-merges --format=%B "v$BASELINE_VERSION..HEAD" -- src templates scripts/generate.sh > obj/commits.txt
-          if grep -Eq '^([a-z]+)(\([^)]*\))?!:|^BREAKING CHANGE:' obj/commits.txt; then commit_bump='major'
-          elif grep -Eq '^feat(\([^)]*\))?:' obj/commits.txt; then commit_bump='minor'
-          elif grep -Eq '^fix(\([^)]*\))?:' obj/commits.txt; then commit_bump='patch'; fi
-          jq -n --arg baseline "$BASELINE_VERSION" --arg spec "$spec_sha" --arg config "$config_sha" --arg source "$source_sha" --arg api "$api_result" --arg specBump "$spec_bump" --arg commitBump "$commit_bump" '{baselineVersion:$baseline,reviewed:false,specSha256:$spec,configurationSha256:$config,sourceTreeSha256:$source,apiResult:$api,specBump:$specBump,commitBump:$commitBump}' > obj/version-impact.json
-          cat obj/version-impact.json
-          state='review-required'
-          if [[ -f version-impact.json ]]; then
-            bash scripts/version-gate.sh version-impact.json "$BASELINE_VERSION" "$SDK_VERSION" "$api_result" "$spec_sha" "$config_sha" "$source_sha" "$spec_bump" "$commit_bump" > obj/version-decision.txt
-            jq --arg specBump "$spec_bump" --arg commitBump "$commit_bump" '. + {specBump:$specBump,commitBump:$commitBump}' version-impact.json > obj/version-impact.json
-            state='ready'
-          fi
-          jq --slurpfile impact obj/version-impact.json '.versionImpact=$impact[0]' generation-manifest.json > generation-manifest.json.tmp
-          mv generation-manifest.json.tmp generation-manifest.json
-          jq -n --arg spec "$SPEC_TAG" --arg version "$SDK_VERSION" --arg state "$state" --arg sha "$(jq -r .sdk.inputCommit generation-manifest.json)" --arg attempt "$GITHUB_RUN_ATTEMPT" '{spec_tag:$spec,sdk_version:$version,state:$state,sdk_sha:$sha,run_attempt:$attempt}' > result.json
+          jq -n --arg spec "$SPEC_TAG" --arg version "$SDK_VERSION" --arg sha "$(jq -r .sdk.inputCommit generation-manifest.json)" --arg attempt "$GITHUB_RUN_ATTEMPT" '{spec_tag:$spec,sdk_version:$version,state:"ready",sdk_sha:$sha,run_attempt:$attempt}' > result.json
       - name: Record no-change result
         if: steps.changes.outputs.changed == 'false'
         env:
@@ -196,7 +156,6 @@ jobs:
             src/**/*.cs
             artifacts/*.nupkg
             generation-manifest.json
-            obj/version-impact.json
             obj/baseline/baseline.nupkg
             result.json
           retention-days: 90

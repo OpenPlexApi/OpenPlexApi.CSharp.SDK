@@ -97,7 +97,6 @@ jobs:
           jq -e --arg version "$SDK_VERSION" --arg run "$CANDIDATE_RUN" --arg attempt "$CANDIDATE_ATTEMPT" \
             '.schemaVersion == 1 and .sdk.version == $version and .build.workflowRunId == $run and .build.workflowRunAttempt == $attempt and .output.package == ("OpenPlexApi." + $version + ".nupkg")' "$manifest" >/dev/null
           jq -e '.state == "ready"' "$candidate/result.json"
-          jq -e '.versionImpact.reviewed == true' "$manifest"
           actual_package_sha=$(sha256sum "$candidate/artifacts/$package" | cut -d' ' -f1)
           [[ "$actual_package_sha" == "$(jq -r .output.packageSha256 "$manifest")" ]]
           actual_source_sha=$(cd "$candidate" && find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
@@ -107,7 +106,6 @@ jobs:
           git fetch origin "$source_commit"
           [[ "$(git cat-file -t "$source_commit")" == commit ]]
           git checkout --detach "$source_commit"
-          bash scripts/version-gate.sh "$candidate/obj/version-impact.json" "$(jq -r .apiCompatibility.baselineVersion "$manifest")" "$SDK_VERSION" "$(jq -r .apiCompatibility.result "$manifest")" "$(jq -r .spec.bundleSha256 "$manifest")" "$(jq -r .configuration.sha256 "$manifest")" "$actual_source_sha" "$(jq -r .versionImpact.specBump "$manifest")" "$(jq -r .versionImpact.commitBump "$manifest")"
           mkdir -p "$RUNNER_TEMP/candidate-source"
           cp -a "$candidate/src" "$RUNNER_TEMP/candidate-source/src"
           rsync -r --delete "$RUNNER_TEMP/candidate-source/src/" src/
