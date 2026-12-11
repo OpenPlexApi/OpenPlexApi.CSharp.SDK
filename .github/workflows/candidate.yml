@@ -73,25 +73,15 @@ jobs:
           gh release download "$SPEC_TAG" --repo "$repo" --pattern plex-open-api.yaml --dir obj/bundle
           gh release download "$SPEC_TAG" --repo "$repo" --pattern plex-open-api.yaml.sha256 --dir obj/bundle
           (cd obj/bundle && sha256sum --check plex-open-api.yaml.sha256)
-      - name: Snapshot source before generation
-        run: |
-          set -euo pipefail
-          mkdir -p obj/source-before
-          git archive HEAD src | tar -x -C obj/source-before
       - name: Generate with pinned OpenAPI Generator
         run: bash scripts/generate.sh obj/bundle/plex-open-api.yaml src
       - name: Detect SDK changes requiring a candidate
         id: changes
         run: |
           set -euo pipefail
-          before_sha=$(cd obj/source-before/src && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
-          generated_sha=$(cd src && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
-          generated_changed=false
-          [[ "$generated_sha" == "$before_sha" ]] || generated_changed=true
-          release_tag=$(git describe --tags --match 'v[0-9]*' --abbrev=0 2>/dev/null || true)
-          nonversion_changed=true
-          if [[ -n "$release_tag" ]] && git diff --quiet "$release_tag" HEAD -- . ':!VERSION' ':!CHANGELOG.md' ':!.release-please-manifest.json'; then nonversion_changed=false; fi
-          if [[ "$generated_changed" == false && "$nonversion_changed" == false ]]; then echo 'changed=false' >> "$GITHUB_OUTPUT"; else echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+          baseline_tag=$(git describe --tags --match 'v[0-9]*' --abbrev=0 2>/dev/null || true)
+          if [[ -z "$baseline_tag" ]]; then echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else bash scripts/detect-changes.sh "$baseline_tag" >> "$GITHUB_OUTPUT"; fi
       - name: Fetch released package baseline
         id: baseline
         if: steps.changes.outputs.changed == 'true'
