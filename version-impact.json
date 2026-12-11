@@ -1,0 +1,10 @@
+{
+  "baselineVersion": "0.3.0-preview",
+  "reviewed": true,
+  "requiredBump": "patch",
+  "specSha256": "f8a9ba13107fb6b82b21058696e209d8f9b527c1f87f86b22fd92a388658f421",
+  "configurationSha256": "1ba5858843605c60e1e3ada348f7a9f264fd2b0138205384e9add795c428bb60",
+  "sourceTreeSha256": "1a2d4add1124a22b1f61dab98fc1e7a348b1147b7801de6bc0d182ece2a1dfe6",
+  "apiResult": "compatible",
+  "review": "Candidate 48813525637/1 passed the .NET 10 HTTP listing harness with all seven quoted scores and numeric scores. Native ApiCompat against registry 0.3.0-preview found no breaking changes. Score and ScoreOption retain nullable decimal types. No dependency or minimum-runtime changes. Source digest covers exactly the uploaded CSharp files. User explicitly requested patch 0.3.1-preview."
+}
