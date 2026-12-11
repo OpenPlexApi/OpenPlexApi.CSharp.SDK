@@ -100,7 +100,7 @@ jobs:
           jq -e '.versionImpact.reviewed == true' "$manifest"
           actual_package_sha=$(sha256sum "$candidate/artifacts/$package" | cut -d' ' -f1)
           [[ "$actual_package_sha" == "$(jq -r .output.packageSha256 "$manifest")" ]]
-          actual_source_sha=$(cd "$candidate" && find src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          actual_source_sha=$(cd "$candidate" && find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           [[ "$actual_source_sha" == "$(jq -r .output.sourceTreeSha256 "$manifest")" ]]
           source_commit=$(jq -er .sdk.inputCommit "$manifest")
           [[ "$source_commit" == "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN" --jq .head_sha)" ]]

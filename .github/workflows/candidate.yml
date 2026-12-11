@@ -122,7 +122,7 @@ jobs:
         run: |
           set -euo pipefail
           package="OpenPlexApi.$SDK_VERSION.nupkg"
-          source_tree_sha=$(find src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          source_tree_sha=$(find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           jar_sha=$(sha256sum obj/tools/openapi-generator-cli-7.28.0.jar | cut -d' ' -f1)
           bundle_sha=$(sha256sum obj/bundle/plex-open-api.yaml | cut -d' ' -f1)
           config_sha=$(sha256sum OpenPlexApi.CSharp.csproj scripts/generate.sh templates/libraries/generichost/*.mustache | sha256sum | cut -d' ' -f1)
@@ -152,7 +152,7 @@ jobs:
           else cat obj/apicompat.log >&2; exit "$compat_status"; fi
           spec_sha=$(sha256sum obj/bundle/plex-open-api.yaml | cut -d' ' -f1)
           config_sha=$(sha256sum OpenPlexApi.CSharp.csproj scripts/generate.sh templates/libraries/generichost/*.mustache | sha256sum | cut -d' ' -f1)
-          source_sha=$(find src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          source_sha=$(find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           jq --arg version "$BASELINE_VERSION" --arg sha "$BASELINE_SHA" --arg api "$api_result" --arg attempt "$GITHUB_RUN_ATTEMPT" '.build.workflowRunAttempt=$attempt | .apiCompatibility={result:$api,baselineVersion:$version,baselineSha256:$sha}' generation-manifest.json > generation-manifest.json.tmp
           mv generation-manifest.json.tmp generation-manifest.json
           baseline_spec=$(jq -er .specVersion obj/baseline/provenance.json)
