@@ -165,7 +165,7 @@ jobs:
           elif (( new_major == old_major && new_minor > old_minor )); then spec_bump='minor'
           elif [[ "$spec_sha" != "$(jq -r .specSha256 obj/baseline/provenance.json)" ]]; then spec_bump='patch'; fi
           commit_bump='none'
-          git log --format=%B "v$BASELINE_VERSION..HEAD" -- src templates scripts/generate.sh OpenPlexApi.CSharp.csproj > obj/commits.txt
+          git log --no-merges --format=%B "v$BASELINE_VERSION..HEAD" -- src templates scripts/generate.sh > obj/commits.txt
           if grep -Eq '^([a-z]+)(\([^)]*\))?!:|^BREAKING CHANGE:' obj/commits.txt; then commit_bump='major'
           elif grep -Eq '^feat(\([^)]*\))?:' obj/commits.txt; then commit_bump='minor'
           elif grep -Eq '^fix(\([^)]*\))?:' obj/commits.txt; then commit_bump='patch'; fi
