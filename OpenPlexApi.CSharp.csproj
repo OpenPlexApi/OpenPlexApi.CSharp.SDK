@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <RootNamespace>OpenPlexApi</RootNamespace>
     <PackageId>OpenPlexApi</PackageId>
-    <Version>0.1.0-preview.1</Version>
+    <Version Condition="'$(PackageVersion)' == ''">$([System.IO.File]::ReadAllText('VERSION').Trim())</Version> <!-- x-release-please-version -->
     <Description>Client for the Plex Media Server and Plex APIs.</Description>
     <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -16,6 +16,9 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.1" />
     <PackageReference Include="Microsoft.Net.Http.Headers" Version="10.0.1" />
     <None Update="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
   </ItemGroup>
   <Target Name="RequireGeneratedClients" BeforeTargets="CoreCompile">
     <Error Condition="!Exists('src/Client/HostConfiguration.cs')" Text="Generate the SDK with scripts/generate.sh; see README.md." />

@@ -94,7 +94,7 @@ namespace OpenPlexApi.Model
         /// <param name="refFrames">Number of reference frames.</param>
         /// <param name="samplingRate">Sampling rate for the audio stream.</param>
         /// <param name="scanType">scanType</param>
-        /// <param name="score">Subtitle match confidence score (0-100).</param>
+        /// <param name="score">score</param>
         /// <param name="selected">Indicates if this stream is selected (applicable for audio streams).</param>
         /// <param name="sourceKey">Source identifier for the subtitle.</param>
         /// <param name="startRamp">Loudness ramp start type.</param>
@@ -1075,10 +1075,8 @@ namespace OpenPlexApi.Model
         public Option<decimal?> ScoreOption { get; private set; }
 
         /// <summary>
-        /// Subtitle match confidence score (0-100).
+        /// Gets or Sets Score
         /// </summary>
-        /// <value>Subtitle match confidence score (0-100).</value>
-        /* <example>95.5</example> */
         [JsonPropertyName("score")]
         public decimal? Score { get { return this.ScoreOption.Value; } set { this.ScoreOption = new(value); } }
 
@@ -1620,7 +1618,7 @@ namespace OpenPlexApi.Model
                             scanType = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "score":
-                            score = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            score = new Option<decimal?>(JsonSerializer.Deserialize<decimal>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "selected":
                             selected = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -2302,8 +2300,10 @@ namespace OpenPlexApi.Model
                 writer.WriteString("scanType", streamFields.ScanType);
 
             if (streamFields.ScoreOption.IsSet)
-                writer.WriteNumber("score", streamFields.ScoreOption.Value!.Value);
-
+            {
+                writer.WritePropertyName("score");
+                JsonSerializer.Serialize(writer, streamFields.Score, jsonSerializerOptions);
+            }
             if (streamFields.SelectedOption.IsSet)
                 writer.WriteBoolean("selected", streamFields.SelectedOption.Value!.Value);
 

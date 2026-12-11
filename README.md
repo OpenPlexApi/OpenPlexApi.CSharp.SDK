@@ -100,8 +100,20 @@ Scope authentication to the exact intended origin, use separate PMS and Plex acc
 
 - **XML decoding and WebSocket upgrades are not supported by the stock SDK.** The specification still documents both.
 
+Subtitle stream scores retain the existing nullable decimal API. Generation maps the wire number/string union to decimal, and serializer options accept quoted numeric values. The library-listing acceptance fixture covers both encodings, including scores above 100; no score scale is assumed.
+
 ## Spec updates and releases
 
-`.github/workflows/regenerate.yml` downloads the validated `plex-open-api.yaml` bundle from a successful `OpenPlexApi/OpenPlexApi.Specification` `validate.yml` run, runs `scripts/generate.sh`, and packs `OpenPlexApi.CSharp.csproj`.
+`.github/workflows/candidate.yml` creates a candidate from an immutable published spec tag, verifies its checksum, generates the SDK, and compares source trees consistently by relative path. No generated differences and no release-relevant SDK changes produce `no-change` (no package); otherwise the workflow runs the local HTTP harness, packs the package, and validates its public API against the latest published NuGet baseline with Microsoft's `Microsoft.DotNet.ApiCompat.Tool`.
 
-To publish a release, trigger `workflow_dispatch` on `master` with `publish: true` and the matching `validation_run` and `spec_tag`. The workflow commits the generated `src/`, creates tag `v<version>`, attaches the `.nupkg` to the GitHub prerelease, verifies the SHA-256 checksum, and publishes to NuGet via Trusted Publishing (`NUGET_USER`).
+Every SDK release requires a reviewed `version-impact.json` bound to the exact baseline SDK version, spec-bundle SHA-256, generator/configuration SHA-256, and generated source-tree SHA-256. A first candidate without that file produces a `review-required` artifact with the actual hashes; it cannot publish. Review the API/configuration/dependency/runtime changes, set `reviewed: true` and `requiredBump` (`patch`, `minor`, or `major`), commit the evidence, and prepare a new candidate. The workflow takes the largest of that reviewed impact, the change from the previous package's implemented spec version/checksum, Conventional Commits, and native ApiCompat breaks. API additions require at least `minor` in the review; an ApiCompat break forces `major`, including pre-1.0. ApiCompat infrastructure errors fail closed. No version-impact file can lower the independently detected minimum. `release-baseline.json` records verified legacy release provenance for the package predating generation manifests.
+
+Merging a release proposal does not publish. A maintainer manually starts `.github/workflows/release.yml` on the default branch with the exact ready `candidate_run`, `candidate_attempt`, and package `sdk_version`. The workflow accepts only the corresponding successful candidate attempt, requires its exact non-expired artifact, binds its manifest source commit to the run's source SHA, and verifies package and source digests before using those exact files. It tags/releases/publishes the tested package without regeneration.
+
+### Activation prerequisites
+
+- Confirm the repository default branch is `master`, and protect its candidate/publish workflows. Candidate runs require public read access to the OpenPlexApi specification release and bundle checksum asset `plex-open-api.yaml.sha256`.
+- Configure the NuGet Trusted Publisher for this repository/workflow and set repository variable `NUGET_USER` to the NuGet account identity. Without that identity or an OIDC trust relationship, NuGet publication will fail; no credentials are stored in the repository.
+- Enable the release-please workflow's GitHub token permissions (`contents: write`, `pull-requests: write`) and allow its release proposal PRs. Publishing requires `contents: write` and NuGet OIDC login.
+- Set repository secret `RELEASE_TOKEN` to a fine-grained personal access token with `Contents: read and write` permission restricted to `OpenPlexApi/OpenPlexApi.Specification`; it is used only to send completion `repository_dispatch` events. No GitHub App credentials are used.
+- Candidate artifacts are retained by GitHub Actions for 90 days. Start publication before expiry. The candidate must complete successfully and include the manifest; publication is bound to the exact workflow run ID and SDK version.

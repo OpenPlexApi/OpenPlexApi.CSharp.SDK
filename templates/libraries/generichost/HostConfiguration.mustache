@@ -163,6 +163,7 @@ namespace {{packageName}}.{{clientPackage}}
         public static JsonSerializerOptions CreateDefaultJsonSerializerOptions()
         {
             JsonSerializerOptions options = new JsonSerializerOptions();
+            options.NumberHandling = JsonNumberHandling.AllowReadingFromString;
             options.Converters.Add(new JsonStringEnumConverter());
             {{#models}}
             {{#model}}

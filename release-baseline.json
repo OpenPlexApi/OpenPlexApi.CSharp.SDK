@@ -1,0 +1,8 @@
+{
+  "sdkVersion": "0.3.0-preview",
+  "packageSha256": "7dc05833405d502086517a2fba0ff2cbc40d4712eeaed9e72e7d6c86c41a833f",
+  "specVersion": "0.3.0",
+  "specCommit": "6b7fcb4b1defcd21d957fd403139b9b91e0a73fc",
+  "specSha256": "9652c7b8806eaf305353a61b08cb66bc85c351942bd60479fea323d5744165d4",
+  "evidence": "https://github.com/OpenPlexApi/OpenPlexApi.CSharp.SDK/releases/tag/v0.3.0-preview"
+}

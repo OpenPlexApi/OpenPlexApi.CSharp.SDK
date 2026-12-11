@@ -39,7 +39,7 @@ java -jar "$JAR_PATH" generate \
   --additional-properties=packageName=OpenPlexApi,targetFramework=net10.0,nullableReferenceTypes=true,useDateTimeOffset=true,hideGenerationTimestamp=true \
   --model-name-mappings Stream=PlexStream,Error=PlexApiError,MediaContainer=PlexMediaContainer \
   --name-mappings Guid=ExternalGuids,Rating=ExternalRatings \
-  --schema-mappings plexDevice-createdAt=DateTimeOffset,plexDevice-lastSeenAt=DateTimeOffset,getServerResources_includeHttps_parameter=int \
+  --schema-mappings plexDevice-createdAt=DateTimeOffset,plexDevice-lastSeenAt=DateTimeOffset,getServerResources_includeHttps_parameter=int,stream-score=decimal \
   --inline-schema-options RESOLVE_INLINE_ENUMS=true \
   --global-property apiTests=false,modelTests=false,apiDocs=false,modelDocs=false
 
