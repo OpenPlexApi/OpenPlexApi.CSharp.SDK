@@ -1,0 +1,27 @@
+name: Report completed SDK runs
+
+on:
+  workflow_run:
+    workflows: [Build SDK candidate, Publish tested SDK candidate]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  dispatch-result:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.head_repository.full_name == github.repository
+    steps:
+      - name: Send completed run id to specification coordinator
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          gh api "repos/OpenPlexApi/OpenPlexApi.Specification/dispatches" \
+            -f event_type=sdk-result \
+            -f "client_payload[run_id]=$RUN_ID" \
+            -f "client_payload[sdk_repository]=$GITHUB_REPOSITORY"

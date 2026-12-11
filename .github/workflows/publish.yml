@@ -1,0 +1,173 @@
+name: Publish tested SDK candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run:
+        description: Successful candidate workflow run ID containing the approved artifact
+        required: true
+        type: string
+      sdk_version:
+        description: Exact package SemVer recorded in the candidate manifest
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: csharp-publish-${{ inputs.sdk_version }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    environment: sdk-release
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Validate candidate run identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          SDK_VERSION: ${{ inputs.sdk_version }}
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$SDK_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN")
+          [[ "$(jq -r .status <<< "$run")" == completed ]]
+          [[ "$(jq -r .conclusion <<< "$run")" == success ]]
+          [[ "$(jq -r .path <<< "$run")" == .github/workflows/candidate.yml ]]
+          [[ "$(jq -r .head_repository.full_name <<< "$run")" == "$GITHUB_REPOSITORY" ]]
+          [[ "$(jq -r .event <<< "$run")" == workflow_dispatch ]]
+      - name: Validate approved source commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+        run: |
+          set -euo pipefail
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN")
+          [[ "$(jq -r .head_branch <<< "$run")" == "$GITHUB_REF_NAME" ]]
+          [[ "$(jq -r .head_sha <<< "$run")" =~ ^[0-9a-f]{40}$ ]]
+      - name: Verify the exact successful candidate artifact exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+        run: |
+          set -euo pipefail
+          artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN/artifacts")
+          jq -e --arg name "csharp-candidate-$CANDIDATE_RUN" '.artifacts[] | select(.name == $name and .expired == false) | .id' <<< "$artifacts" >/dev/null
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.candidate_run }}
+          repository: ${{ github.repository }}
+          name: csharp-candidate-${{ inputs.candidate_run }}
+          path: ${{ runner.temp }}/candidate
+      - name: Verify tested candidate and commit its exact generated source
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          SDK_VERSION: ${{ inputs.sdk_version }}
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/candidate"
+          manifest="$candidate/generation-manifest.json"
+          package="OpenPlexApi.$SDK_VERSION.nupkg"
+          test -s "$manifest"
+          jq -e --arg version "$SDK_VERSION" --arg run "$CANDIDATE_RUN" \
+            '.schemaVersion == 1 and .sdk.version == $version and .build.workflowRunId == $run and .output.package == ("OpenPlexApi." + $version + ".nupkg")' "$manifest" >/dev/null
+          test -s "$candidate/artifacts/$package"
+          actual_package_sha=$(sha256sum "$candidate/artifacts/$package" | cut -d' ' -f1)
+          [[ "$actual_package_sha" == "$(jq -r .output.packageSha256 "$manifest")" ]]
+          actual_source_sha=$(cd "$candidate" && find src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          [[ "$actual_source_sha" == "$(jq -r .output.sourceTreeSha256 "$manifest")" ]]
+          source_commit=$(jq -er .sdk.inputCommit "$manifest")
+          [[ "$source_commit" == "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN" --jq .head_sha)" ]]
+          git fetch origin "$source_commit"
+          [[ "$(git cat-file -t "$source_commit")" == commit ]]
+          git checkout --detach "$source_commit"
+          mkdir -p "$RUNNER_TEMP/candidate-source"
+          cp -a "$candidate/src" "$RUNNER_TEMP/candidate-source/src"
+          rsync -r --delete "$RUNNER_TEMP/candidate-source/src/" src/
+          git add -A -- src
+          candidate_tree=$(git write-tree)
+          if git show-ref --verify --quiet "refs/tags/v$SDK_VERSION"; then
+            [[ "$(git rev-parse "v$SDK_VERSION^{tree}")" == "$candidate_tree" ]]
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --allow-empty -m "feat: release OpenPlexApi $SDK_VERSION (candidate $CANDIDATE_RUN)"
+            git tag "v$SDK_VERSION"
+            git push --atomic origin "HEAD:refs/heads/${GITHUB_REF_NAME}" "refs/tags/v$SDK_VERSION"
+          fi
+          printf 'package=%s\npackage_sha=%s\n' "$package" "$actual_package_sha" >> "$GITHUB_OUTPUT"
+      - name: Create immutable GitHub release with exact package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SDK_VERSION: ${{ inputs.sdk_version }}
+          PACKAGE: ${{ steps.candidate.outputs.package }}
+          PACKAGE_SHA: ${{ steps.candidate.outputs.package_sha }}
+        run: |
+          set -euo pipefail
+          candidate="$RUNNER_TEMP/candidate"
+          tag="v$SDK_VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$PACKAGE" --dir "$RUNNER_TEMP/existing-release"
+            printf '%s  %s\n' "$PACKAGE_SHA" "$RUNNER_TEMP/existing-release/$PACKAGE" | sha256sum --check
+          else
+            gh release create "$tag" "$candidate/artifacts/$PACKAGE" "$candidate/generation-manifest.json" \
+              --verify-tag --repo "$GITHUB_REPOSITORY" --title "OpenPlexApi $SDK_VERSION" \
+              --notes "Tested candidate run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/${{ inputs.candidate_run }}. See generation-manifest.json for spec and build provenance."
+          fi
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$PACKAGE" --dir "$RUNNER_TEMP/release-verify"
+          printf '%s  %s\n' "$PACKAGE_SHA" "$RUNNER_TEMP/release-verify/$PACKAGE" | sha256sum --check
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Authenticate to NuGet Trusted Publishing
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Check existing NuGet package integrity
+        env:
+          SDK_VERSION: ${{ inputs.sdk_version }}
+          PACKAGE_SHA: ${{ steps.candidate.outputs.package_sha }}
+        run: |
+          set -euo pipefail
+          package_url="https://api.nuget.org/v3-flatcontainer/openplexapi/${SDK_VERSION,,}/openplexapi.${SDK_VERSION,,}.nupkg"
+          if curl -fsSL "$package_url" -o "$RUNNER_TEMP/nuget-existing.nupkg"; then
+            existing_sha=$(sha256sum "$RUNNER_TEMP/nuget-existing.nupkg" | cut -d' ' -f1)
+            [[ "$existing_sha" == "$PACKAGE_SHA" ]]
+            echo 'PACKAGE_EXISTS=true' >> "$GITHUB_ENV"
+          fi
+      - name: Publish the exact candidate package
+        env:
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+          PACKAGE: ${{ steps.candidate.outputs.package }}
+        if: env.PACKAGE_EXISTS != 'true'
+        run: dotnet nuget push "$RUNNER_TEMP/candidate/artifacts/$PACKAGE" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
+      - name: Record published candidate result
+        env:
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+          SDK_VERSION: ${{ inputs.sdk_version }}
+        run: |
+          set -euo pipefail
+          manifest="$RUNNER_TEMP/candidate/generation-manifest.json"
+          spec_tag=$(jq -r .spec.tag "$manifest")
+          sdk_sha=$(jq -r .sdk.inputCommit "$manifest")
+          printf '{"spec_tag":"%s","sdk_version":"%s","state":"published","sdk_sha":"%s"}\n' "$spec_tag" "$SDK_VERSION" "$sdk_sha" > result.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sdk-result
+          path: result.json
+          if-no-files-found: error
+          retention-days: 90

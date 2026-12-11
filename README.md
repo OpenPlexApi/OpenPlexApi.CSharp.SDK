@@ -102,6 +102,14 @@ Scope authentication to the exact intended origin, use separate PMS and Plex acc
 
 ## Spec updates and releases
 
-`.github/workflows/regenerate.yml` downloads the validated `plex-open-api.yaml` bundle from a successful `OpenPlexApi/OpenPlexApi.Specification` `validate.yml` run, runs `scripts/generate.sh`, and packs `OpenPlexApi.CSharp.csproj`.
+`.github/workflows/candidate.yml` creates a candidate from an immutable published spec tag. It verifies the tag commit and SHA-256 asset, runs the pinned generator, and compares generated source byte-for-byte with the checked-in source tree. If unchanged (including version-only spec releases), it reports `no-change` and uploads only the completion result; otherwise it runs the local HTTP behavior harness, packs a NuGet package, and uploads generated source, package, manifest and digests together.
 
-To publish a release, trigger `workflow_dispatch` on `master` with `publish: true` and the matching `validation_run` and `spec_tag`. The workflow commits the generated `src/`, creates tag `v<version>`, attaches the `.nupkg` to the GitHub prerelease, verifies the SHA-256 checksum, and publishes to NuGet via Trusted Publishing (`NUGET_USER`).
+To propose a C# package release, use Conventional Commits (`fix`, `feat`, or `!`/`BREAKING CHANGE`). Release Please updates `VERSION` and `CHANGELOG.md` in a PR; package versions are independent of spec versions. Merging this proposal does not publish. A maintainer manually starts `.github/workflows/publish.yml` on the default branch with the exact ready `candidate_run` and package `sdk_version`. The workflow accepts only a successful candidate workflow run from this repository and branch, requires its exact non-expired run artifact, binds the manifest source commit to the run's source SHA, and verifies package and source digests before using those exact files. It tags/releases/publishes the tested package without regeneration.
+
+### Activation prerequisites
+
+- Confirm the repository default branch is `master`, and protect its candidate/publish workflows. Candidate runs require public read access to the OpenPlexApi specification release and bundle checksum asset `plex-open-api.yaml.sha256`.
+- Configure the NuGet Trusted Publisher for this repository/workflow and set repository variable `NUGET_USER` to the NuGet account identity. Without that identity or an OIDC trust relationship, NuGet publication will fail; no credentials are stored in the repository.
+- Enable the release-please workflow's GitHub token permissions (`contents: write`, `pull-requests: write`) and allow its release proposal PRs. Publishing requires `contents: write` and NuGet OIDC login.
+- Set repository secret `RELEASE_TOKEN` to a fine-grained personal access token with `Contents: read and write` permission restricted to `OpenPlexApi/OpenPlexApi.Specification`; it is used only to send completion `repository_dispatch` events. No GitHub App credentials are used.
+- Candidate artifacts are retained by GitHub Actions for 90 days. Start publication before expiry. The candidate must complete successfully and include the manifest; publication is bound to the exact workflow run ID and SDK version.

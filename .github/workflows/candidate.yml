@@ -1,0 +1,138 @@
+name: Build SDK candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec_tag:
+        description: Published specification release tag (vMAJOR.MINOR.PATCH)
+        required: true
+      sdk_sha:
+        description: Full SDK commit SHA supplied by the spec dispatcher (optional for manual runs)
+        required: false
+        type: string
+      sdk_version:
+        description: Independent SDK SemVer (defaults to VERSION)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: csharp-candidate-${{ inputs.spec_tag }}-${{ inputs.sdk_version || 'default' }}
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.sdk_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Resolve immutable spec release and SDK version
+        id: input
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPEC_TAG: ${{ inputs.spec_tag }}
+          SDK_SHA: ${{ inputs.sdk_sha }}
+          SDK_VERSION: ${{ inputs.sdk_version }}
+          CHECKED_OUT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$SPEC_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          repo=OpenPlexApi/OpenPlexApi.Specification
+          [[ "$(gh release view "$SPEC_TAG" --repo "$repo" --json isDraft --jq .isDraft)" == false ]]
+          spec_sha=$(gh api "repos/$repo/commits/$SPEC_TAG" --jq .sha)
+          [[ "$spec_sha" =~ ^[0-9a-f]{40}$ ]]
+          if [[ -n "$SDK_SHA" ]]; then [[ "$SDK_SHA" =~ ^[0-9a-f]{40}$ && "$SDK_SHA" == "$CHECKED_OUT_SHA" && "$(gh api "repos/$GITHUB_REPOSITORY/commits/$SDK_SHA" --jq .sha)" == "$SDK_SHA" ]]; fi
+          [[ "$(git rev-parse HEAD)" == "$CHECKED_OUT_SHA" ]]
+          if [[ -z "$SDK_VERSION" ]]; then SDK_VERSION=$(tr -d '\r\n' < VERSION); fi
+          [[ "$SDK_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]
+          printf 'spec_sha=%s\nsdk_version=%s\nsdk_sha=%s\n' "$spec_sha" "$SDK_VERSION" "$CHECKED_OUT_SHA" >> "$GITHUB_OUTPUT"
+      - name: Download and verify published bundle checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPEC_TAG: ${{ inputs.spec_tag }}
+        run: |
+          set -euo pipefail
+          repo=OpenPlexApi/OpenPlexApi.Specification
+          mkdir -p obj/bundle
+          gh release download "$SPEC_TAG" --repo "$repo" --pattern plex-open-api.yaml --dir obj/bundle
+          gh release download "$SPEC_TAG" --repo "$repo" --pattern plex-open-api.yaml.sha256 --dir obj/bundle
+          (cd obj/bundle && sha256sum --check plex-open-api.yaml.sha256)
+      - name: Snapshot source before generation
+        run: |
+          set -euo pipefail
+          mkdir -p obj/source-before
+          git archive HEAD src | tar -x -C obj/source-before
+      - name: Generate with pinned OpenAPI Generator
+        run: bash scripts/generate.sh obj/bundle/plex-open-api.yaml src
+      - name: Detect SDK changes requiring a candidate
+        id: changes
+        run: |
+          set -euo pipefail
+          before_sha=$(find obj/source-before/src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          generated_sha=$(find src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          generated_changed=false
+          [[ "$generated_sha" == "$before_sha" ]] || generated_changed=true
+          release_tag=$(git describe --tags --match 'v[0-9]*' --abbrev=0 2>/dev/null || true)
+          nonversion_changed=true
+          if [[ -n "$release_tag" ]] && git diff --quiet "$release_tag" HEAD -- . ':!VERSION' ':!CHANGELOG.md' ':!.release-please-manifest.json'; then nonversion_changed=false; fi
+          if [[ "$generated_changed" == false && "$nonversion_changed" == false ]]; then echo 'changed=false' >> "$GITHUB_OUTPUT"; else echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - name: Build and verify local HTTP behavior
+        env:
+          SDK_VERSION: ${{ steps.input.outputs.sdk_version }}
+        run: |
+          set -euo pipefail
+          dotnet run --project tests/BehaviorHarness/BehaviorHarness.csproj -c Release
+          dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$SDK_VERSION"
+      - name: Create generation manifest and digests
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          SPEC_TAG: ${{ inputs.spec_tag }}
+          SPEC_SHA: ${{ steps.input.outputs.spec_sha }}
+          SDK_VERSION: ${{ steps.input.outputs.sdk_version }}
+          SDK_SHA: ${{ steps.input.outputs.sdk_sha }}
+        run: |
+          set -euo pipefail
+          package="OpenPlexApi.$SDK_VERSION.nupkg"
+          source_tree_sha=$(find src -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
+          jar_sha=$(sha256sum obj/tools/openapi-generator-cli-7.28.0.jar | cut -d' ' -f1)
+          bundle_sha=$(sha256sum obj/bundle/plex-open-api.yaml | cut -d' ' -f1)
+          config_sha=$(sha256sum OpenPlexApi.CSharp.csproj scripts/generate.sh templates/libraries/generichost/*.mustache | sha256sum | cut -d' ' -f1)
+          package_sha=$(sha256sum "artifacts/$package" | cut -d' ' -f1)
+          cat > generation-manifest.json <<EOF
+          {"schemaVersion":1,"spec":{"repository":"OpenPlexApi/OpenPlexApi.Specification","version":"$SPEC_TAG","tag":"$SPEC_TAG","commit":"$SPEC_SHA","bundle":"plex-open-api.yaml","bundleSha256":"$bundle_sha"},"sdk":{"repository":"$GITHUB_REPOSITORY","inputCommit":"$SDK_SHA","language":"csharp","packageId":"OpenPlexApi","version":"$SDK_VERSION"},"generator":{"name":"OpenAPI Generator","version":"7.28.0","jarSha256":"$jar_sha","generator":"csharp","library":"generichost"},"configuration":{"sha256":"$config_sha","generationScript":"scripts/generate.sh","templates":"templates/libraries/generichost"},"build":{"runtime":"dotnet 10.0.x","java":"21","sdkInputCommit":"$SDK_SHA","workflowRunId":"$GITHUB_RUN_ID","workflowRunUrl":"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"},"output":{"sourceTreeSha256":"$source_tree_sha","package":"$package","packageSha256":"$package_sha"},"verification":{"behaviorHarness":"passed","scenarios":["identity response decoding","PMS destination","token isolation"]}}
+          EOF
+          printf '{"spec_tag":"%s","sdk_version":"%s","state":"ready","sdk_sha":"%s"}\n' "$SPEC_TAG" "$SDK_VERSION" "$SDK_SHA" > result.json
+      - name: Record no-change result
+        if: steps.changes.outputs.changed == 'false'
+        env:
+          SPEC_TAG: ${{ inputs.spec_tag }}
+          SDK_VERSION: ${{ steps.input.outputs.sdk_version }}
+          SDK_SHA: ${{ steps.input.outputs.sdk_sha }}
+        run: printf '{"spec_tag":"%s","sdk_version":"%s","state":"no-change","sdk_sha":"%s"}\n' "$SPEC_TAG" "$SDK_VERSION" "$SDK_SHA" > result.json
+      - uses: actions/upload-artifact@v7
+        if: steps.changes.outputs.changed == 'true'
+        with:
+          name: csharp-candidate-${{ github.run_id }}
+          path: |
+            src/**/*.cs
+            artifacts/*.nupkg
+            generation-manifest.json
+            result.json
+          retention-days: 90
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sdk-result
+          path: result.json
+          if-no-files-found: error
+          retention-days: 90
