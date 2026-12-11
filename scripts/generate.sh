@@ -46,5 +46,6 @@ java -jar "$JAR_PATH" generate \
 mkdir -p "$OUTPUT_DIR"
 rsync -r --delete \
   --exclude='OpenPlexApi.csproj' \
+  --exclude='README.md' \
   --exclude='Extensions/IHttpClientBuilderExtensions.cs' \
   "$WORK_DIR/src/OpenPlexApi/" "$OUTPUT_DIR/"
