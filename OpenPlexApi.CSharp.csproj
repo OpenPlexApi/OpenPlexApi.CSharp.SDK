@@ -5,7 +5,7 @@
     <RootNamespace>OpenPlexApi</RootNamespace>
     <PackageId>OpenPlexApi</PackageId>
     <Version Condition="'$(PackageVersion)' == ''">$([System.IO.File]::ReadAllText('VERSION').Trim())</Version> <!-- x-release-please-version -->
-    <Description>Client for the Plex Media Server and Plex APIs.</Description>
+    <Description>.NET 10 client library for Plex Media Server and Plex-hosted services, generated from the OpenPlex API specification.</Description>
     <RepositoryUrl>https://github.com/OpenPlexApi/OpenPlexApi.CSharp</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>

@@ -19,6 +19,8 @@ Install the prerelease package from NuGet:
 dotnet add package OpenPlexApi --prerelease
 ```
 
+The examples below use the SDK published at [NuGet](https://www.nuget.org/packages/OpenPlexApi). Published package versions are independent of the specification version. Check the package page for the version currently available; the C# SDK has been verified against OpenPlex API specification 0.3.2.
+
 ### Build the checked-in source
 
 With the .NET 10 SDK, build and pack the checked-in source directly from the repository root:
@@ -104,11 +106,9 @@ Subtitle stream scores retain the existing nullable decimal API. Generation maps
 
 ## Spec updates and releases
 
-`.github/workflows/candidate.yml` creates a candidate from an immutable published spec tag, verifies its checksum, generates the SDK, and compares source trees consistently by relative path. No generated differences and no release-relevant SDK changes produce `no-change` (no package); otherwise the workflow runs the local HTTP harness, packs the package, and validates its public API against the latest published NuGet baseline with Microsoft's `Microsoft.DotNet.ApiCompat.Tool`.
+`.github/workflows/candidate.yml` creates a candidate from an immutable published spec tag, checks its bundle checksum, generates the SDK, and compares generated source trees against the previous tag. It runs the local HTTP behavior harness, packs the package, and records the SDK source, configuration, package, and README digests in a generation manifest. The workflow labels a changed candidate `ready`; it does not run ApiCompat or enforce a reviewed version-impact file.
 
-Every SDK release requires a reviewed `version-impact.json` bound to the exact baseline SDK version, spec-bundle SHA-256, generator/configuration SHA-256, and generated source-tree SHA-256. A first candidate without that file produces a `review-required` artifact with the actual hashes; it cannot publish. Review the API/configuration/dependency/runtime changes, set `reviewed: true` and `requiredBump` (`patch`, `minor`, or `major`), commit the evidence, and prepare a new candidate. The workflow takes the largest of that reviewed impact, the change from the previous package's implemented spec version/checksum, Conventional Commits, and native ApiCompat breaks. API additions require at least `minor` in the review; an ApiCompat break forces `major`, including pre-1.0. ApiCompat infrastructure errors fail closed. No version-impact file can lower the independently detected minimum. `release-baseline.json` records verified legacy release provenance for the package predating generation manifests.
-
-Merging a release proposal does not publish. A maintainer manually starts `.github/workflows/publish.yml` on the default branch with the exact ready `candidate_run`, `candidate_attempt`, and package `sdk_version`. The workflow accepts only the corresponding successful candidate attempt, requires its exact non-expired artifact, binds its manifest source commit to the run's source SHA, and verifies package and source digests before using those exact files. It tags/releases/publishes the tested package without regeneration.
+Merging a release proposal does not publish. A maintainer manually starts `.github/workflows/publish.yml` on the default branch with the exact successful candidate run ID, attempt, and package version. The publish workflow checks the candidate artifact, verifies package and README digests, confirms the README matches the source at the candidate commit, and uses the candidate's generated source without regenerating it.
 
 ### Activation prerequisites
 

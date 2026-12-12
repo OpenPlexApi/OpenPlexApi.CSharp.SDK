@@ -99,6 +99,9 @@ jobs:
           jq -e '.state == "ready"' "$candidate/result.json"
           actual_package_sha=$(sha256sum "$candidate/artifacts/$package" | cut -d' ' -f1)
           [[ "$actual_package_sha" == "$(jq -r .output.packageSha256 "$manifest")" ]]
+          actual_readme_sha=$(unzip -p "$candidate/artifacts/$package" README.md | sha256sum | cut -d' ' -f1)
+          [[ "$actual_readme_sha" == "$(jq -r .output.readmeSha256 "$manifest")" ]]
+          [[ "$actual_readme_sha" == "$(sha256sum "$candidate/README.md" | cut -d' ' -f1)" ]]
           actual_source_sha=$(cd "$candidate" && find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           [[ "$actual_source_sha" == "$(jq -r .output.sourceTreeSha256 "$manifest")" ]]
           source_commit=$(jq -er .sdk.inputCommit "$manifest")
@@ -106,6 +109,7 @@ jobs:
           git fetch origin "$source_commit"
           [[ "$(git cat-file -t "$source_commit")" == commit ]]
           git checkout --detach "$source_commit"
+          cmp "$candidate/README.md" README.md
           mkdir -p "$RUNNER_TEMP/candidate-source"
           cp -a "$candidate/src" "$RUNNER_TEMP/candidate-source/src"
           rsync -r --delete "$RUNNER_TEMP/candidate-source/src/" src/

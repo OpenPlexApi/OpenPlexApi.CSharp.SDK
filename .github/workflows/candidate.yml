@@ -89,6 +89,15 @@ jobs:
           set -euo pipefail
           dotnet run --project tests/BehaviorHarness/BehaviorHarness.csproj -c Release
           dotnet pack OpenPlexApi.CSharp.csproj -c Release -o artifacts -p:ContinuousIntegrationBuild=true -p:PackageVersion="$SDK_VERSION"
+      - name: Verify packaged README identity
+        env:
+          SDK_VERSION: ${{ steps.input.outputs.sdk_version }}
+        run: |
+          set -euo pipefail
+          package="artifacts/OpenPlexApi.$SDK_VERSION.nupkg"
+          package_readme_sha=$(unzip -p "$package" README.md | sha256sum | cut -d' ' -f1)
+          source_readme_sha=$(sha256sum README.md | cut -d' ' -f1)
+          [[ "$package_readme_sha" == "$source_readme_sha" ]]
       - name: Create generation manifest and digests
         if: steps.changes.outputs.changed == 'true'
         env:
@@ -103,10 +112,11 @@ jobs:
           source_tree_sha=$(find src -type f -name '*.cs' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           jar_sha=$(sha256sum obj/tools/openapi-generator-cli-7.28.0.jar | cut -d' ' -f1)
           bundle_sha=$(sha256sum obj/bundle/plex-open-api.yaml | cut -d' ' -f1)
-          config_sha=$(sha256sum OpenPlexApi.CSharp.csproj scripts/generate.sh templates/libraries/generichost/*.mustache | sha256sum | cut -d' ' -f1)
+          config_sha=$(sha256sum OpenPlexApi.CSharp.csproj README.md scripts/generate.sh templates/libraries/generichost/*.mustache | sha256sum | cut -d' ' -f1)
           package_sha=$(sha256sum "artifacts/$package" | cut -d' ' -f1)
+          readme_sha=$(sha256sum README.md | cut -d' ' -f1)
           cat > generation-manifest.json <<EOF
-          {"schemaVersion":1,"spec":{"repository":"OpenPlexApi/OpenPlexApi.Specification","version":"$SPEC_TAG","tag":"$SPEC_TAG","commit":"$SPEC_SHA","bundle":"plex-open-api.yaml","bundleSha256":"$bundle_sha"},"sdk":{"repository":"$GITHUB_REPOSITORY","inputCommit":"$SDK_SHA","language":"csharp","packageId":"OpenPlexApi","version":"$SDK_VERSION","baselineVersion":"$BASELINE_VERSION"},"generator":{"name":"OpenAPI Generator","version":"7.28.0","jarSha256":"$jar_sha","generator":"csharp","library":"generichost"},"configuration":{"sha256":"$config_sha","generationScript":"scripts/generate.sh","templates":"templates/libraries/generichost"},"build":{"runtime":"dotnet 10.0.x","java":"21","sdkInputCommit":"$SDK_SHA","workflowRunId":"$GITHUB_RUN_ID","workflowRunAttempt":"$GITHUB_RUN_ATTEMPT","workflowRunUrl":"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"},"output":{"sourceTreeSha256":"$source_tree_sha","package":"$package","packageSha256":"$package_sha"},"verification":{"behaviorHarness":"passed","scenarios":["identity response decoding","PMS destination","token isolation"]}}
+          {"schemaVersion":1,"spec":{"repository":"OpenPlexApi/OpenPlexApi.Specification","version":"$SPEC_TAG","tag":"$SPEC_TAG","commit":"$SPEC_SHA","bundle":"plex-open-api.yaml","bundleSha256":"$bundle_sha"},"sdk":{"repository":"$GITHUB_REPOSITORY","inputCommit":"$SDK_SHA","language":"csharp","packageId":"OpenPlexApi","version":"$SDK_VERSION","baselineVersion":"$BASELINE_VERSION"},"generator":{"name":"OpenAPI Generator","version":"7.28.0","jarSha256":"$jar_sha","generator":"csharp","library":"generichost"},"configuration":{"sha256":"$config_sha","generationScript":"scripts/generate.sh","templates":"templates/libraries/generichost"},"build":{"runtime":"dotnet 10.0.x","java":"21","sdkInputCommit":"$SDK_SHA","workflowRunId":"$GITHUB_RUN_ID","workflowRunAttempt":"$GITHUB_RUN_ATTEMPT","workflowRunUrl":"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"},"output":{"sourceTreeSha256":"$source_tree_sha","package":"$package","packageSha256":"$package_sha","readmeSha256":"$readme_sha"},"verification":{"behaviorHarness":"passed","scenarios":["identity response decoding","PMS destination","token isolation"]}}
           EOF
       - name: Record tested preview candidate
         if: steps.changes.outputs.changed == 'true'
@@ -131,6 +141,7 @@ jobs:
         with:
           name: csharp-candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            README.md
             src/**/*.cs
             artifacts/*.nupkg
             generation-manifest.json
