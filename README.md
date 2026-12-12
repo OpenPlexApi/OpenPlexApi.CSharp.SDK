@@ -4,6 +4,8 @@
 
 `OpenPlexApi` is a .NET 10 client library for Plex Media Server (PMS) and Plex-hosted services. [OpenAPI Generator](https://openapi-generator.tech/) (`csharp`, `generichost`) with custom templates generates the client from the [combined OpenPlex API Specification](https://github.com/OpenPlexApi/OpenPlexApi.Specification). One referenced OpenAPI bundle produces one generated SDK and one NuGet package; there are no separate PMS and Plex.tv packages.
 
+Browse the [OpenPlex API reference](https://openplexapi.github.io/OpenPlexApi.Specification/docs/) for endpoints, authentication requirements, and response schemas.
+
 ## Key design
 
 - **Single root facade (`IPlexClient` / `PlexClient`)** exposing every API group (`General`, `Library`, `Content`, `Transcoder`, `PlexTvV2Authentication`, `PlexTvV2Plex`, etc.) over one caller-owned `HttpClient`.
